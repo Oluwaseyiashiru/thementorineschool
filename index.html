@@ -662,7 +662,7 @@ function fieldCardHTML(c){
     feat.forEach(function(t){ picks.push({cat:c.label, t:t}); });
   });
   function tcard(p){
-    return '<a class="trend-card" href="syllabus.html?course='+p.t.slug+'">'+
+    return '<a class="trend-card" href="syllabus/'+p.t.slug+'/">'+
       '<span class="tc-field">'+p.cat+'</span>'+
       '<h3>'+p.t.name+'</h3>'+
       '<span class="tc-meta">'+p.t.courses+' · '+p.t.duration+'</span>'+

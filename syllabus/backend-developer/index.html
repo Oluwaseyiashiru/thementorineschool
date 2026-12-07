@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back-end Web Developer Course — Free Syllabus | The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="Build the servers, APIs and databases behind modern apps. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<link rel="canonical" href="https://thementorineschool.com/syllabus/backend-developer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Mentorine School">
+<meta property="og:url" content="https://thementorineschool.com/syllabus/backend-developer/">
+<meta property="og:title" content="Power the apps everyone uses — Back-end Web Developer Syllabus">
+<meta property="og:description" content="Build the servers, APIs and databases behind modern apps. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<meta property="og:image" content="https://thementorineschool.com/assets/og/syllabus/backend-developer.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Power the apps everyone uses — Back-end Web Developer course syllabus at The Mentorine School">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power the apps everyone uses — Back-end Web Developer Syllabus">
+<meta name="twitter:description" content="Build the servers, APIs and databases behind modern apps. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<meta name="twitter:image" content="https://thementorineschool.com/assets/og/syllabus/backend-developer.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Back-end Web Developer", "description": "Build the servers, APIs and databases behind modern apps. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.", "url": "https://thementorineschool.com/syllabus/backend-developer/", "image": "https://thementorineschool.com/assets/og/syllabus/backend-developer.jpg", "keywords": "back-end web developer course, Node.js, REST APIs, SQL databases", "provider": {"@type": "EducationalOrganization", "name": "The Mentorine School", "url": "https://thementorineschool.com/"}, "inLanguage": "en", "isAccessibleForFree": false, "educationalCredentialAwarded": "Verified certificate on capstone completion", "syllabusSections": [{"@type": "Syllabus", "name": "Part 0 — Start Here: How This Guide Works"}, {"@type": "Syllabus", "name": "Part 1 — The Terminal, HTTP & How the Web Actually Works"}, {"@type": "Syllabus", "name": "Part 2 — JavaScript for the Back End: Thinking in Logic and Data"}, {"@type": "Syllabus", "name": "Part 3 — Node.js Deep Dive: Your JavaScript Engine Room"}, {"@type": "Syllabus", "name": "Part 4 — Express & REST APIs: Your First Real Back End"}, {"@type": "Syllabus", "name": "Part 5 — Databases I: SQL, the Language of Structured Data"}, {"@type": "Syllabus", "name": "Part 6 — Databases II: MongoDB and Choosing the Right Store"}, {"@type": "Syllabus", "name": "Part 7 — Authentication & Security: Guarding the Door"}, {"@type": "Syllabus", "name": "Part 8 — Integration: Other Languages, Payments & the Outside World"}, {"@type": "Syllabus", "name": "Part 9 — Professional Practice: Testing, Deployment & the Capstone"}, {"@type": "Syllabus", "name": "Appendix A — Quick-Reference Cheat Sheets"}, {"@type": "Syllabus", "name": "Appendix B — The 16-Week Daily Study Plan"}], "offers": {"@type": "Offer", "category": "Partially Free", "url": "https://thementorineschool.com/register.html?plan=free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "16 weeks"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thementorineschool.com/"}, {"@type": "ListItem", "position": 2, "name": "Tech & Development", "item": "https://thementorineschool.com/field.html?cat=tech"}, {"@type": "ListItem", "position": 3, "name": "Back-end Web Developer Syllabus", "item": "https://thementorineschool.com/syllabus/backend-developer/"}]}]}</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.syl-hero{padding:clamp(3rem,8vw,5rem) 0 clamp(1.8rem,4vw,2.6rem)}
+.syl-hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:20ch}
+.syl-hero p{color:var(--ink-soft);max-width:60ch;margin-top:1rem}
+.syl-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+
+.notice{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.4rem;
+  background:var(--paper-2);margin-bottom:clamp(1.8rem,4vw,2.6rem);
+}
+.notice p{font-size:.9rem;color:var(--ink-soft)}
+.notice.open{border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+
+.roadmap{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:clamp(2rem,5vw,3rem)}
+.roadmap th{
+  text-align:left;font-weight:500;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-faint);padding:.7rem .8rem;border-bottom:1px solid var(--line);
+}
+.roadmap td{padding:.85rem .8rem;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+.roadmap td:first-child{font-family:'Fraunces',serif;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.roadmap td:nth-child(2){color:var(--ink);font-weight:400}
+@media(max-width:680px){
+  .roadmap thead{display:none}
+  .roadmap, .roadmap tbody, .roadmap tr, .roadmap td{display:block;width:100%}
+  .roadmap tr{border-bottom:1px solid var(--line);padding:.6rem 0}
+  .roadmap td{border:none;padding:.25rem .2rem}
+}
+
+.module{border-bottom:1px solid var(--line-soft);padding:1.1rem 0}
+.module summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+}
+.module summary h3{font-size:1.15rem;letter-spacing:-.3px;font-weight:400}
+.module summary::after{content:"+";color:var(--accent);font-family:'Fraunces',serif;font-size:1.2rem}
+.module[open] summary::after{content:"–"}
+.module ul{list-style:none;margin-top:.9rem}
+.module li{padding:.4rem 0;font-size:.92rem;color:var(--ink-soft)}
+.module li::before{content:"—";color:var(--accent);margin-right:.7rem}
+
+.syl-cta{margin-top:clamp(2rem,5vw,3rem);display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+</style>
+<script>
+  window.LIVELINESS = { accent: "#0D8C4F", distance: 14, duration: 900, stagger: 90 };
+</script>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#courses">Courses</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="register.html">Register</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" id="loginCta" href="login.html">Student Login</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="syl-hero">
+  <div class="wrap narrow">
+    <div class="kicker">Course Syllabus</div>
+    <h1 id="sylTitle">Back-end Web Developer</h1>
+    <p id="sylSub">The complete back-end training — Node, Express, SQL, MongoDB, security and payments, in 16 weeks.</p>
+    <div class="syl-meta" id="sylMeta"></div>
+  </div>
+</header>
+
+<main class="wrap narrow" style="padding-bottom:2rem">
+  <div class="notice" id="sylNotice"></div>
+
+  <div id="roadmapWrap" style="display:none">
+    <div class="kicker">The 16-Week Fast-Track Roadmap</div>
+    <table class="roadmap">
+      <thead><tr><th>Weeks</th><th>Part</th><th>What you master</th><th>Project milestone</th></tr></thead>
+      <tbody id="roadmapBody"></tbody>
+    </table>
+  </div>
+
+  <div class="kicker">Modules</div>
+  <div id="modules"><details class="module" open><summary><h3>Part 0 — Start Here: How This Guide Works</h3></summary><ul><li>0.1 Who This Guide Is For — and What You Will Become</li><li>0.2 The Golden Rules of Learning Back-End Development</li><li>0.3 The 16-Week Fast-Track Roadmap</li><li>0.4 Set Up Your Workstation (Practical)</li><li>0.5 How Every Lesson Is Structured</li></ul></details><details class="module"><summary><h3>Part 1 — The Terminal, HTTP & How the Web Actually Works</h3></summary><ul><li>1.1 Why Back-End Developers Live in the Terminal</li><li>1.2 The Ten Commands You Will Use Forever (Practical)</li><li>1.3 What Actually Happens When You Visit a URL</li><li>1.4 The Anatomy of HTTP — Requests, Responses, Status Codes</li><li>1.5 Speak HTTP Yourself with curl (Practical)</li><li>1.6 Checkpoint: Narrate a Request Out Loud</li></ul></details><details class="module"><summary><h3>Part 2 — JavaScript for the Back End: Thinking in Logic and Data</h3></summary><ul><li>2.1 Why JavaScript on the Server?</li><li>2.2 Variables: The Computer's Labelled Boxes</li><li>2.3 Conditionals: Teaching the Computer to Decide</li><li>2.4 Loops: Doing Things Ten Thousand Times</li><li>2.5 Functions: Reusable Machines</li><li>2.6 Arrays and Objects: The Data Shapes of Every API</li><li>2.7 Asynchronous JavaScript: The Restaurant Kitchen</li><li>2.8 Checkpoint Project: The Bank Account Simulator</li></ul></details><details class="module"><summary><h3>Part 3 — Node.js Deep Dive: Your JavaScript Engine Room</h3></summary><ul><li>3.1 What Node.js Actually Is</li><li>3.2 Modules: Splitting Code Across Files</li><li>3.3 npm: The World's Largest Code Library</li><li>3.4 The File System: Node's Superpower</li><li>3.5 Environment Variables: Secrets Stay Out of Code</li><li>3.6 Checkpoint Project: The Notes CLI</li></ul></details><details class="module"><summary><h3>Part 4 — Express & REST APIs: Your First Real Back End</h3></summary><ul><li>4.1 A Web Server in Eleven Lines</li><li>4.2 Routing: Different Paths, Different Answers</li><li>4.3 Middleware: The Airport Security Line</li><li>4.4 Full CRUD: The Task Manager API (Practical)</li><li>4.5 Validation and Error Handling Like a Professional</li><li>4.6 Checkpoint Project: Task Manager API, Documented</li></ul></details><details class="module"><summary><h3>Part 5 — Databases I: SQL, the Language of Structured Data</h3></summary><ul><li>5.1 Why Files Break and Databases Don't</li><li>5.2 SQL in One Sitting (Practical)</li><li>5.3 The Question Marks: Parameterized Queries vs SQL Injection</li><li>5.4 Relationships and JOINs: Where SQL Earns Its Keep</li><li>5.5 Checkpoint Project: The Task API Persists Forever</li></ul></details><details class="module"><summary><h3>Part 6 — Databases II: MongoDB and Choosing the Right Store</h3></summary><ul><li>6.1 Documents Instead of Tables</li><li>6.2 A Free Cloud Database with Atlas (Practical)</li><li>6.3 Mongoose: Models, Validation, CRUD (Practical)</li><li>6.4 SQL or NoSQL? The Decision Professionals Make</li><li>6.5 Checkpoint Project: Catalogue Service</li></ul></details><details class="module"><summary><h3>Part 7 — Authentication & Security: Guarding the Door</h3></summary><ul><li>7.1 Security Is a Feature, Not a Garnish</li><li>7.2 Passwords: Hash, Never Store (Practical)</li><li>7.3 JWT: The Nightclub Wristband</li><li>7.4 The Secure User System (Practical)</li><li>7.5 The OWASP Hall of Shame: Mistakes You Will Never Make</li><li>7.6 Checkpoint Project: The Secure Task API</li></ul></details><details class="module"><summary><h3>Part 8 — Integration: Other Languages, Payments & the Outside World</h3></summary><ul><li>8.1 HTTP Is the Lingua Franca</li><li>8.2 A Python Microservice, Consumed from Node (Practical)</li><li>8.3 Payments with Paystack (Practical)</li><li>8.4 Webhooks: When the Internet Calls You Back</li><li>8.5 Email and File Uploads in Ten Minutes</li><li>8.6 Checkpoint Project: The Polyglot Pipeline</li></ul></details><details class="module"><summary><h3>Part 9 — Professional Practice: Testing, Deployment & the Capstone</h3></summary><ul><li>9.1 Automated Testing: Your Robot Quality Inspector</li><li>9.2 Git & GitHub: The Professional Workflow</li><li>9.3 Docker in Twenty Minutes</li><li>9.4 CI/CD: Robots That Test Every Push</li><li>9.5 Deployment: Your API on the Real Internet (Practical)</li><li>9.6 THE CAPSTONE: NaijaStore API</li><li>9.7 The Job Hunt: Turning the Capstone into Offers</li></ul></details><details class="module"><summary><h3>Appendix A — Quick-Reference Cheat Sheets</h3></summary><ul><li>A.1 HTTP Status Codes You Will Actually Use</li><li>A.2 SQL on One Page</li><li>A.3 Express Patterns on One Page</li><li>A.4 Terminal & Git on One Page</li></ul></details><details class="module"><summary><h3>Appendix B — The 16-Week Daily Study Plan</h3></summary><ul><li>B.1 How to Use This Plan</li></ul></details></div>
+
+  <div class="syl-cta" id="sylCta"></div>
+</main>
+
+<footer class="footer" data-live="off">
+  <div class="wrap">
+    <span>Mentorine School by Ona Services — building the workforce of tomorrow, today.<br>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+    <a class="link-quiet" href="index.html">← Back to all courses</a>
+  </div>
+</footer>
+
+<a class="chip-float" href="#" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
+
+<script src="assets/app.js"></script>
+<script>
+MS.initTheme(); MS.initChat();
+if (MS.session()){
+  var cta = document.getElementById('loginCta');
+  cta.textContent = 'My Dashboard'; cta.href = 'dashboard.html';
+}
+
+var slug = 'backend-developer';
+var track = MS.findTrack(slug);
+var syl = MS.getSyllabus(slug);
+
+if (!syl){
+  document.getElementById('sylTitle').textContent = 'Course not found';
+  document.getElementById('sylSub').textContent = 'Please return to the course catalogue and choose a track.';
+} else {
+  document.getElementById('sylTitle').innerHTML = syl.title;
+  document.getElementById('sylSub').textContent = syl.subtitle;
+
+  var unlocked = MS.isUnlocked(slug);
+  document.getElementById('sylMeta').innerHTML =
+    (track ? '<span class="badge">'+track.courses+'</span><span class="badge">'+track.duration+'</span>' : '') +
+    (unlocked ? '<span class="badge open">● Unlocked</span>' : '<span class="badge locked">🔒 Course locked</span>');
+
+  var n = document.getElementById('sylNotice');
+  if (unlocked){
+    n.classList.add('open');
+    var go = (track && track.training) ? 'access.html?course='+slug : 'dashboard.html';
+    n.innerHTML = '<p><strong>This course is unlocked for you.</strong> Pick up where you left off.</p>'+
+                  '<a class="btn" href="'+go+'">Continue learning <span class="arr">→</span></a>';
+  } else {
+    n.innerHTML = '<p><strong>The full course is locked until you register.</strong> The complete syllabus below is open — explore it, then unlock the course in one step.</p>'+
+                  '<a class="btn" href="register.html?course='+slug+'">Register to unlock <span class="arr">→</span></a>';
+  }
+
+  if (syl.roadmap){
+    document.getElementById('roadmapWrap').style.display = 'block';
+    document.getElementById('roadmapBody').innerHTML = syl.roadmap.map(function(r){
+      return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('modules').innerHTML = syl.modules.map(function(m, i){
+    return '<details class="module"'+(i===0?' open':'')+'><summary><h3>'+m.title+'</h3></summary>'+
+      '<ul>'+m.items.map(function(it){return '<li>'+it+'</li>';}).join('')+'</ul></details>';
+  }).join('');
+
+  document.getElementById('sylCta').innerHTML = unlocked
+    ? '<a class="btn" href="dashboard.html">Open my dashboard <span class="arr">→</span></a><a class="link-quiet" href="index.html#courses">Browse other tracks</a>'
+    : '<a class="btn" href="register.html?course='+slug+'">Register for this track <span class="arr">→</span></a><a class="link-quiet" href="index.html#courses">Browse other tracks</a>';
+}
+</script>
+<script src="assets/liveliness.js" defer></script>
+</body>
+</html>

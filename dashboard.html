@@ -149,7 +149,7 @@ else {
     (st.state === 'active' ? '<span class="badge open">● Course unlocked</span>' : '<span class="badge locked">🔒 Locked</span>') +
     (partner ? '' : '<a class="badge open" style="text-decoration:none" href="index.html#pricing">★ Partner with us — every course</a>') +
     (track ? '<span class="badge">'+track.courses+'</span><span class="badge">'+track.duration+'</span>' : '') +
-    '<a class="badge" style="text-decoration:none" href="syllabus.html?course='+student.course+'">View full syllabus</a>' +
+    '<a class="badge" style="text-decoration:none" href="syllabus/'+student.course+'/">View full syllabus</a>' +
     (track && track.training
       ? '<a class="badge open" style="text-decoration:none" href="access.html?course='+student.course+'">'+
         (student.codeVerified ? '▸ Open training portal' : '🔑 Enter access code → training portal')+'</a>'
@@ -193,7 +193,7 @@ else {
         '<span class="meta">'+t.courses+' · '+t.duration+'</span>'+
         '<div class="row">'+(open ? '<a class="badge open" style="text-decoration:none" href="access.html?course='+t.slug+'">▸ Open course</a>'
                                   : '<span class="badge locked">🔒 '+(partner ? 'Coming soon' : 'Partners only')+'</span>')+
-        '<a class="link-quiet" href="syllabus.html?course='+t.slug+'">View syllabus</a></div>'+
+        '<a class="link-quiet" href="syllabus/'+t.slug+'/">View syllabus</a></div>'+
       '</article>';
     }).join('');
   // ensure dynamically-injected track cards are visible (not stuck in pre-reveal state)

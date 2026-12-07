@@ -136,7 +136,7 @@ function cardHTML(t){
     '<div class="meta">'+t.courses+' · '+t.duration+'</div>'+
     (t.blurb?'<p class="blurb">'+t.blurb+'</p>':'')+
     '<div class="track-actions">'+
-      '<a class="link-quiet" href="syllabus.html?course='+t.slug+'">View syllabus</a>'+
+      '<a class="link-quiet" href="syllabus/'+t.slug+'/">View syllabus</a>'+
       (unlocked
         ? '<a class="link-quiet" style="color:var(--accent)" href="dashboard.html">Continue →</a>'
         : '<a class="link-quiet" href="register.html?course='+t.slug+'">Register to unlock</a>')+

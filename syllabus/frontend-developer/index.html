@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front-end Web Developer Course — Free Syllabus | The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="Build fast, responsive sites with HTML, CSS, JavaScript and React. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<link rel="canonical" href="https://thementorineschool.com/syllabus/frontend-developer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Mentorine School">
+<meta property="og:url" content="https://thementorineschool.com/syllabus/frontend-developer/">
+<meta property="og:title" content="Build websites people love to use — Front-end Web Developer Syllabus">
+<meta property="og:description" content="Build fast, responsive sites with HTML, CSS, JavaScript and React. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<meta property="og:image" content="https://thementorineschool.com/assets/og/syllabus/frontend-developer.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build websites people love to use — Front-end Web Developer course syllabus at The Mentorine School">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build websites people love to use — Front-end Web Developer Syllabus">
+<meta name="twitter:description" content="Build fast, responsive sites with HTML, CSS, JavaScript and React. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.">
+<meta name="twitter:image" content="https://thementorineschool.com/assets/og/syllabus/frontend-developer.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Front-end Web Developer", "description": "Build fast, responsive sites with HTML, CSS, JavaScript and React. Free 12-part syllabus, 16 weeks, capstone and certificate. Start free for 7 days.", "url": "https://thementorineschool.com/syllabus/frontend-developer/", "image": "https://thementorineschool.com/assets/og/syllabus/frontend-developer.jpg", "keywords": "front-end web developer course, HTML & CSS, JavaScript, React", "provider": {"@type": "EducationalOrganization", "name": "The Mentorine School", "url": "https://thementorineschool.com/"}, "inLanguage": "en", "isAccessibleForFree": false, "educationalCredentialAwarded": "Verified certificate on capstone completion", "syllabusSections": [{"@type": "Syllabus", "name": "Part 0 — Start Here: How This Guide Works"}, {"@type": "Syllabus", "name": "Part 1 — HTML: The Skeleton of Every Web Page"}, {"@type": "Syllabus", "name": "Part 2 — CSS: Making It Beautiful"}, {"@type": "Syllabus", "name": "Part 3 — JavaScript Fundamentals: Learning to Think Like a Programmer"}, {"@type": "Syllabus", "name": "Part 4 — The DOM: Making Web Pages Come Alive"}, {"@type": "Syllabus", "name": "Part 5 — Modern & Asynchronous JavaScript: Talking to the Internet"}, {"@type": "Syllabus", "name": "Part 6 — Professional Tooling: Git, npm, Vite & Tailwind"}, {"@type": "Syllabus", "name": "Part 7 — React: Building Real Applications"}, {"@type": "Syllabus", "name": "Part 8 — Integrating With Back Ends & Other Languages"}, {"@type": "Syllabus", "name": "Part 9 — Professional Practice: Debugging, Deployment & Getting Hired"}, {"@type": "Syllabus", "name": "Appendix A — Quick-Reference Cheat Sheets"}, {"@type": "Syllabus", "name": "Appendix B — The 16-Week Daily Study Plan"}], "offers": {"@type": "Offer", "category": "Partially Free", "url": "https://thementorineschool.com/register.html?plan=free"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "16 weeks"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thementorineschool.com/"}, {"@type": "ListItem", "position": 2, "name": "Tech & Development", "item": "https://thementorineschool.com/field.html?cat=tech"}, {"@type": "ListItem", "position": 3, "name": "Front-end Web Developer Syllabus", "item": "https://thementorineschool.com/syllabus/frontend-developer/"}]}]}</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.syl-hero{padding:clamp(3rem,8vw,5rem) 0 clamp(1.8rem,4vw,2.6rem)}
+.syl-hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:20ch}
+.syl-hero p{color:var(--ink-soft);max-width:60ch;margin-top:1rem}
+.syl-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+
+.notice{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.4rem;
+  background:var(--paper-2);margin-bottom:clamp(1.8rem,4vw,2.6rem);
+}
+.notice p{font-size:.9rem;color:var(--ink-soft)}
+.notice.open{border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+
+.roadmap{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:clamp(2rem,5vw,3rem)}
+.roadmap th{
+  text-align:left;font-weight:500;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink-faint);padding:.7rem .8rem;border-bottom:1px solid var(--line);
+}
+.roadmap td{padding:.85rem .8rem;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+.roadmap td:first-child{font-family:'Fraunces',serif;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.roadmap td:nth-child(2){color:var(--ink);font-weight:400}
+@media(max-width:680px){
+  .roadmap thead{display:none}
+  .roadmap, .roadmap tbody, .roadmap tr, .roadmap td{display:block;width:100%}
+  .roadmap tr{border-bottom:1px solid var(--line);padding:.6rem 0}
+  .roadmap td{border:none;padding:.25rem .2rem}
+}
+
+.module{border-bottom:1px solid var(--line-soft);padding:1.1rem 0}
+.module summary{
+  cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+}
+.module summary h3{font-size:1.15rem;letter-spacing:-.3px;font-weight:400}
+.module summary::after{content:"+";color:var(--accent);font-family:'Fraunces',serif;font-size:1.2rem}
+.module[open] summary::after{content:"–"}
+.module ul{list-style:none;margin-top:.9rem}
+.module li{padding:.4rem 0;font-size:.92rem;color:var(--ink-soft)}
+.module li::before{content:"—";color:var(--accent);margin-right:.7rem}
+
+.syl-cta{margin-top:clamp(2rem,5vw,3rem);display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+</style>
+<script>
+  window.LIVELINESS = { accent: "#0D8C4F", distance: 14, duration: 900, stagger: 90 };
+</script>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#courses">Courses</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="register.html">Register</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" id="loginCta" href="login.html">Student Login</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="syl-hero">
+  <div class="wrap narrow">
+    <div class="kicker">Course Syllabus</div>
+    <h1 id="sylTitle">Front-end Web Developer</h1>
+    <p id="sylSub">The complete front-end training — HTML, CSS, JavaScript, modern tooling and React, in 16 weeks.</p>
+    <div class="syl-meta" id="sylMeta"></div>
+  </div>
+</header>
+
+<main class="wrap narrow" style="padding-bottom:2rem">
+  <div class="notice" id="sylNotice"></div>
+
+  <div id="roadmapWrap" style="display:none">
+    <div class="kicker">The 16-Week Fast-Track Roadmap</div>
+    <table class="roadmap">
+      <thead><tr><th>Weeks</th><th>Part</th><th>What you master</th><th>Project milestone</th></tr></thead>
+      <tbody id="roadmapBody"></tbody>
+    </table>
+  </div>
+
+  <div class="kicker">Modules</div>
+  <div id="modules"><details class="module" open><summary><h3>Part 0 — Start Here: How This Guide Works</h3></summary><ul><li>0.1  Who This Guide Is For</li><li>0.2  The Golden Rules of Learning to Code</li><li>0.3  The 16-Week Fast-Track Roadmap</li><li>0.4  Setting Up Your Developer Workstation</li><li>0.5  How Each Lesson Is Structured</li></ul></details><details class="module"><summary><h3>Part 1 — HTML: The Skeleton of Every Web Page</h3></summary><ul><li>1.1  What Is HTML?</li><li>1.2  Your First Web Page (Practical)</li><li>1.3  The Essential Tags (Your Daily Vocabulary)</li><li>1.4  Attributes: Giving Tags Extra Information</li><li>1.5  Semantic HTML: Writing Pages That Mean Something</li><li>1.6  Forms: Collecting Information From Users</li><li>1.7  Tables and Media</li><li>1.8  Checkpoint Project: Your Personal Profile Page</li></ul></details><details class="module"><summary><h3>Part 2 — CSS: Making It Beautiful</h3></summary><ul><li>2.1  What Is CSS, and Three Ways to Use It</li><li>2.2  Selectors: Targeting What You Style</li><li>2.3  The Box Model: The Most Important Idea in CSS</li><li>2.4  Colour, Typography, and Units</li><li>2.5  Flexbox: Arranging Things in a Row or Column</li><li>2.6  CSS Grid: Two-Dimensional Layouts</li><li>2.7  Responsive Design: One Site, Every Screen</li><li>2.8  Transitions, Transforms, and CSS Variables</li><li>2.9  Checkpoint Project: Style Your Profile Into a Portfolio</li></ul></details><details class="module"><summary><h3>Part 3 — JavaScript Fundamentals: Learning to Think Like a Programmer</h3></summary><ul><li>3.1  What Is JavaScript, and Where Does It Run?</li><li>3.2  Variables: The Computer's Memory</li><li>3.3  Operators: Doing Things With Values</li><li>3.4  Conditionals: Teaching the Computer to Decide</li><li>3.5  Loops: Doing Things Repeatedly</li><li>3.6  Functions: Reusable Machines</li><li>3.7  Arrays: Ordered Lists of Anything</li><li>3.8  Objects: Describing Real-World Things</li><li>3.9  Checkpoint Project 1: The Number-Guessing Game</li><li>3.10  Checkpoint Project 2: Console Expense Tracker</li></ul></details><details class="module"><summary><h3>Part 4 — The DOM: Making Web Pages Come Alive</h3></summary><ul><li>4.1  What Is the DOM?</li><li>4.2  Selecting and Changing Elements</li><li>4.3  Events: Responding to the User</li><li>4.4  Project: The To-Do List (Every Developer's Rite of Passage)</li><li>4.5  localStorage: Remembering Data After the Tab Closes</li><li>4.6  Checkpoint Project: The Quiz App</li></ul></details><details class="module"><summary><h3>Part 5 — Modern & Asynchronous JavaScript: Talking to the Internet</h3></summary><ul><li>5.1  Modern JavaScript (ES6+) Power Features</li><li>5.2  Asynchronous JavaScript: The Restaurant Analogy</li><li>5.3  Promises and async/await</li><li>5.4  fetch(): Getting Real Data From Real Servers</li><li>5.5  Project: GitHub Profile Finder</li><li>5.6  Checkpoint Project: Live Weather App</li></ul></details><details class="module"><summary><h3>Part 6 — Professional Tooling: Git, npm, Vite & Tailwind</h3></summary><ul><li>6.1  Git & GitHub: The Developer's Time Machine</li><li>6.2  npm: The World's Largest Code Library</li><li>6.3  Vite: The Modern Build Tool</li><li>6.4  Tailwind CSS: Styling at Professional Speed</li><li>6.5  Checkpoint Project: Rebuild Your Portfolio With Modern Tooling</li></ul></details><details class="module"><summary><h3>Part 7 — React: Building Real Applications</h3></summary><ul><li>7.1  Why React, and How It Thinks</li><li>7.2  Components and JSX</li><li>7.3  Props: Passing Data Into Components</li><li>7.4  State: Data That Changes (the useState Hook)</li><li>7.5  Rendering Lists and Handling Forms</li><li>7.6  useEffect: Fetching Data and Side Effects</li><li>7.7  Multi-Page Apps With React Router</li><li>7.8  CAPSTONE: The Remote Job Finder</li></ul></details><details class="module"><summary><h3>Part 8 — Integrating With Back Ends & Other Languages</h3></summary><ul><li>8.1  How a Front End Talks to Everything Else</li><li>8.2  JavaScript + Node/Express: Your Own API in 25 Lines</li><li>8.3  JavaScript + Python: The Power Couple</li><li>8.4  JavaScript + PHP & WordPress: The Classic Web</li><li>8.5  Integrating Payments: Paystack in the Front End</li><li>8.6  WebAssembly: When JavaScript Needs a Turbocharger</li><li>8.7  Checkpoint Project: The Connected Dashboard</li></ul></details><details class="module"><summary><h3>Part 9 — Professional Practice: Debugging, Deployment & Getting Hired</h3></summary><ul><li>9.1  Debugging Like a Professional</li><li>9.2  Performance & Accessibility: The Professional's Edge</li><li>9.3  Deploying: Putting Your Work on the Real Internet</li><li>9.4  Your Portfolio and the Job Hunt</li><li>9.5  Your Daily Professional Habits, From Today</li></ul></details><details class="module"><summary><h3>Appendix A — Quick-Reference Cheat Sheets</h3></summary><ul><li>A.1  HTML Skeleton (memorise this)</li><li>A.2  CSS Essentials on One Page</li><li>A.3  JavaScript Essentials on One Page</li><li>A.4  Terminal & Git on One Page</li><li>A.5  Recommended Free Resources</li></ul></details><details class="module"><summary><h3>Appendix B — The 16-Week Daily Study Plan</h3></summary><ul><li>Full lesson set inside the training guide</li></ul></details></div>
+
+  <div class="syl-cta" id="sylCta"></div>
+</main>
+
+<footer class="footer" data-live="off">
+  <div class="wrap">
+    <span>Mentorine School by Ona Services — building the workforce of tomorrow, today.<br>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+    <a class="link-quiet" href="index.html">← Back to all courses</a>
+  </div>
+</footer>
+
+<a class="chip-float" href="#" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
+
+<script src="assets/app.js"></script>
+<script>
+MS.initTheme(); MS.initChat();
+if (MS.session()){
+  var cta = document.getElementById('loginCta');
+  cta.textContent = 'My Dashboard'; cta.href = 'dashboard.html';
+}
+
+var slug = 'frontend-developer';
+var track = MS.findTrack(slug);
+var syl = MS.getSyllabus(slug);
+
+if (!syl){
+  document.getElementById('sylTitle').textContent = 'Course not found';
+  document.getElementById('sylSub').textContent = 'Please return to the course catalogue and choose a track.';
+} else {
+  document.getElementById('sylTitle').innerHTML = syl.title;
+  document.getElementById('sylSub').textContent = syl.subtitle;
+
+  var unlocked = MS.isUnlocked(slug);
+  document.getElementById('sylMeta').innerHTML =
+    (track ? '<span class="badge">'+track.courses+'</span><span class="badge">'+track.duration+'</span>' : '') +
+    (unlocked ? '<span class="badge open">● Unlocked</span>' : '<span class="badge locked">🔒 Course locked</span>');
+
+  var n = document.getElementById('sylNotice');
+  if (unlocked){
+    n.classList.add('open');
+    var go = (track && track.training) ? 'access.html?course='+slug : 'dashboard.html';
+    n.innerHTML = '<p><strong>This course is unlocked for you.</strong> Pick up where you left off.</p>'+
+                  '<a class="btn" href="'+go+'">Continue learning <span class="arr">→</span></a>';
+  } else {
+    n.innerHTML = '<p><strong>The full course is locked until you register.</strong> The complete syllabus below is open — explore it, then unlock the course in one step.</p>'+
+                  '<a class="btn" href="register.html?course='+slug+'">Register to unlock <span class="arr">→</span></a>';
+  }
+
+  if (syl.roadmap){
+    document.getElementById('roadmapWrap').style.display = 'block';
+    document.getElementById('roadmapBody').innerHTML = syl.roadmap.map(function(r){
+      return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';
+    }).join('');
+  }
+
+  document.getElementById('modules').innerHTML = syl.modules.map(function(m, i){
+    return '<details class="module"'+(i===0?' open':'')+'><summary><h3>'+m.title+'</h3></summary>'+
+      '<ul>'+m.items.map(function(it){return '<li>'+it+'</li>';}).join('')+'</ul></details>';
+  }).join('');
+
+  document.getElementById('sylCta').innerHTML = unlocked
+    ? '<a class="btn" href="dashboard.html">Open my dashboard <span class="arr">→</span></a><a class="link-quiet" href="index.html#courses">Browse other tracks</a>'
+    : '<a class="btn" href="register.html?course='+slug+'">Register for this track <span class="arr">→</span></a><a class="link-quiet" href="index.html#courses">Browse other tracks</a>';
+}
+</script>
+<script src="assets/liveliness.js" defer></script>
+</body>
+</html>
