@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /backend/
 
 Sitemap: https://thementorineschool.com/sitemap.xml
