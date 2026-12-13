@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build First pilot — Full-Stack Developer · The Mentorine School</title>
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mentorine brand override — green accent, house fonts, stacked wordmark */
+:root{--accent:#0D8C4F;--accent-h:#0A6F3F;--brand-navy:#305D85;
+  --serif:'Fraunces',Georgia,serif;--sans:'DM Sans','Segoe UI',Calibri,sans-serif;}
+[data-theme="night"]{--accent:#2FB36B;--accent-h:#4CC684;--brand-navy:#8FB3D4;}
+.brand{display:flex;align-items:center;gap:.6rem}
+.brand .mark{height:30px;width:auto;display:block}
+.wm{display:flex;flex-direction:column;line-height:1.12;font-family:'Cinzel',serif}
+.wm-the{font-size:.34rem;font-weight:600;letter-spacing:4px;
+  background:linear-gradient(135deg,#79C24C,#0B8049);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-name{font-size:.6rem;font-weight:700;letter-spacing:1.6px;color:var(--brand-navy)}
+.wm-school{font-size:.44rem;font-weight:600;letter-spacing:3.2px;
+  background:linear-gradient(135deg,#79C24C,#0B8049);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-sub{font-size:.3rem;font-weight:400;letter-spacing:2.6px;color:var(--ink-faint);margin-top:2px}
+</style>
+<meta name="description" content="The Build First pilot course: start from the finished sign-up site, split it into parts, build each part and join them.">
+<style>
+/* ============================================================
+   The Complete JavaScript & HTML Developer Training Guide
+   Warm editorial minimalist — gold house style (#0D8C4F)
+   ============================================================ */
+:root{
+  --paper:#F7F5F0; --paper-2:#F0EDE5; --card:#FFFFFF;
+  --ink:#0A0A0A; --ink-soft:#5A5A5A; --ink-faint:#8A8378;
+  --accent:#0D8C4F; --accent-h:#0A6F3F;
+  --line:rgba(10,10,10,.12); --line-soft:rgba(10,10,10,.07);
+  --code-bg:#1B1814; --code-ink:#F2EEE6; --code-soft:#ADA79B;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:'Segoe UI',Calibri,'Helvetica Neue',Arial,sans-serif;
+  --mono:Consolas,'SF Mono',Menlo,monospace;
+}
+html[data-theme="night"]{
+  --paper:#14120F; --paper-2:#1B1814; --card:#1B1814;
+  --ink:#F2EEE6; --ink-soft:#ADA79B; --ink-faint:#6E685D;
+  --accent:#2FB36B; --accent-h:#4CC684;
+  --line:rgba(242,238,230,.14); --line-soft:rgba(242,238,230,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:1.0rem;line-height:1.7;
+  background-image:radial-gradient(var(--line-soft) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed;
+}
+a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- Header ---------- */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav{max-width:1000px;margin:0 auto;padding:.85rem 1.4rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.02rem;
+  text-decoration:none;letter-spacing:-.2px;white-space:nowrap}
+.brand .amp{color:var(--accent);font-style:italic}
+.nav-right{display:flex;align-items:center;gap:1.1rem}
+.nav-link{font-size:.86rem;font-weight:600;letter-spacing:.4px;
+  text-decoration:none;color:var(--ink-soft)}
+.nav-link:hover{color:var(--accent-h)}
+.theme-btn{border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+  border-radius:100px;width:34px;height:34px;cursor:pointer;font-size:.95rem;line-height:1}
+.theme-btn:hover{color:var(--accent-h);border-color:var(--accent)}
+
+/* ---------- Shared column ---------- */
+.col{max-width:760px;margin:0 auto;padding:0 1.4rem}
+.wide{max-width:1000px;margin:0 auto;padding:0 1.4rem}
+
+/* ---------- Kicker ---------- */
+.kicker{font-family:var(--sans);font-weight:600;font-size:.74rem;
+  letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:.7rem;margin:2.4rem 0 .8rem}
+.kicker::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent)}
+
+/* ---------- Part hero ---------- */
+.part-hero{padding:clamp(2.6rem,7vw,4.6rem) 0 1.4rem;border-bottom:1px solid var(--line-soft);margin-bottom:2.2rem}
+.part-hero .kicker{margin-top:0}
+.part-hero h1{font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.08;letter-spacing:-.8px;margin:0 0 1rem}
+.anchor-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
+.anchor-row a{font-size:.78rem;font-weight:600;text-decoration:none;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:100px;padding:.32rem .85rem;background:var(--card);
+  transition:border-color .25s,color .25s}
+.anchor-row a:hover{border-color:var(--accent);color:var(--accent-h)}
+
+/* ---------- Article content ---------- */
+article p{margin:0 0 1.05rem;color:var(--ink-soft);max-width:64ch}
+article p strong{color:var(--ink)}
+article h2{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:-.3px;
+  color:var(--ink);margin:2.8rem 0 1rem;padding-bottom:.45rem;
+  border-bottom:2px solid var(--accent);scroll-margin-top:84px;max-width:64ch}
+article h3{font-family:var(--serif);font-weight:700;font-size:1.18rem;
+  color:var(--ink);margin:2rem 0 .7rem}
+article h4{font-weight:700;font-size:1rem;color:var(--ink);margin:1.5rem 0 .5rem}
+article ul,article ol{margin:0 0 1.2rem;padding-left:1.4rem;color:var(--ink-soft);max-width:62ch}
+article li{margin-bottom:.45rem}
+article li::marker{color:var(--accent);font-weight:600}
+article em{color:var(--ink-faint)}
+.soft{color:var(--ink-faint)}
+.accent{color:var(--accent)}
+
+/* Inline code */
+article p code,article li code,td code{
+  font-family:var(--mono);font-size:.86em;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line-soft);
+  border-radius:4px;padding:.08em .38em;white-space:nowrap}
+html[data-theme="night"] article p code,
+html[data-theme="night"] article li code{color:var(--ink)}
+
+/* Code blocks — dark surface, the standing exception */
+article pre{
+  background:var(--code-bg);color:var(--code-ink);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:1.05rem 1.2rem;margin:0 0 1.4rem;overflow-x:auto;
+  font-family:var(--mono);font-size:.83rem;line-height:1.55}
+article pre code{background:none;border:none;padding:0;color:inherit;white-space:pre}
+.file-label{display:inline-flex;align-items:center;gap:.55rem;margin:.4rem 0 .45rem}
+.file-label .fl-tag{font-size:.66rem;font-weight:700;letter-spacing:2px;color:var(--accent)}
+.file-label code{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink-soft);
+  background:none;border:none;padding:0}
+.file-label + pre{margin-top:0}
+
+/* Callout */
+.callout{background:var(--card);border:1px solid var(--line-soft);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:1rem 1.2rem;margin:1.4rem 0 1.6rem}
+.callout .co-label{font-size:.7rem;font-weight:700;letter-spacing:2.2px;color:var(--accent);margin-bottom:.35rem}
+.callout p{margin:0;font-size:.95rem}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:.4rem 0 1.6rem;border:1px solid var(--line-soft);
+  border-radius:8px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th{background:var(--ink);color:var(--paper);text-align:left;font-weight:600;
+  font-size:.78rem;letter-spacing:.6px;padding:.65rem .85rem}
+html[data-theme="night"] th{background:var(--paper-2);color:var(--ink)}
+td{padding:.6rem .85rem;border-top:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:top}
+
+/* ---------- Pagination ---------- */
+.pager{display:flex;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line-soft);margin-top:3.4rem;padding:1.6rem 0 0}
+.pager a{flex:1;text-decoration:none;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);padding:.95rem 1.15rem;transition:border-color .25s}
+.pager a:hover{border-color:var(--accent)}
+.pager .dir{font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--accent);display:block;margin-bottom:.25rem}
+.pager .pt{font-family:var(--serif);font-weight:700;font-size:.98rem;color:var(--ink)}
+.pager a.next{text-align:right}
+.pager .ghost{visibility:hidden}
+
+/* ---------- Landing ---------- */
+.hero{padding:clamp(4rem,11vw,7.5rem) 0 clamp(2.5rem,6vw,4rem);text-align:left}
+.hero .kicker{margin-top:0}
+.hero h1{font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.5rem,7vw,4.4rem);line-height:1.04;letter-spacing:-1.5px;margin:0 0 1.3rem;max-width:16ch}
+.hero h1 .em{font-style:italic;color:var(--accent)}
+.hero .sub{font-size:1.07rem;color:var(--ink-soft);max-width:54ch;margin-bottom:2.2rem}
+.cta-row{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+  background:var(--ink);color:var(--paper);font-weight:600;font-size:.95rem;
+  padding:1rem 2.2rem;border-radius:2px;transition:background .25s}
+.btn-primary .arr{transition:transform .25s}
+.btn-primary:hover{background:var(--accent-h)}
+.btn-primary:hover .arr{transform:translateX(4px)}
+html[data-theme="night"] .btn-primary{background:var(--ink);color:var(--paper)}
+.link-quiet{font-size:.92rem;color:var(--ink-faint);text-decoration:underline;text-underline-offset:4px}
+.link-quiet:hover{color:var(--accent-h)}
+
+.stat-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);margin:1.6rem 0 0}
+.stat{padding:1.4rem 1rem;text-align:center;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:none}
+.stat .n{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3.5vw,2.2rem);
+  font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.1}
+.stat .l{font-size:.7rem;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--ink-faint);margin-top:.3rem}
+
+.section{padding:clamp(3rem,8vw,5.5rem) 0 0}
+.section-head{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,4vw,2.2rem);
+  letter-spacing:-.6px;margin:0 0 .7rem}
+.section-sub{color:var(--ink-soft);max-width:58ch;margin-bottom:2.2rem}
+
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.part-card{display:block;text-decoration:none;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:8px;padding:1.5rem 1.5rem 1.3rem;
+  transition:border-color .25s}
+.part-card:hover{border-color:var(--accent)}
+.part-card .pc-kicker{font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--accent);margin-bottom:.55rem}
+.part-card h3{font-family:var(--serif);font-weight:700;font-size:1.16rem;letter-spacing:-.2px;color:var(--ink);margin:0 0 .5rem}
+.part-card p{font-size:.88rem;color:var(--ink-soft);margin:0 0 .9rem;line-height:1.55}
+.part-card .pc-mile{font-size:.78rem;color:var(--ink-faint);border-top:1px solid var(--line-soft);padding-top:.7rem}
+.part-card .pc-mile strong{color:var(--ink-soft);font-weight:600}
+
+.proj-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.7rem}
+.proj{background:var(--card);border:1px solid var(--line-soft);border-radius:8px;
+  padding:.85rem 1.05rem;font-size:.86rem;color:var(--ink-soft);display:flex;gap:.6rem;align-items:baseline}
+.proj .dot{color:var(--accent);font-weight:700}
+
+.cta-band{margin:clamp(3.5rem,9vw,6rem) 0 0;border-top:1px solid var(--line);
+  padding:clamp(2.6rem,7vw,4.5rem) 0}
+.cta-band h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.5rem);
+  letter-spacing:-.6px;margin:0 0 .8rem;max-width:22ch}
+.cta-band p{color:var(--ink-soft);max-width:52ch;margin-bottom:2rem}
+
+/* ---------- Footer ---------- */
+footer.site{border-top:1px solid var(--line-soft);margin-top:4rem;padding:2.2rem 0 2.8rem}
+footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.82rem;color:var(--ink-faint)}
+.bm{font-weight:700;color:var(--ink)}
+.bm .bm-i{font-style:italic;color:var(--accent);margin-left:-0.08em}
+
+@media (max-width:640px){
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:none}
+  .pager{flex-direction:column}
+  .pager a.next{text-align:left}
+  .pager .ghost{display:none}
+}
+
+/* ---------- Auth (register/login) ---------- */
+.auth-wrap{max-width:430px;margin:clamp(3rem,9vw,6rem) auto 4rem;padding:0 1.4rem}
+.auth-card{background:var(--card);border:1px solid var(--line-soft);border-radius:10px;padding:2rem 1.8rem}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line-soft)}
+.auth-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;
+  font:600 .92rem var(--sans);color:var(--ink-faint);padding:.7rem 0;cursor:pointer}
+.auth-tabs button.active{color:var(--ink);border-bottom-color:var(--accent)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.74rem;font-weight:700;letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:.35rem}
+.field input{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:6px;
+  background:var(--paper);color:var(--ink);font:1rem var(--sans)}
+.field input:focus{outline:none;border-color:var(--accent)}
+.auth-btn{width:100%;border:0;border-radius:2px;background:var(--ink);color:var(--paper);
+  font:600 .98rem var(--sans);padding:.95rem;cursor:pointer;margin-top:.4rem}
+.auth-btn:hover{background:var(--accent-h)}
+.auth-msg{font-size:.85rem;margin-top:.8rem;min-height:1.2em}
+.auth-msg.err{color:#A04B4B}.auth-msg.ok{color:var(--accent-h)}
+.auth-note{font-size:.78rem;color:var(--ink-faint);text-align:center;margin-top:1.2rem}
+.welcome-chip{font-size:.8rem;color:var(--ink-soft);border:1px solid var(--line);
+  border-radius:100px;padding:.3rem .85rem;background:var(--card);white-space:nowrap}
+.welcome-chip b{color:var(--accent-h)}
+
+</style>
+
+
+<style>
+/* Build First pilot page */
+.bf-steps{list-style:none;counter-reset:s;display:grid;gap:.9rem;max-width:62ch}
+.bf-steps li{counter-increment:s;background:var(--card);border:1px solid var(--line-soft);border-radius:8px;padding:1rem 1.2rem 1rem 3.2rem;position:relative}
+.bf-steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1rem;font-family:var(--serif);font-weight:700;color:var(--accent)}
+.bf-table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--card);border:1px solid var(--line-soft);border-radius:8px;overflow:hidden}
+.bf-table th,.bf-table td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.bf-table th{font-size:.7rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink-faint)}
+.bf-table tr.join td{background:var(--paper-2)}
+.bf-table a{color:var(--accent)}
+.bf-box{background:var(--card);border:1px solid var(--line-soft);border-left:3px solid var(--accent);border-radius:8px;padding:1.1rem 1.3rem;max-width:62ch}
+.bf-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="site" data-live="off">
+  <nav class="nav">
+    <a class="brand" href="../../index.html" style="text-decoration:none">
+      <img class="mark" src="../../assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="index.html">Full guide</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="col">
+    <section class="hero">
+      <div class="kicker">Build First pilot · Full-Stack Developer</div>
+      <h1>Start with the <span class="em">finished site</span>. Then build it yourself.</h1>
+      <p class="sub">In this course you don't start with topic one. You start by using a real course sign-up site, looking inside it and drawing a map of its parts. Then you build each part, join them, and in about six weeks your own version is live.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#start">Start the day-one tour <span class="arr">→</span></a>
+        <a class="link-quiet" href="#modules">See the modules</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="section" id="class">
+      <div class="kicker">Your class</div>
+      <h2 class="section-head">When we meet and where to talk.</h2>
+      <div class="bf-box">
+        <p><strong>Sessions:</strong> <span id="bfSessions">Your teacher will share the session times before week one.</span></p>
+        <p style="margin-top:.6rem"><strong>Class group:</strong> <span id="bfGroup">The group link will appear here before week one.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="kicker">Module 0 · Day-one tour</div>
+      <h2 class="section-head">Use the finished project first.</h2>
+      <p class="section-sub">This is the site you will build. It is a practice copy, so nothing you type here reaches real students.</p>
+      <ol class="bf-steps">
+        <li>Open the <a href="../../buildfirst/signup/" target="_blank" rel="noopener">practice sign-up site</a> and register with a made-up name. Keep the code it gives you.</li>
+        <li>Try to sign up again with the same email. Notice that the site refuses it. Ask yourself how it knew.</li>
+        <li>In class, watch your row appear in the sheet and watch the admin approve it.</li>
+        <li>Draw your parts map: the face (pages), the look (styling), the brain (form checks), the memory (sheet and script) and the control room (admin page).</li>
+        <li>Then do <a href="../../buildfirst/signup/module-1-starter.html" target="_blank" rel="noopener">Module 1: live in an hour</a> and send your live link to the class group.</li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="wide">
+    <section class="section" id="modules">
+      <div class="kicker">The modules</div>
+      <h2 class="section-head">Ten modules and three join days.</h2>
+      <p class="section-sub">Each module builds one part of the site. The guide links open the parts of the full Full-Stack guide that teach what you need for that module.</p>
+      <div class="bf-scroll">
+      <table class="bf-table">
+        <thead><tr><th>#</th><th>You build</th><th>Done looks like</th><th>Read in the guide</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Day-one tour</td><td>You signed up on the finished site, saw your row and drew your parts map</td><td><a href="./part1.html">Part 1</a></td></tr>
+          <tr><td>1</td><td>Live in an hour</td><td>A one-line page with your name, live on GitHub Pages, link sent to the class group</td><td><a href="./part1.html">Part 1</a>, <a href="./part9.html">Part 9</a></td></tr>
+          <tr><td>2</td><td>Home page skeleton</td><td>Header, hero, course list and footer live</td><td><a href="./part2.html">Part 2</a></td></tr>
+          <tr><td>3</td><td>The look</td><td>Your home page looks like a real school site on phone and laptop</td><td><a href="./part2.html">Part 2</a></td></tr>
+          <tr class="join"><td>Join 1</td><td>The shop window</td><td>Face and look together, live, shown on a phone</td><td><a href="./part2.html">Part 2</a></td></tr>
+          <tr><td>4</td><td>Register form</td><td>A form with labels and a course dropdown</td><td><a href="./part2.html">Part 2</a></td></tr>
+          <tr><td>5</td><td>Form brain</td><td>Your form refuses bad input with friendly messages</td><td><a href="./part3.html">Part 3</a></td></tr>
+          <tr><td>6</td><td>The memory</td><td>A Google Sheet and Apps Script link that saves a sign-up and sends back a code</td><td><a href="./part1.html">Part 1</a>, <a href="./part4.html">Part 4</a></td></tr>
+          <tr class="join"><td>Join 2</td><td>Working sign-up</td><td>A classmate signs up on your live site and the row appears in your sheet</td><td><a href="./part3.html">Part 3</a>, <a href="./part6.html">Part 6</a></td></tr>
+          <tr><td>7</td><td>Control room</td><td>An admin page that asks for a key, lists sign-ups and approves one</td><td><a href="./part3.html">Part 3</a>, <a href="./part6.html">Part 6</a></td></tr>
+          <tr><td>8</td><td>Polish and protect</td><td>Loading message, an error when the internet drops, no double sign-ups</td><td><a href="./part4.html">Part 4</a></td></tr>
+          <tr class="join"><td>Join 3</td><td>The full site</td><td>Demo day: a visitor signs up and the admin approves, all live</td><td><a href="./part9.html">Part 9</a></td></tr>
+          <tr><td>9</td><td>Rebuild on your own</td><td>A second live project with the same parts, for a new purpose you choose</td><td>Your own notes</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="section" id="weeks">
+      <div class="kicker">Weekly plan</div>
+      <h2 class="section-head">Three sessions a week, six weeks.</h2>
+      <div class="bf-scroll">
+      <table class="bf-table">
+        <thead><tr><th>Week</th><th>Session 1</th><th>Session 2</th><th>Session 3</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Module 0: day-one tour</td><td>Module 1: live in an hour</td><td>Checks for modules 0 and 1</td></tr>
+          <tr><td>2</td><td>Module 2: home page skeleton</td><td>Module 3: the look</td><td>Join 1: the shop window</td></tr>
+          <tr><td>3</td><td>Module 4: register form</td><td>Module 5: form brain</td><td>Checks for modules 4 and 5</td></tr>
+          <tr><td>4</td><td>Module 6: the memory</td><td>Join 2: working sign-up</td><td>Checks and catch-up</td></tr>
+          <tr><td>5</td><td>Module 7: control room</td><td>Module 8: polish and protect</td><td>Join 3: demo day</td></tr>
+          <tr><td>6</td><td>Module 9: rebuild on your own</td><td>Review session</td><td></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="section" id="check">
+      <div class="kicker">Finishing a module</div>
+      <h2 class="section-head">Show it, say it, change it.</h2>
+      <div class="bf-box">
+        <p><strong>Show</strong> your part working, live. <strong>Say</strong> in your own words how it works. <strong>Change</strong> one thing your teacher asks for, on the spot. When you can do all three, the module is done.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="col">
+    <div><span class="bm">Mentorine<span class="bm-i">School</span></span> · mentorineschool.com</div>
+    <div>Build First pilot · Full-Stack Developer</div>
+    <div>&copy; 2026 Mentorine School by Ona Services Ltd. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"fullstack-developer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+/* Pilot settings: fill these in when the class details are ready. */
+var BUILDFIRST_CLASS = {
+  sessions: "",   // e.g. "Mon, Wed and Fri, 6:00 to 7:30 PM (Lagos time), on Google Meet"
+  group: ""       // e.g. "https://chat.whatsapp.com/..."
+};
+(function () {
+  var s = window.MS && MS.session();
+  if (!s) return; // gate.js has already sent them to log in
+  // Only pilot codes (MS-FULL-60-BF...) and all-course partners see this page.
+  var pilot = /^MS-FULL-60-BF/.test(String(s.accessCode || "")) || localStorage.getItem("ms_buildfirst") === s.email;
+  if (!pilot && !s.allCourses) { location.replace("index.html"); return; }
+  if (BUILDFIRST_CLASS.sessions) document.getElementById("bfSessions").textContent = BUILDFIRST_CLASS.sessions;
+  if (/^https:\/\//.test(BUILDFIRST_CLASS.group)) {
+    var g = document.getElementById("bfGroup"); g.textContent = "";
+    var a = document.createElement("a"); a.href = BUILDFIRST_CLASS.group; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Join the class group"; a.style.color = "var(--accent)"; g.appendChild(a);
+  }
+})();
+</script>
+<script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
+<script src="../../assets/liveliness.js" defer></script>
+</body>
+</html>

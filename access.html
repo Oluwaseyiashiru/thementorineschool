@@ -74,6 +74,13 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <div class="field"><label for="eCourse">Course to start with (switch any time)</label><select id="eCourse"></select></div>
       <button class="btn" type="submit" style="width:100%;justify-content:center">Activate my 3 months <span class="arr">→</span></button>
     </form>
+    <form id="bfForm" novalidate hidden>
+      <div class="field"><label for="bName">Full name</label><input id="bName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="field"><label for="bEmail">Email (the one you signed up with)</label><input id="bEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="bPass">Password (new, or the one you already use here)</label><input id="bPass" type="password" minlength="4" required placeholder="••••••••"></div>
+      <div class="field"><label for="bCode">Your Build First access code</label><input id="bCode" class="code-input" required autocomplete="off" spellcheck="false" placeholder="MS-FULL-60-BFXX-XXXX"></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Open my pilot course <span class="arr">→</span></button>
+    </form>
     <p id="gateHint" style="font-size:.78rem;color:var(--ink-faint);margin-top:1rem;text-align:center">Codes are issued once per student per course. Need yours? Chat with admissions via the ✆ button.</p>
   </div>
 </div>
@@ -88,14 +95,29 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 MS.initTheme(); MS.initChat();
 var params = new URLSearchParams(location.search);
 var viaErj = params.get('via') === 'erj';
+var viaBf = params.get('via') === 'buildfirst';
+var BF_HOME = 'training/fullstack/buildfirst.html';
 var student = MS.session();
-if (!student && !viaErj) location.replace('login.html');
+if (!student && !viaErj && !viaBf) location.replace('login.html');
 var course = params.get('course') || (student && student.course);
 var track = MS.findTrack(course);
 var syl = course && MS.getSyllabus(course);
 var trainingUrl = (track && track.training) || (syl && syl.training);
 
-if (!viaErj && student && course && MS.isUnlocked(course) && trainingUrl) {
+if (viaBf && student && /^MS-FULL-60-BF/.test(String(student.accessCode || '')) && MS.codeStatus().state === 'active') {
+  location.replace(BF_HOME);
+} else if (viaBf) {
+  /* Build First pilot: one form registers (or signs in) and activates the pilot code. */
+  document.querySelector('.kicker').textContent = 'Build First pilot';
+  document.getElementById('gateTitle').innerHTML = 'Open your <em class="ac">pilot course</em>.';
+  document.getElementById('gateSub').innerHTML = 'Use the same email you signed up with. Your access code is in your approval email.';
+  document.getElementById('gateHint').innerHTML = 'No code yet? Your code arrives by email once your place is approved.';
+  document.getElementById('gateForm').hidden = true;
+  document.getElementById('bfForm').hidden = false;
+  var bfCode = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (bfCode) document.getElementById('bCode').value = bfCode;
+  if (student) { document.getElementById('bName').value = student.name || ''; document.getElementById('bEmail').value = student.email || ''; }
+} else if (!viaErj && student && course && MS.isUnlocked(course) && trainingUrl) {
   if (student.course !== course) MS.switchCourse(course);
   location.replace(trainingUrl);
 } else if (!viaErj && student && (!trainingUrl || (student.course !== course && !student.allCourses))) {
@@ -124,6 +146,35 @@ document.getElementById('eShow').addEventListener('click', function(){
   var i = document.getElementById('eCode'), on = i.type === 'password';
   i.type = on ? 'text' : 'password'; this.textContent = on ? 'Hide' : 'Show'; this.setAttribute('aria-label', on ? 'Hide code' : 'Show code');
 });
+/* Build First pilot activation */
+document.getElementById('bfForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var errEl = document.getElementById('gateErr'); errEl.style.display = 'none';
+  function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
+  var name = document.getElementById('bName').value.trim(), email = document.getElementById('bEmail').value.trim().toLowerCase();
+  var pass = document.getElementById('bPass').value;
+  var code = document.getElementById('bCode').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || pass.length < 4) return err('Please fill in your name, a valid email and a password of at least 4 characters.');
+  var p = MS.parseCode(code, email);
+  if (!p.ok || p.tag !== 'FULL' || code.indexOf('MS-FULL-60-BF') !== 0) return err("That doesn't look like a Build First code. Copy it from your approval email. It starts MS-FULL-60-BF.");
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Opening…';
+  function done(){ localStorage.setItem('ms_buildfirst', email); location.href = BF_HOME; }
+  MS.register({ name:name, email:email, pass:pass, course:'fullstack-developer', tier:'Build First pilot', plan:'buildfirst', source:'buildfirst' })
+    .then(function(s){
+      // Already has a paid Full-stack code that is still running: keep it, just mark them as a pilot student.
+      var st = MS.codeStatus();
+      if (s.course === 'fullstack-developer' && s.codeVerified && st.state === 'active' && s.accessCode !== 'FREE-STARTER' && s.accessCode.indexOf('MS-FULL-60-BF') !== 0) return done();
+      return MS.verifyCode(code).then(function(ok){
+        if (ok) return done();
+        var why = MS.lastVerifyReason();
+        btn.disabled = false; btn.innerHTML = btn.dataset.label;
+        err(why === 'wrongtrack' ? 'This device has an account on a different course for that email. Chat with admissions on WhatsApp and we will move you to the pilot.' :
+            why === 'revoked' ? 'This code is no longer active. Please contact admissions on WhatsApp.' :
+            "We couldn't open your course with that code. Check it, or chat with admissions on WhatsApp.");
+      });
+    }, function(){ btn.disabled = false; btn.innerHTML = btn.dataset.label; err('Something went wrong. Please try again.'); });
+});
+
 /* ERJ activation: name + email + ERJ dashboard code */
 function erjCheck(raw){
   var P = window.ERJPasscode;

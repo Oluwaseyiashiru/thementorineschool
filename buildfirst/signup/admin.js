@@ -58,6 +58,13 @@ function renderRows(signups) {
       btn.textContent = "Approve";
       btn.addEventListener("click", function () { approve(s.ref, btn); });
       actionTd.appendChild(btn);
+    } else if (s.status === "APPROVED" && s.hasCode === false) {
+      // Approved before access codes were added: send them their code now.
+      const btn = document.createElement("button");
+      btn.className = "btn btn-small";
+      btn.textContent = "Send code";
+      btn.addEventListener("click", function () { approve(s.ref, btn); });
+      actionTd.appendChild(btn);
     }
     // Module 7 check idea: add a "Remove" button here that calls action "remove".
     tr.appendChild(actionTd);

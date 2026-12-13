@@ -130,6 +130,7 @@ A complete, installable (PWA) static website for The Mentorine School by Ona Ser
 - `backend/buildfirst-pilot-Code.gs` — its own Apps Script on its own Sheet, owned by mentorineschooltd@gmail.com. Sends emails through Brevo like the main backend. Separate from the live backend; it never touches real student tabs.
 - Until `buildfirst/signup/config.js` has the script's `/exec` link, the form runs in practice mode and saves only in the browser.
 - All pages are `noindex` and not in the sitemap.
+- **How approved learners get in:** approving a sign-up mints a normal Full-stack access code (`MS-FULL-60-BF..`, 60 days, signed like every other code) and emails a link to `access.html?via=buildfirst&code=...`. That one form registers them on the main site (a row lands in the live Students tab with plan "Build First pilot"), activates the code and opens `training/fullstack/buildfirst.html`, the pilot course page. Pilot students also see a "Build First pilot" link at the top of the Full-stack portal. Session times and the class group link are set in `BUILDFIRST_CLASS` at the bottom of `training/fullstack/buildfirst.html`.
 
 ## Deployment
 
