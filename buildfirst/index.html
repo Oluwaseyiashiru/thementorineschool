@@ -16,29 +16,30 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
-<style>
-.bf-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.bf-moves h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;margin:.2rem 0 .4rem}
-.bf-moves p{color:var(--ink-soft);font-size:.93rem}
-.bf-step{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
-.bf-table{width:100%;border-collapse:collapse;font-size:.92rem}
-.bf-table th,.bf-table td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
-.bf-table th{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
-.bf-table tr.join td{background:var(--paper-2);font-weight:500}
-.bf-table td:first-child{white-space:nowrap;color:var(--accent);font-weight:500}
-.bf-scroll{overflow-x:auto}
-.bf-check{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
-.bf-check strong{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem}
-.bf-check span{color:var(--ink-soft);font-size:.92rem}
-.bf-cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1.6rem}
-</style>
+<link rel="stylesheet" href="../assets/buildfirst.css">
 </head>
-<body>
+<body class="bf">
+<a class="bf-skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></symbol>
+    <symbol id="i-join" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8 4 2-4 2Z"/></symbol>
+    <symbol id="i-say" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  </defs>
+</svg>
 
-<nav class="nav" data-live="off">
+<nav class="nav" data-live="off" aria-label="Main">
   <div class="nav-inner">
     <a class="brand" href="../index.html">
-      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark">
+      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark" width="32" height="32">
       <span class="wm">
         <span class="wm-the">THE</span>
         <span class="wm-name">MENTORINE</span>
@@ -55,36 +56,39 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
     <div style="display:flex;align-items:center;gap:.6rem">
       <button class="theme-btn" aria-label="Toggle theme">◐</button>
       <a class="nav-cta" href="signup/">See the project</a>
-      <button class="menu-btn" aria-label="Menu">☰</button>
+      <button class="menu-btn" aria-label="Menu" aria-controls="navLinks">☰</button>
     </div>
   </div>
 </nav>
 
-<main>
-  <section class="section" style="padding-top:clamp(2.4rem,6vw,4rem)">
+<main id="main">
+  <section class="bf-hero">
     <div class="wrap">
       <div class="kicker">Full-Stack pilot · Build First: Hands-on Learning</div>
-      <h1 style="font-size:clamp(2rem,5vw,3rem);max-width:20ch">You'll build this site yourself, <em class="ac">piece by piece</em>.</h1>
-      <p style="color:var(--ink-soft);margin-top:1rem;max-width:58ch">In this pilot you start with the finished project, not the first topic. On day one you use a real course sign-up site, look inside it, and draw a map of its parts. Then you build each part, join them together, and in about five weeks you'll have built the whole thing and put it live.</p>
+      <h1>You'll build this site yourself, <em class="ac">piece by piece</em>.</h1>
+      <p class="lead">In this pilot you start with the finished project, not the first topic. On day one you use a real course sign-up site, look inside it, and draw a map of its parts. Then you build each part, join them together, and in about five weeks you'll have built the whole thing and put it live.</p>
       <div class="bf-cta">
-        <a class="btn" href="signup/">Open the finished project <span class="arr">→</span></a>
-        <a class="link-quiet" href="signup/module-1-starter.html">Module 1 starter page</a>
+        <a class="btn" href="signup/">Open the finished project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bf-link-arrow" href="signup/module-1-starter.html">Module 1 starter page</a>
       </div>
-      <p style="color:var(--ink-soft);margin-top:1.2rem;max-width:58ch;font-size:.95rem"><strong>Approved for the pilot?</strong> Your approval email has an access code. <a href="../register.html?course=fullstack-developer">Register</a> with the same email (or <a href="../login.html">log in</a>), enter the code, then open <strong>Build First pilot</strong> in your Full-stack portal.</p>
+      <div class="bf-note">
+        <span class="bf-ico" aria-hidden="true"><svg><use href="#i-key"/></svg></span>
+        <p><strong>Approved for the pilot?</strong> Your approval email has an access code. <a href="../register.html?course=fullstack-developer">Register</a> with the same email (or <a href="../login.html">log in</a>), enter the code, then open <strong>Build First pilot</strong> in your Full-stack portal.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="moves">
+  <section class="section bf-alt" id="moves">
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">How it works</div>
         <h2>Show, split, build, <em class="ac">join</em>.</h2>
       </div>
-      <div class="bf-moves">
-        <div class="card"><div class="bf-step">1 · Show</div><h3>See it working</h3><p>Sign up on the finished site and watch your row appear in the sheet.</p></div>
-        <div class="card"><div class="bf-step">2 · Split</div><h3>Take it apart</h3><p>Draw a map of the parts: the face, the look, the browser brain, the memory, the control room, going live.</p></div>
-        <div class="card"><div class="bf-step">3 · Build</div><h3>One piece at a time</h3><p>Each module builds one piece you can see working on its own.</p></div>
-        <div class="card"><div class="bf-step">4 · Join</div><h3>Put it together</h3><p>On join days you connect your pieces and watch the site grow.</p></div>
+      <div class="bf-grid c4">
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-eye"/></svg></span><div class="bf-step-label">1 · Show</div><h3>See it working</h3><p>Sign up on the finished site and watch your row appear in the sheet.</p></div>
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-split"/></svg></span><div class="bf-step-label">2 · Split</div><h3>Take it apart</h3><p>Draw a map of the parts: the face, the look, the browser brain, the memory, the control room, going live.</p></div>
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-build"/></svg></span><div class="bf-step-label">3 · Build</div><h3>One piece at a time</h3><p>Each module builds one piece you can see working on its own.</p></div>
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-join"/></svg></span><div class="bf-step-label">4 · Join</div><h3>Put it together</h3><p>On join days you connect your pieces and watch the site grow.</p></div>
       </div>
     </div>
   </section>
@@ -96,48 +100,38 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
         <h2>Ten modules, three <em class="ac">join days</em>.</h2>
         <p>You go live in the first hour. Every module after that upgrades something that already works.</p>
       </div>
-      <div class="bf-scroll">
-      <table class="bf-table">
-        <thead><tr><th>#</th><th>You build</th><th>Done looks like</th></tr></thead>
-        <tbody>
-          <tr><td>0</td><td>Day-one tour</td><td>You signed up on the finished site, saw your row and drew your parts map</td></tr>
-          <tr><td>1</td><td>Live in an hour</td><td>A one-line page with your name, live on GitHub Pages, link sent on WhatsApp</td></tr>
-          <tr><td>2</td><td>Home page skeleton</td><td>Header, hero, course list and footer live</td></tr>
-          <tr><td>3</td><td>The look</td><td>Your home page looks like a real school site on phone and laptop</td></tr>
-          <tr class="join"><td>Join 1</td><td>The shop window</td><td>Face and look together, live, shown on a phone</td></tr>
-          <tr><td>4</td><td>Register form</td><td>A form with labels and a course dropdown</td></tr>
-          <tr><td>5</td><td>Form brain</td><td>Your form refuses bad input with friendly messages</td></tr>
-          <tr><td>6</td><td>The memory</td><td>A Google Sheet and Apps Script link that saves a sign-up and sends back a code</td></tr>
-          <tr class="join"><td>Join 2</td><td>Working sign-up</td><td>A classmate signs up on your live site and the row appears in your sheet</td></tr>
-          <tr><td>7</td><td>Control room</td><td>An admin page that asks for a key, lists sign-ups and approves one</td></tr>
-          <tr><td>8</td><td>Polish and protect</td><td>Loading message, an error when the internet drops, no double sign-ups</td></tr>
-          <tr class="join"><td>Join 3</td><td>The full site</td><td>Demo day: a visitor signs up and the admin approves, all live</td></tr>
-          <tr><td>9</td><td>Rebuild on your own</td><td>A second live project with the same parts, for a new purpose you choose</td></tr>
-        </tbody>
-      </table>
-      </div>
+      <ol class="bf-path">
+        <li class="bf-mod"><span class="bf-num">0</span><div><h3>Day-one tour</h3><p class="done">You signed up on the finished site, saw your row and drew your parts map</p></div></li>
+        <li class="bf-mod"><span class="bf-num">1</span><div><h3>Live in an hour</h3><p class="done">A one-line page with your name, live on GitHub Pages, link sent on WhatsApp</p></div></li>
+        <li class="bf-mod"><span class="bf-num">2</span><div><h3>Home page skeleton</h3><p class="done">Header, hero, course list and footer live</p></div></li>
+        <li class="bf-mod"><span class="bf-num">3</span><div><h3>The look</h3><p class="done">Your home page looks like a real school site on phone and laptop</p></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>1</b></span><div><h3>The shop window</h3><p class="done">Face and look together, live, shown on a phone</p></div></li>
+        <li class="bf-mod"><span class="bf-num">4</span><div><h3>Register form</h3><p class="done">A form with labels and a course dropdown</p></div></li>
+        <li class="bf-mod"><span class="bf-num">5</span><div><h3>Form brain</h3><p class="done">Your form refuses bad input with friendly messages</p></div></li>
+        <li class="bf-mod"><span class="bf-num">6</span><div><h3>The memory</h3><p class="done">A Google Sheet and Apps Script link that saves a sign-up and sends back a code</p></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>2</b></span><div><h3>Working sign-up</h3><p class="done">A classmate signs up on your live site and the row appears in your sheet</p></div></li>
+        <li class="bf-mod"><span class="bf-num">7</span><div><h3>Control room</h3><p class="done">An admin page that asks for a key, lists sign-ups and approves one</p></div></li>
+        <li class="bf-mod"><span class="bf-num">8</span><div><h3>Polish and protect</h3><p class="done">Loading message, an error when the internet drops, no double sign-ups</p></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>3</b></span><div><h3>The full site</h3><p class="done">Demo day: a visitor signs up and the admin approves, all live</p></div></li>
+        <li class="bf-mod"><span class="bf-num">9</span><div><h3>Rebuild on your own</h3><p class="done">A second live project with the same parts, for a new purpose you choose</p></div></li>
+      </ol>
     </div>
   </section>
 
-  <section class="section" id="weeks">
+  <section class="section bf-alt" id="weeks">
     <div class="wrap">
       <div class="section-head">
         <div class="kicker">Suggested pace</div>
         <h2>Self-paced, about <em class="ac">six weeks</em>.</h2>
-        <p style="color:var(--ink-soft);max-width:58ch">Learn at your own pace. The class meets in its WhatsApp group for accountability at 8 PM (Lagos time) every Thursday and Friday.</p>
+        <p>Learn at your own pace. The class meets in its WhatsApp group for accountability at 8 PM (Lagos time) every Thursday and Friday.</p>
       </div>
-      <div class="bf-scroll">
-      <table class="bf-table">
-        <thead><tr><th>Week</th><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Module 0: day-one tour</td><td>Module 1: live in an hour</td><td>Checks for modules 0 and 1</td></tr>
-          <tr><td>2</td><td>Module 2: home page skeleton</td><td>Module 3: the look</td><td>Join 1: the shop window</td></tr>
-          <tr><td>3</td><td>Module 4: register form</td><td>Module 5: form brain</td><td>Checks for modules 4 and 5</td></tr>
-          <tr><td>4</td><td>Module 6: the memory</td><td>Join 2: working sign-up</td><td>Checks and catch-up</td></tr>
-          <tr><td>5</td><td>Module 7: control room</td><td>Module 8: polish and protect</td><td>Join 3: demo day</td></tr>
-          <tr><td>6</td><td>Module 9: rebuild on your own</td><td>Review</td><td></td></tr>
-        </tbody>
-      </table>
+      <div class="bf-grid c3">
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>1</b></div><ul><li>Module 0: day-one tour</li><li>Module 1: live in an hour</li><li>Checks for modules 0 and 1</li></ul></div>
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>2</b></div><ul><li>Module 2: home page skeleton</li><li>Module 3: the look</li><li class="j">Join 1: the shop window</li></ul></div>
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>3</b></div><ul><li>Module 4: register form</li><li>Module 5: form brain</li><li>Checks for modules 4 and 5</li></ul></div>
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>4</b></div><ul><li>Module 6: the memory</li><li class="j">Join 2: working sign-up</li><li>Checks and catch-up</li></ul></div>
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>5</b></div><ul><li>Module 7: control room</li><li>Module 8: polish and protect</li><li class="j">Join 3: demo day</li></ul></div>
+        <div class="bf-card bf-week"><div class="wk"><span>Week</span><b>6</b></div><ul><li>Module 9: rebuild on your own</li><li>Review</li></ul></div>
       </div>
     </div>
   </section>
@@ -148,16 +142,27 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
         <div class="kicker">The show-me check</div>
         <h2>You pass a module when you can do <em class="ac">all three</em>.</h2>
       </div>
-      <div class="bf-check">
-        <div class="card"><strong>Show it</strong><span>Demo your piece working.</span></div>
-        <div class="card"><strong>Say it</strong><span>Explain how it works in your own words.</span></div>
-        <div class="card"><strong>Change it</strong><span>Make one change your mentor asks for, on the spot.</span></div>
+      <div class="bf-grid c3">
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-show"/></svg></span><h3>Show it</h3><p>Demo your piece working.</p></div>
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-say"/></svg></span><h3>Say it</h3><p>Explain how it works in your own words.</p></div>
+        <div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-change"/></svg></span><h3>Change it</h3><p>Make one change your mentor asks for, on the spot.</p></div>
+      </div>
+      <div class="bf-end" style="margin-top:2.4rem">
+        <div class="bf-card">
+          <div><h3 style="font-size:1.4rem">Ready to see what you'll build?</h3><p>Open the finished sign-up site and try it like a real student.</p></div>
+          <a class="btn" href="signup/">Open the finished project <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<footer class="footer" data-live="off">
+  <div class="wrap">
+    <span>Build First: Hands-on Learning · Full-Stack pilot</span>
+    <span>&copy; 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span>
+  </div>
+</footer>
 
 <script src="../assets/app.js"></script>
 <script>MS.initTheme();</script>
