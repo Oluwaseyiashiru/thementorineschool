@@ -1,0 +1,258 @@
+/**
+ * THE MENTORINE SCHOOL — Build First pilot: the sign-up site's memory
+ * (Google Apps Script). Module 6 saves sign-ups, Module 7 is the control
+ * room's server side, Module 8 is the server's own rules.
+ *
+ * This is a SEPARATE Apps Script project from the live "Mentorine Backend".
+ * It lives on the pilot's own Sheet ("Mentorine Teaching Copy: Sign-ups"),
+ * owned by mentorineschooltd@gmail.com. It never touches the live Students,
+ * Partners or ERJ tabs.
+ *
+ * Emails go out through Brevo, the same way the live backend sends them,
+ * from admin@thementorineschool.com: one when a student registers (with
+ * their reference code) and one when the admin approves them.
+ *
+ * SECRETS — never put these in the website or GitHub.
+ *   Apps Script editor ▸ Project Settings (gear) ▸ Script properties ▸ Add:
+ *     ADMIN_KEY     the pilot's admin key (NOT the live site's key)
+ *     BREVO_KEY     xkeysib-…  (the same Brevo key the live backend uses)
+ *     SEND_EMAILS   yes        (leave it out to save sign-ups without emailing)
+ *
+ * SETUP (signed in as mentorineschooltd@gmail.com)
+ *   1. Open the pilot Sheet ▸ Extensions ▸ Apps Script. Paste this file over Code.gs. Save.
+ *   2. Add the script properties above.
+ *   3. Deploy ▸ New deployment ▸ Web app. Execute as: Me. Who has access: Anyone. Deploy, approve.
+ *   4. Put the /exec URL in buildfirst/signup/config.js.
+ *   If you edit this file later: Deploy ▸ Manage deployments ▸ ✏️ ▸ Version: New version ▸ Deploy.
+ */
+
+const SHEET_NAME = "SignUps";
+const HEADERS = ["Timestamp", "Ref", "Name", "Email", "Phone", "Course", "Status", "Approved At"];
+const COURSES = ["FullStack Web Development", "Frontend Basics", "Data Analysis", "UI/UX Design"];
+
+// Email (Brevo), same sender as the live backend.
+const SENDER = { name: "The Mentorine School", email: "admin@thementorineschool.com" };
+const SITE = "https://thementorineschool.com";
+const EMAILS_PER_DAY = 100; // a public practice form shouldn't be able to send unlimited mail
+
+/* ---------- Entry points ---------- */
+
+// Opening the /exec link in a browser shows this. Handy to check the script is live.
+function doGet() {
+  return reply({ ok: true, message: "Mentorine Build First pilot is running." });
+}
+
+// The site sends every request here as JSON text.
+function doPost(e) {
+  let data;
+  try {
+    data = JSON.parse(e.postData.contents);
+  } catch (err) {
+    return reply({ ok: false, error: "The request wasn't valid JSON." });
+  }
+
+  switch (data.action) {
+    case "register": return reply(register(data));
+    case "list":     return reply(listSignUps(data));
+    case "approve":  return reply(approve(data));
+    default:         return reply({ ok: false, error: "Unknown action." });
+  }
+}
+
+/* ---------- Module 6 and 8: save a sign-up ---------- */
+
+function register(data) {
+  const name = clean(data.name);
+  const email = clean(data.email).toLowerCase();
+  const phone = clean(data.phone);
+  const course = clean(data.course);
+
+  // Module 8: the server owns the rules. Check again here, even though the page checked.
+  if (name.length < 3) return { ok: false, error: "Please enter your full name." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "That email doesn't look right." };
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 14) return { ok: false, error: "Enter a phone number of 10 to 14 digits." };
+  if (COURSES.indexOf(course) === -1) return { ok: false, error: "Please choose a course from the list." };
+
+  // Only one request writes at a time, so two sign-ups can't clash.
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = getSheet();
+    const rows = readRows(sheet);
+
+    // Module 8: no double sign-ups for the same course.
+    const existing = rows.find(r => r.email === email && r.course === course);
+    if (existing) {
+      return { ok: false, error: "You've already registered for this course. Your code is " + existing.ref + "." };
+    }
+
+    const ref = newRef(rows);
+    // The ' in front keeps the phone as text, so the leading 0 isn't dropped.
+    sheet.appendRow([new Date(), ref, name, email, "'" + phone.replace(/^'/, ""), course, "PENDING", ""]);
+    const emailed = sendRegistered(name, email, course, ref);
+    return { ok: true, ref: ref, emailed: emailed };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ---------- Module 7: list and approve (admin key needed) ---------- */
+
+function listSignUps(data) {
+  if (!keyIsRight(data.key)) return { ok: false, error: "Wrong admin key." };
+  const rows = readRows(getSheet()).reverse(); // newest first
+  return { ok: true, signups: rows };
+}
+
+function approve(data) {
+  if (!keyIsRight(data.key)) return { ok: false, error: "Wrong admin key." };
+  const ref = clean(data.ref);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = getSheet();
+    const values = sheet.getDataRange().getValues();
+    for (let i = 1; i < values.length; i++) {
+      if (values[i][1] === ref) {
+        if (values[i][6] === "APPROVED") return { ok: true, ref: ref, already: true };
+        sheet.getRange(i + 1, 7, 1, 2).setValues([["APPROVED", new Date()]]);
+        const emailed = sendApproved(String(values[i][2]), String(values[i][3]), String(values[i][5]), ref);
+        return { ok: true, ref: ref, emailed: emailed };
+      }
+    }
+    return { ok: false, error: "No sign-up with code " + ref + "." };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ---------- Helpers ---------- */
+
+function keyIsRight(key) {
+  const realKey = PropertiesService.getScriptProperties().getProperty("ADMIN_KEY");
+  if (!realKey) return false; // no key set means nobody gets in
+  return String(key || "") === realKey;
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Turns the sheet into an array of objects: [{ ref, name, email, ... }]
+function readRows(sheet) {
+  const values = sheet.getDataRange().getValues();
+  return values.slice(1).filter(r => r[1]).map(r => ({
+    ref: String(r[1]),
+    name: String(r[2]),
+    email: String(r[3]).toLowerCase(),
+    phone: String(r[4]),
+    course: String(r[5]),
+    status: String(r[6] || "PENDING")
+  }));
+}
+
+function newRef(rows) {
+  const taken = new Set(rows.map(r => r.ref));
+  let ref;
+  do {
+    ref = "MTC-" + Utilities.getUuid().replace(/-/g, "").slice(0, 6).toUpperCase();
+  } while (taken.has(ref));
+  return ref;
+}
+
+// Trims text and stops a value like "=SUM(...)" from turning into a formula in the sheet.
+function clean(value) {
+  let text = String(value == null ? "" : value).trim().slice(0, 200);
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return text;
+}
+
+function reply(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- Email through Brevo (same setup as the live backend) ---------- */
+
+function sendRegistered(name, email, course, ref) {
+  return sendEmail_(name, email, "Your Build First sign-up code: " + ref,
+    "<p>Hi " + esc_(firstName_(name)) + ",</p>" +
+    "<p>You're registered for <strong>" + esc_(course) + "</strong> on the Build First pilot sign-up site.</p>" +
+    codeBox_(ref) +
+    "<p>We'll email you again once the admin approves your sign-up.</p>");
+}
+
+function sendApproved(name, email, course, ref) {
+  return sendEmail_(name, email, "You're approved: " + course,
+    "<p>Hi " + esc_(firstName_(name)) + ",</p>" +
+    "<p>Good news. Your sign-up for <strong>" + esc_(course) + "</strong> has been approved.</p>" +
+    codeBox_(ref));
+}
+
+function sendEmail_(name, email, subject, body) {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty("BREVO_KEY");
+  if (!key || props.getProperty("SEND_EMAILS") !== "yes") return false;
+  if (!email || /@example\.(com|org|net)$/i.test(email)) return false; // made-up test students
+
+  // Daily cap, so the public practice form can't be used to send lots of mail.
+  const today = Utilities.formatDate(new Date(), "Africa/Lagos", "yyyy-MM-dd");
+  const sentToday = props.getProperty("SENT_ON") === today ? Number(props.getProperty("SENT_COUNT") || 0) : 0;
+  if (sentToday >= EMAILS_PER_DAY) return false;
+  props.setProperties({ SENT_ON: today, SENT_COUNT: String(sentToday + 1) });
+
+  const html = '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#0A0A0A;max-width:560px;margin:auto">' +
+    '<div style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0D8C4F;margin-bottom:18px">THE MENTORINE SCHOOL</div>' +
+    body +
+    "<p>With you,<br>The Mentorine School team<br><span style=\"color:#8A8378\">Build First pilot · practice site</span></p></div>";
+  const payload = { sender: SENDER, to: [{ email: email, name: name }], replyTo: SENDER, subject: subject, htmlContent: html };
+  try {
+    const r = UrlFetchApp.fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "post", contentType: "application/json",
+      headers: { "api-key": key, accept: "application/json" },
+      payload: JSON.stringify(payload), muteHttpExceptions: true
+    });
+    return r.getResponseCode() >= 200 && r.getResponseCode() < 300;
+  } catch (err) {
+    return false; // the sign-up is already saved; a failed email shouldn't undo it
+  }
+}
+
+function codeBox_(ref) {
+  return '<div style="margin:20px 0;padding:16px 20px;border:2px solid #0D8C4F;border-radius:10px;text-align:center">' +
+    '<div style="font-size:12px;letter-spacing:2px;color:#5A5A5A;text-transform:uppercase">Your reference code</div>' +
+    '<div style="font-family:Consolas,Menlo,monospace;font-size:22px;letter-spacing:3px;font-weight:700;color:#0D8C4F;margin-top:6px">' + esc_(ref) + "</div></div>";
+}
+
+function firstName_(name) { return String(name).replace(/^'/, "").split(" ")[0] || "there"; }
+function esc_(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+/* ---------- For learners' own copies ---------- */
+
+// Run this once from the Apps Script editor to fill an empty sheet with made-up students.
+function seedTestData() {
+  const sheet = getSheet();
+  if (sheet.getLastRow() > 1) {
+    Logger.log("The sheet already has rows, so nothing was added.");
+    return;
+  }
+  const t = new Date();
+  const fake = [
+    ["MTC-A1B2C3", "Adaeze Okonkwo", "adaeze.test@example.com", "08000000001", "FullStack Web Development", "APPROVED"],
+    ["MTC-D4E5F6", "Tunde Bakare", "tunde.test@example.com", "08000000002", "Frontend Basics", "PENDING"],
+    ["MTC-G7H8J9", "Halima Sani", "halima.test@example.com", "08000000003", "Data Analysis", "APPROVED"],
+    ["MTC-K1L2M3", "Chinedu Eze", "chinedu.test@example.com", "08000000004", "UI/UX Design", "PENDING"],
+    ["MTC-N4P5Q6", "Funmi Adeyemi", "funmi.test@example.com", "08000000005", "FullStack Web Development", "PENDING"]
+  ];
+  fake.forEach(f => sheet.appendRow([t, f[0], f[1], f[2], "'" + f[3], f[4], f[5], f[5] === "APPROVED" ? t : ""]));
+}

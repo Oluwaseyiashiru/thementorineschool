@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Build First: Hands-on Learning — Full-Stack Pilot · The Mentorine School</title>
+<meta name="description" content="The Build First pilot for Full-Stack learners: see the finished project, take it apart, build each piece, join them back together.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.bf-moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.bf-moves h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem;margin:.2rem 0 .4rem}
+.bf-moves p{color:var(--ink-soft);font-size:.93rem}
+.bf-step{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.bf-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.bf-table th,.bf-table td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.bf-table th{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.bf-table tr.join td{background:var(--paper-2);font-weight:500}
+.bf-table td:first-child{white-space:nowrap;color:var(--accent);font-weight:500}
+.bf-scroll{overflow-x:auto}
+.bf-check{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.bf-check strong{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem}
+.bf-check span{color:var(--ink-soft);font-size:.92rem}
+.bf-cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:1.6rem}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#moves">How it works</a>
+      <a href="#modules">Modules</a>
+      <a href="#weeks">Weekly plan</a>
+      <a href="signup/">The project</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="signup/">See the project</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="section" style="padding-top:clamp(2.4rem,6vw,4rem)">
+    <div class="wrap">
+      <div class="kicker">Full-Stack pilot · Build First: Hands-on Learning</div>
+      <h1 style="font-size:clamp(2rem,5vw,3rem);max-width:20ch">You'll build this site yourself, <em class="ac">piece by piece</em>.</h1>
+      <p style="color:var(--ink-soft);margin-top:1rem;max-width:58ch">In this pilot you start with the finished project, not the first topic. On day one you use a real course sign-up site, look inside it, and draw a map of its parts. Then you build each part, join them together, and in about five weeks you'll have built the whole thing and put it live.</p>
+      <div class="bf-cta">
+        <a class="btn" href="signup/">Open the finished project <span class="arr">→</span></a>
+        <a class="link-quiet" href="signup/module-1-starter.html">Module 1 starter page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="moves">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+        <h2>Show, split, build, <em class="ac">join</em>.</h2>
+      </div>
+      <div class="bf-moves">
+        <div class="card"><div class="bf-step">1 · Show</div><h3>See it working</h3><p>Sign up on the finished site and watch your row appear in the sheet.</p></div>
+        <div class="card"><div class="bf-step">2 · Split</div><h3>Take it apart</h3><p>Draw a map of the parts: the face, the look, the browser brain, the memory, the control room, going live.</p></div>
+        <div class="card"><div class="bf-step">3 · Build</div><h3>One piece at a time</h3><p>Each module builds one piece you can see working on its own.</p></div>
+        <div class="card"><div class="bf-step">4 · Join</div><h3>Put it together</h3><p>On join days you connect your pieces and watch the site grow.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modules">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The modules</div>
+        <h2>Ten modules, three <em class="ac">join days</em>.</h2>
+        <p>You go live in the first hour. Every module after that upgrades something that already works.</p>
+      </div>
+      <div class="bf-scroll">
+      <table class="bf-table">
+        <thead><tr><th>#</th><th>You build</th><th>Done looks like</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Day-one tour</td><td>You signed up on the finished site, saw your row and drew your parts map</td></tr>
+          <tr><td>1</td><td>Live in an hour</td><td>A one-line page with your name, live on GitHub Pages, link sent on WhatsApp</td></tr>
+          <tr><td>2</td><td>Home page skeleton</td><td>Header, hero, course list and footer live</td></tr>
+          <tr><td>3</td><td>The look</td><td>Your home page looks like a real school site on phone and laptop</td></tr>
+          <tr class="join"><td>Join 1</td><td>The shop window</td><td>Face and look together, live, shown on a phone</td></tr>
+          <tr><td>4</td><td>Register form</td><td>A form with labels and a course dropdown</td></tr>
+          <tr><td>5</td><td>Form brain</td><td>Your form refuses bad input with friendly messages</td></tr>
+          <tr><td>6</td><td>The memory</td><td>A Google Sheet and Apps Script link that saves a sign-up and sends back a code</td></tr>
+          <tr class="join"><td>Join 2</td><td>Working sign-up</td><td>A classmate signs up on your live site and the row appears in your sheet</td></tr>
+          <tr><td>7</td><td>Control room</td><td>An admin page that asks for a key, lists sign-ups and approves one</td></tr>
+          <tr><td>8</td><td>Polish and protect</td><td>Loading message, an error when the internet drops, no double sign-ups</td></tr>
+          <tr class="join"><td>Join 3</td><td>The full site</td><td>Demo day: a visitor signs up and the admin approves, all live</td></tr>
+          <tr><td>9</td><td>Rebuild on your own</td><td>A second live project with the same parts, for a new purpose you choose</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="weeks">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Weekly plan</div>
+        <h2>Three sessions a week, <em class="ac">six weeks</em>.</h2>
+      </div>
+      <div class="bf-scroll">
+      <table class="bf-table">
+        <thead><tr><th>Week</th><th>Session 1</th><th>Session 2</th><th>Session 3</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Module 0: day-one tour</td><td>Module 1: live in an hour</td><td>Checks for modules 0 and 1</td></tr>
+          <tr><td>2</td><td>Module 2: home page skeleton</td><td>Module 3: the look</td><td>Join 1: the shop window</td></tr>
+          <tr><td>3</td><td>Module 4: register form</td><td>Module 5: form brain</td><td>Checks for modules 4 and 5</td></tr>
+          <tr><td>4</td><td>Module 6: the memory</td><td>Join 2: working sign-up</td><td>Checks and catch-up</td></tr>
+          <tr><td>5</td><td>Module 7: control room</td><td>Module 8: polish and protect</td><td>Join 3: demo day</td></tr>
+          <tr><td>6</td><td>Module 9: rebuild on your own</td><td>Review session</td><td></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The show-me check</div>
+        <h2>You pass a module when you can do <em class="ac">all three</em>.</h2>
+      </div>
+      <div class="bf-check">
+        <div class="card"><strong>Show it</strong><span>Demo your piece working.</span></div>
+        <div class="card"><strong>Say it</strong><span>Explain how it works in your own words.</span></div>
+        <div class="card"><strong>Change it</strong><span>Make one change your mentor asks for, on the spot.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+
+<script src="../assets/app.js"></script>
+<script>MS.initTheme();</script>
+</body>
+</html>

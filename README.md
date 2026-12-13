@@ -109,6 +109,7 @@ A complete, installable (PWA) static website for The Mentorine School by Ona Ser
 ├── training/mobile/    # gated portal — Mobile App Developer (index + part0–11)
 ├── training/dataanalyst/   # gated portal — Data Analyst (index + part0–11)
 ├── training/datascientist/ # gated portal — Data Scientist (index + part0–11)
+├── buildfirst/         # Build First pilot (Full-Stack): pilot home page + signup/ practice project
 └── assets/
     ├── style.css        # design tokens + components (day/night)
     ├── app.js           # course catalogue, syllabi, auth, theme
@@ -119,6 +120,16 @@ A complete, installable (PWA) static website for The Mentorine School by Ona Ser
     ├── icon-192.png     # PWA icon
     └── icon-512.png     # PWA icon
 ```
+
+## Build First pilot
+
+`buildfirst/` is the first course taught the Build First way (see github.com/Oluwaseyiashiru/buildfirst for the method): learners see a finished course sign-up site, take it apart and rebuild it in 10 modules.
+
+- `buildfirst/index.html` — the pilot home page learners open (house style, shared `assets/`).
+- `buildfirst/signup/` — the finished practice project they study and rebuild. Deliberately plain HTML, CSS and JS with no shared code, so beginners can read every line. Each section is labelled with the module that builds it.
+- `backend/buildfirst-pilot-Code.gs` — its own Apps Script on its own Sheet, owned by mentorineschooltd@gmail.com. Sends emails through Brevo like the main backend. Separate from the live backend; it never touches real student tabs.
+- Until `buildfirst/signup/config.js` has the script's `/exec` link, the form runs in practice mode and saves only in the browser.
+- All pages are `noindex` and not in the sitemap.
 
 ## Deployment
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Admin | Mentorine Build First Pilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="teaching-banner">Practice site for the Build First pilot class. <a href="../">Pilot home</a></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Mentorine<span>.</span></a>
+    <nav class="site-nav"><a href="index.html">Courses</a></nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         MODULE 7: CONTROL ROOM
+         The page asks for the admin key. The key is NOT written in
+         this file or in admin.js. The Apps Script checks it.
+         ============================================================ -->
+    <section class="form-card narrow" id="key-box">
+      <h1>Admin</h1>
+      <p class="lead">Enter the admin key to see sign-ups.</p>
+      <form id="key-form">
+        <div class="field">
+          <label for="admin-key">Admin key</label>
+          <input id="admin-key" type="password" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn btn-full">Open</button>
+        <p class="form-status" id="key-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="admin-panel" hidden>
+      <div class="admin-head">
+        <h1>Sign-ups</h1>
+        <div class="admin-actions">
+          <button class="btn btn-small btn-ghost" id="refresh-btn">Refresh</button>
+          <button class="btn btn-small btn-ghost" id="lock-btn">Lock</button>
+        </div>
+      </div>
+      <p class="form-status" id="panel-status" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table class="signups">
+          <thead>
+            <tr>
+              <th>Code</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="signup-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

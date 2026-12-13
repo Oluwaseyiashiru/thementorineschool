@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Mentorine Build First Pilot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="teaching-banner">Practice site for the Build First pilot class. Only enter details you are happy for your class to see. <a href="../">Pilot home</a></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Mentorine<span>.</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Courses</a>
+      <a href="register.html" class="btn btn-small" aria-current="page">Register</a>
+    </nav>
+  </header>
+
+  <main class="narrow">
+    <!-- ============================================================
+         MODULE 4: REGISTER FORM
+         Labels, input types, required fields and a course dropdown.
+         It looks right before any JavaScript runs.
+         ============================================================ -->
+    <section class="form-card">
+      <h1>Register for a course</h1>
+      <p class="lead">Fill this in and you'll get a reference code straight away.</p>
+
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <p class="error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="error" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone (WhatsApp)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="08012345678" required>
+          <p class="error" id="phone-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course" required>
+            <option value="">Choose a course</option>
+            <option>FullStack Web Development</option>
+            <option>Frontend Basics</option>
+            <option>Data Analysis</option>
+            <option>UI/UX Design</option>
+          </select>
+          <p class="error" id="course-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-full" id="submit-btn">Register</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Shown after a good sign-up (module 5 and Join 2) -->
+      <div class="thank-you" id="thank-you" hidden>
+        <h2>You're registered.</h2>
+        <p>Your reference code is</p>
+        <p class="ref-code" id="ref-code"></p>
+        <p class="small" id="thank-you-note">Keep this code. We&apos;ll let you know once you&apos;re approved.</p>
+        <a href="index.html" class="btn">Back to courses</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by the Build First pilot class at The Mentorine School.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

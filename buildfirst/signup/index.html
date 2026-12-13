@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentorine Build First Pilot | Courses</title>
+  <meta name="description" content="Practice sign-up site for the Mentorine Build First pilot.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============================================================
+       MODULE 2: HOME PAGE SKELETON
+       Header, hero, course list and footer, built with semantic HTML.
+       MODULE 3 (the look) styles everything here from style.css.
+       ============================================================ -->
+
+  <div class="teaching-banner">Practice site for the Build First pilot class. Only enter details you are happy for your class to see. <a href="../">Pilot home</a></div>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Mentorine<span>.</span></a>
+    <nav class="site-nav">
+      <a href="index.html" aria-current="page">Courses</a>
+      <a href="register.html" class="btn btn-small">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">The Mentorine School</p>
+      <h1>Learn by building real things.</h1>
+      <p class="lead">Pick a course, register in two minutes, and start building from day one.</p>
+      <a href="register.html" class="btn">Register for a course</a>
+    </section>
+
+    <section class="courses" aria-labelledby="courses-title">
+      <h2 id="courses-title">Our courses</h2>
+
+      <!-- Each course is one <article> card. Module 2 check: add a new card on request. -->
+      <div class="course-grid">
+        <article class="course-card">
+          <p class="course-tag">Track</p>
+          <h3>FullStack Web Development</h3>
+          <p>Build and launch real websites and web apps, from the page to the database.</p>
+          <a href="register.html?course=FullStack%20Web%20Development">Register &rarr;</a>
+        </article>
+
+        <article class="course-card">
+          <p class="course-tag">Track</p>
+          <h3>Frontend Basics</h3>
+          <p>HTML, CSS and JavaScript for people who have never written code.</p>
+          <a href="register.html?course=Frontend%20Basics">Register &rarr;</a>
+        </article>
+
+        <article class="course-card">
+          <p class="course-tag">Track</p>
+          <h3>Data Analysis</h3>
+          <p>Turn spreadsheets into answers with formulas, charts and simple reports.</p>
+          <a href="register.html?course=Data%20Analysis">Register &rarr;</a>
+        </article>
+
+        <article class="course-card">
+          <p class="course-tag">Track</p>
+          <h3>UI/UX Design</h3>
+          <p>Design screens people enjoy using, and test them with real users.</p>
+          <a href="register.html?course=UI%2FUX%20Design">Register &rarr;</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by the Build First pilot class at The Mentorine School. Sample courses for practice.</p>
+  </footer>
+</body>
+</html>
