@@ -27,7 +27,15 @@
  */
 
 const SHEET_NAME = "SignUps";
-const HEADERS = ["Timestamp", "Ref", "Name", "Email", "Phone", "Course", "Status", "Approved At"];
+const HEADERS = ["Timestamp", "Ref", "Name", "Email", "Phone", "Course", "Status", "Approved At", "Access code"];
+
+// Course access through the live site's existing login. On approval this script
+// mints a normal Mentorine access code for the Full-stack Developer track, the same
+// kind admissions issues, signed the same way as assets/app.js. Pilot codes start
+// MS-FULL-60-BF so the Full-stack portal knows to show the Build First course.
+const CODE_SALT = "Mentorine-Ona-2026";               // must match CODE_SALT in assets/app.js
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const PILOT_TRACK = { slug: "fullstack-developer", name: "Full-stack Developer", tag: "FULL", days: 60 };
 const COURSES = ["FullStack Web Development", "Frontend Basics", "Data Analysis", "UI/UX Design"];
 
 // Email (Brevo), same sender as the live backend.
@@ -116,9 +124,13 @@ function approve(data) {
     const values = sheet.getDataRange().getValues();
     for (let i = 1; i < values.length; i++) {
       if (values[i][1] === ref) {
-        if (values[i][6] === "APPROVED") return { ok: true, ref: ref, already: true };
-        sheet.getRange(i + 1, 7, 1, 2).setValues([["APPROVED", new Date()]]);
-        const emailed = sendApproved(String(values[i][2]), String(values[i][3]), String(values[i][5]), ref);
+        const hasCode = String(values[i][8] || "").indexOf("MS-") === 0;
+        if (values[i][6] === "APPROVED" && hasCode) return { ok: true, ref: ref, already: true };
+        // New approval, or approved before access codes existed: issue the code now.
+        const code = hasCode ? String(values[i][8]) : pilotCode_();
+        if (sheet.getRange(1, 9).getValue() === "") sheet.getRange(1, 9).setValue("Access code");
+        sheet.getRange(i + 1, 7, 1, 3).setValues([["APPROVED", values[i][7] || new Date(), code]]);
+        const emailed = sendApproved(String(values[i][2]), String(values[i][3]), code);
         return { ok: true, ref: ref, emailed: emailed };
       }
     }
@@ -158,7 +170,8 @@ function readRows(sheet) {
     email: String(r[3]).toLowerCase(),
     phone: String(r[4]),
     course: String(r[5]),
-    status: String(r[6] || "PENDING")
+    status: String(r[6] || "PENDING"),
+    hasCode: String(r[8] || "").indexOf("MS-") === 0
   }));
 }
 
@@ -192,11 +205,39 @@ function sendRegistered(name, email, course, ref) {
     "<p>We'll email you again once the admin approves your sign-up.</p>");
 }
 
-function sendApproved(name, email, course, ref) {
-  return sendEmail_(name, email, "You're approved: " + course,
+function sendApproved(name, email, code) {
+  const link = SITE + "/access.html?via=buildfirst&code=" + encodeURIComponent(code);
+  return sendEmail_(name, email, "You're in: open your Build First course",
     "<p>Hi " + esc_(firstName_(name)) + ",</p>" +
-    "<p>Good news. Your sign-up for <strong>" + esc_(course) + "</strong> has been approved.</p>" +
-    codeBox_(ref));
+    "<p><strong>You're in.</strong> Your place in the Build First pilot is approved. Here is your access code:</p>" +
+    codeBox_(code, "Your access code") +
+    '<p><a href="' + link + '" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600">Open my pilot course</a></p>' +
+    "<p>On that page, type your name, this email (<strong>" + esc_(email) + "</strong>) and a password you will remember. Your code is filled in for you. Then press <strong>Open my pilot course</strong>.</p>" +
+    "<p>Next time, log in at thementorineschool.com with the same email and password, open your Full-stack training portal and click <strong>Build First pilot</strong> at the top. Your login is saved on the phone or laptop you use, so if you switch devices, use the button above again.</p>");
+}
+
+// MS-FULL-60-BFxx-SIG: a normal Full-stack code for 60 days, marked as a pilot code.
+function pilotCode_() {
+  let rand = "BF";
+  for (let i = 0; i < 2; i++) rand += CODE_ALPHABET.charAt(Math.floor(Math.random() * CODE_ALPHABET.length));
+  const base = "MS-" + PILOT_TRACK.tag + "-" + PILOT_TRACK.days + "-" + rand;
+  return base + "-" + signChars_(base + "|" + CODE_SALT, 4);
+}
+
+// Same maths as signChars() in assets/app.js, so the site accepts the code offline.
+function signChars_(str, n) {
+  let h1 = 0x811c9dc5, h2 = 0x1234567;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = (h1 ^ c) >>> 0; h1 = (h1 * 0x01000193) >>> 0;
+    h2 = (((h2 << 5) - h2) + c) >>> 0;
+  }
+  let out = "", mix = (h1 ^ h2) >>> 0;
+  for (let k = 0; k < n; k++) {
+    out += CODE_ALPHABET.charAt(mix % CODE_ALPHABET.length);
+    mix = (Math.floor(mix / CODE_ALPHABET.length) + h1 + (k + 1) * 2654435761) >>> 0;
+  }
+  return out;
 }
 
 function sendEmail_(name, email, subject, body) {
@@ -228,9 +269,9 @@ function sendEmail_(name, email, subject, body) {
   }
 }
 
-function codeBox_(ref) {
+function codeBox_(ref, label) {
   return '<div style="margin:20px 0;padding:16px 20px;border:2px solid #0D8C4F;border-radius:10px;text-align:center">' +
-    '<div style="font-size:12px;letter-spacing:2px;color:#5A5A5A;text-transform:uppercase">Your reference code</div>' +
+    '<div style="font-size:12px;letter-spacing:2px;color:#5A5A5A;text-transform:uppercase">' + (label || "Your reference code") + '</div>' +
     '<div style="font-family:Consolas,Menlo,monospace;font-size:22px;letter-spacing:3px;font-weight:700;color:#0D8C4F;margin-top:6px">' + esc_(ref) + "</div></div>";
 }
 
