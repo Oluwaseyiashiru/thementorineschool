@@ -310,7 +310,7 @@ footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:w
   <div class="col">
     <section class="section" id="class">
       <div class="kicker">Your class</div>
-      <h2 class="section-head">When we meet and where to talk.</h2>
+      <h2 class="section-head">Your pace, with a group to keep you going.</h2>
       <div class="bf-box">
         <p><strong>Sessions:</strong> <span id="bfSessions">Your teacher will share the session times before week one.</span></p>
         <p style="margin-top:.6rem"><strong>Class group:</strong> <span id="bfGroup">The group link will appear here before week one.</span></p>
@@ -324,9 +324,9 @@ footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:w
       <ol class="bf-steps">
         <li>Open the <a href="../../buildfirst/signup/" target="_blank" rel="noopener">practice sign-up site</a> and register with a made-up name. Keep the code it gives you.</li>
         <li>Try to sign up again with the same email. Notice that the site refuses it. Ask yourself how it knew.</li>
-        <li>In class, watch your row appear in the sheet and watch the admin approve it.</li>
+        <li>Post your reference code in the class group. At the next 8 PM check-in you will see your row in the sheet and watch it get approved.</li>
         <li>Draw your parts map: the face (pages), the look (styling), the brain (form checks), the memory (sheet and script) and the control room (admin page).</li>
-        <li>Then do <a href="../../buildfirst/signup/module-1-starter.html" target="_blank" rel="noopener">Module 1: live in an hour</a> and send your live link to the class group.</li>
+        <li>Then do <a href="../../buildfirst/signup/module-1-starter.html" target="_blank" rel="noopener">Module 1: live in an hour</a> and post your live link in the class group.</li>
       </ol>
     </section>
   </div>
@@ -359,18 +359,19 @@ footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:w
     </section>
 
     <section class="section" id="weeks">
-      <div class="kicker">Weekly plan</div>
-      <h2 class="section-head">Three sessions a week, six weeks.</h2>
+      <div class="kicker">Suggested pace</div>
+      <h2 class="section-head">About six weeks at three steps a week.</h2>
+      <p class="section-sub">You can go faster or slower. Bring what you finished each week to the Thursday and Friday check-ins.</p>
       <div class="bf-scroll">
       <table class="bf-table">
-        <thead><tr><th>Week</th><th>Session 1</th><th>Session 2</th><th>Session 3</th></tr></thead>
+        <thead><tr><th>Week</th><th>Step 1</th><th>Step 2</th><th>Step 3</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Module 0: day-one tour</td><td>Module 1: live in an hour</td><td>Checks for modules 0 and 1</td></tr>
           <tr><td>2</td><td>Module 2: home page skeleton</td><td>Module 3: the look</td><td>Join 1: the shop window</td></tr>
           <tr><td>3</td><td>Module 4: register form</td><td>Module 5: form brain</td><td>Checks for modules 4 and 5</td></tr>
           <tr><td>4</td><td>Module 6: the memory</td><td>Join 2: working sign-up</td><td>Checks and catch-up</td></tr>
           <tr><td>5</td><td>Module 7: control room</td><td>Module 8: polish and protect</td><td>Join 3: demo day</td></tr>
-          <tr><td>6</td><td>Module 9: rebuild on your own</td><td>Review session</td><td></td></tr>
+          <tr><td>6</td><td>Module 9: rebuild on your own</td><td>Review</td><td></td></tr>
         </tbody>
       </table>
       </div>
@@ -382,7 +383,7 @@ footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:w
       <div class="kicker">Finishing a module</div>
       <h2 class="section-head">Show it, say it, change it.</h2>
       <div class="bf-box">
-        <p><strong>Show</strong> your part working, live. <strong>Say</strong> in your own words how it works. <strong>Change</strong> one thing your teacher asks for, on the spot. When you can do all three, the module is done.</p>
+        <p><strong>Show</strong> your part working, live. <strong>Say</strong> in your own words how it works. <strong>Change</strong> one thing your mentor asks for, on the spot. You can do your check at a Thursday or Friday check-in. When you can do all three, the module is done.</p>
       </div>
     </section>
   </div>
@@ -403,8 +404,15 @@ footer.site .col{display:flex;justify-content:space-between;gap:1rem;flex-wrap:w
 <script>
 /* Pilot settings: fill these in when the class details are ready. */
 var BUILDFIRST_CLASS = {
-  sessions: "",   // e.g. "Mon, Wed and Fri, 6:00 to 7:30 PM (Lagos time), on Google Meet"
-  group: ""       // e.g. "https://chat.whatsapp.com/..."
+  sessions: "You learn at your own pace. The class meets in the WhatsApp group for accountability at 8 PM (Lagos time) every Thursday and Friday.",
+  // One WhatsApp group per course. The page shows the student's own course group,
+  // or all of them if it can't tell which course they are on.
+  groups: [
+    { course: "data-analyst",        label: "Data Analyst",                    url: "https://chat.whatsapp.com/LqA2oWJjdqCKjHSK457JF3?s=cl&p=a&iam=2" },
+    { course: "frontend-developer",  label: "Front End Basis (How to Code)",   url: "https://chat.whatsapp.com/JpUjDjVoZJVFYNC37251WL?s=cl&p=a&iam=2" },
+    { course: "fullstack-developer", label: "Full Stack Web Development",      url: "https://chat.whatsapp.com/CnlrVbHr1ru1NUZcLiasb1?s=cl&p=a&iam=2" },
+    { course: "product-designer",    label: "UI/UX Design",                    url: "https://chat.whatsapp.com/FLoTt2sCDAP5aTpswz1PnI?s=cl&p=a&iam=2" }
+  ]
 };
 (function () {
   var s = window.MS && MS.session();
@@ -413,10 +421,16 @@ var BUILDFIRST_CLASS = {
   var pilot = /^MS-FULL-60-BF/.test(String(s.accessCode || "")) || localStorage.getItem("ms_buildfirst") === s.email;
   if (!pilot && !s.allCourses) { location.replace("index.html"); return; }
   if (BUILDFIRST_CLASS.sessions) document.getElementById("bfSessions").textContent = BUILDFIRST_CLASS.sessions;
-  if (/^https:\/\//.test(BUILDFIRST_CLASS.group)) {
+  var all = (BUILDFIRST_CLASS.groups || []).filter(function (x) { return /^https:\/\//.test(x.url); });
+  var mine = all.filter(function (x) { return x.course === s.course; });
+  var show = mine.length ? mine : all;
+  if (show.length) {
     var g = document.getElementById("bfGroup"); g.textContent = "";
-    var a = document.createElement("a"); a.href = BUILDFIRST_CLASS.group; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "Join the class group"; a.style.color = "var(--accent)"; g.appendChild(a);
+    show.forEach(function (x, i) {
+      if (i) g.appendChild(document.createTextNode(" · "));
+      var a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = mine.length ? "Join the " + x.label + " WhatsApp group" : x.label; a.style.color = "var(--accent)"; g.appendChild(a);
+    });
   }
 })();
 </script>
