@@ -71,7 +71,7 @@ def ms_cta(lt, head, sub, pills, button, foot2='or chat with admissions on Whats
     a = ease(P(lt, 0, 0.6)); o = T(W/2, 330, '// THE MENTORINE SCHOOL', 32, GOLD, 700, 'JetBrains Mono', op=a)
     for i, l in enumerate(head): o += T(W/2, 520 + i*130, l, 112, GOLD if i == len(head)-1 else CREAM, 800, 'Inter Display', op=ease(P(lt, 0.2+i*0.2, 0.8+i*0.2)))
     y0 = 520 + len(head)*130 + 70
-    b = ease(P(lt, 1.4, 2)); o += T(W/2, y0+40, 'from', 40, GREY, 500, op=b) + T(W/2, y0+200, '₦50,000', 170, GOLD, 800, 'Inter Display', op=b) + T(W/2, y0+270, sub, 40, CREAM, 500, op=b)
+    b = ease(P(lt, 1.4, 2)); o += T(W/2, y0+40, 'Start with', 40, GREY, 500, op=b) + T(W/2, y0+190, '7 days free', 150, GOLD, 800, 'Inter Display', op=b) + T(W/2, y0+270, sub, 40, CREAM, 500, op=b)
     o += pill_row(y0 + 320, pills, ease(P(lt, 2.2, 2.8)), 30)
     d = ease(P(lt, 3, 3.6)); pulse = 1 + 0.03*math.sin(lt*6); yb = y0 + 450
     o += (f'<g opacity="{d:.2f}" transform="translate(540,{yb+52}) scale({pulse:.3f}) translate(-540,{-(yb+52)})">'

@@ -27,7 +27,9 @@ def cta(lt,head,sub,pills,button,foot2='or WhatsApp 0703 313 4979',tag='// 30-DA
     return o
 
 def tts(text,voice,rate,pitch,f):
-    if not os.path.exists(f+'.wav'):
+    if voice=='HER':  # the presenter's voice: finished recordings, see her-voice/
+        f='her-voice/'+rate
+    elif not os.path.exists(f+'.wav'):
         subprocess.run(['edge-tts','--proxy',PROXY,'--voice',voice,f'--rate={rate}',f'--pitch={pitch}','--text',text,'--write-media',f+'.mp3'],check=True,capture_output=True,env=dict(os.environ,SSL_CERT_FILE='/root/.ccr/ca-bundle.crt'))
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f+'.mp3','-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-ar','44100',f+'.wav'],check=True)
     return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f+'.wav'],capture_output=True,text=True).stdout)
@@ -51,9 +53,9 @@ def build(name,beats,prog,step=0.5,stills=None):
     for i,b in enumerate(beats):
         d=0
         if b.get('say'):
-            v,r,p,txt=b['say']; d=tts(txt,v,r,p,f'{name}_vo/{i:02d}')
+            v,r,p,txt=b['say']; f=f'her-voice/{r}' if v=='HER' else f'{name}_vo/{i:02d}'; b['wav']=f+'.wav'; d=tts(txt,v,r,p,f)
         pre=b.get('pre',0.3); L=max(b.get('min',0),pre+d+b.get('post',0.5))
-        tl.append(dict(start=t,len=L,vo=(t+pre) if d else None,scene=b.get('scene',i),draw=b['draw'])); t+=L
+        tl.append(dict(start=t,len=L,vo=(t+pre) if d else None,scene=b.get('scene',i),draw=b['draw'],wav=b.get('wav'))); t+=L
     total=t; print(name,'total',round(total,1))
     bounds=[tl[i]['start'] for i in range(1,len(tl)) if tl[i]['scene']!=tl[i-1]['scene']]
     def frame(tt):
@@ -73,7 +75,7 @@ def build(name,beats,prog,step=0.5,stills=None):
     ins=[];fl=[];labs=[]
     for i,b in enumerate(tl):
         if b['vo'] is None: continue
-        ins+=['-i',f'{name}_vo/{i:02d}.wav']; n=len(labs); ms=int(b['vo']*1000)
+        ins+=['-i',b['wav']]; n=len(labs); ms=int(b['vo']*1000)
         fl.append(f'[{n}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={ms}|{ms},volume=1.6[v{n}]'); labs.append(f'[v{n}]')
     m=len(labs); ins+=['-i',f'{name}_vo/music.wav']
     fc=';'.join(fl)+f';{"".join(labs)}amix=inputs={m}:normalize=0,apad=whole_dur={total},asplit[a1][a2];[{m}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.13[mu];[mu][a2]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=400[md];[md][a1]amix=inputs=2:normalize=0,alimiter=limit=0.95,atrim=0:{total}[out]'

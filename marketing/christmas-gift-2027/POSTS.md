@@ -8,7 +8,7 @@ The offer, as the page states it: any one course for a gift of ₦1,000 and abov
 
 ## 1. WhatsApp Status
 
-Post the three `whatsapp-status` images in order, then the vertical video.
+Post the three `whatsapp-status` images in order, then `video-short-20s.mp4`.
 
 Text for the last one:
 

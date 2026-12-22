@@ -5,5 +5,5 @@ await Promise.all([0,1,2,3].map(async w=>{const p=await b.newPage();for(let i=w;
 const o=await p.evaluate(()=>[...document.querySelectorAll('h1,p,.li,.btn,.foot,.top')].filter(e=>{const r=e.getBoundingClientRect();return r.left<20||r.right>innerWidth-20||r.top<10||r.bottom>innerHeight-10}).length);if(o)console.log('OVERFLOW',c,o);
 await p.screenshot({path:'k/f/'+c+'.png'})}}))}
 else{const L=process.argv[3]=='L',D=require('./k/vo/d.json');const p=await b.newPage({viewport:L?{width:1920,height:1080}:{width:1080,height:1920}});
-for(let v=0;v<7;v++){await p.goto(B+'v='+v);await p.evaluate(()=>document.fonts.ready);await p.evaluate(t=>seek(t),D[v]);await p.screenshot({path:`k/f/v${process.argv[3]}${v}.png`})}}
+for(let v=0;v<9;v++){await p.goto(B+'v='+v);await p.evaluate(()=>document.fonts.ready);await p.evaluate(t=>seek(t),D[v]);await p.screenshot({path:`k/f/v${process.argv[3]}${v}.png`})}}
 await b.close()})()

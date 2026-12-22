@@ -73,21 +73,21 @@ def s6(lt, L):
     o += f'<path d="M{760} 1325 q0 -30 22 -30 h24 q22 0 22 30z" fill="{CREAM}"/>' + f'<path d="M790 1280 q8 -20 0 -40 M805 1280 q8 -20 0 -40" stroke="{GREY}" stroke-width="4" fill="none" opacity="{0.5+0.5*math.sin(lt*3):.2f}"/>'
     return o + ground() + bubble(60, 600, 560, 170, ['No more three hours', 'for road!'], P(lt, 0.3, 0.8), size=38, tail='left')
 
-def s7(lt, L): return ms_cta(lt, ['Your remote', 'career starts', 'here.'], '1 track · 30 days · Starter plan', ['40+ tracks', 'Capstone project', 'Certificate'], 'thementorineschool.com')
+def s7(lt, L): return ms_cta(lt, ['Your remote', 'career starts', 'here.'], 'Any one course · no card, no payment', ['40+ tracks', 'Capstone project', 'Certificate'], 'thementorineschool.com')
 
-NARR = lambda s: (NV, '+5%', '+0Hz', s)      # Ezinne, narrator
+NARR = lambda k, s: ('HER', k, '', s)      # the Christmas gift presenter's voice, narrator
 DANIEL = lambda s: (MV, '+3%', '+0Hz', s)     # Abeo
 GRACE = lambda s: (NV, '+8%', '+12Hz', s)
 beats = [
- dict(say=NARR("Meet Daniel. Every single day, three hours in Lagos traffic."), draw=s1, scene='a', post=0.3),
+ dict(say=NARR("d0", "Meet Daniel. Every single day, three hours in Lagos traffic."), draw=s1, scene='a', post=0.3),
  dict(say=DANIEL("Na so we dey every day. Small salary, long road."), draw=s1b, scene='a', pre=0.1, post=0.5),
  dict(say=GRACE("Daniel, why you no learn skill for remote work?"), draw=s2, scene='b', pre=1.0, post=0.2),
  dict(say=DANIEL("Remote work? Where I go even start?"), draw=s2b, scene='b', pre=0.1, post=0.5),
- dict(say=NARR("So Daniel joined The Mentorine School. Over forty career tracks, in tech, design, marketing, business and support."), draw=s3, post=0.6),
- dict(say=NARR("He chose Data Analyst and learned at his own pace. Guided parts, practical work in every one, and a capstone project for his portfolio."), draw=s4, post=0.6),
- dict(say=NARR("When he finished, he got a verified certificate to show employers."), draw=s5, post=0.5),
+ dict(say=NARR("d4", "So Daniel joined The Mentorine School. Over forty career tracks, in tech, design, marketing, business and support."), draw=s3, post=0.6),
+ dict(say=NARR("d5", "He chose Data Analyst and learned at his own pace. Guided parts, practical work in every one, and a capstone project for his portfolio."), draw=s4, post=0.6),
+ dict(say=NARR("d6", "When he finished, he got a verified certificate to show employers."), draw=s5, post=0.5),
  dict(say=DANIEL("Now my office na my own room. No more three hours for road!"), draw=s6, post=0.8),
- dict(say=NARR("Your remote career starts here. The Starter plan gives you one track for thirty days, for fifty thousand naira. Visit the mentorine school dot com, or chat with admissions on WhatsApp."), draw=s7, post=1.6, min=9),
+ dict(say=NARR("d8", "Your remote career starts here. Start free for seven days, with any one course. Visit the mentorine school dot com, or chat with admissions on WhatsApp."), draw=s7, post=1.6, min=9),
 ]
 if __name__ == '__main__':
     st = [float(x) for x in sys.argv[1:]] or None

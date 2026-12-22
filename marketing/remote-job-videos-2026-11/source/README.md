@@ -28,3 +28,9 @@ Add new names here before rendering. The voice cannot reproduce Igbo/Yoruba tone
 
 Nov 2026: the characters now use English names (Daniel, Grace, Joy) because the voices
 could not pronounce the Igbo names well. The SAY_AS list stays in ms.py for future use.
+
+Dec 2026: the narrator is now the presenter from the Christmas gift video (an AI-generated presenter),
+copied with Chatterbox TTS. Daniel, Grace, Mama and Joy keep their `edge-tts` voices. The finished
+recordings are in `../../christmas-gift-2027/source/her-voice/` (d*, m*); convert them to
+`her-voice/*.wav` here before rendering. `tts.py` and `fin.py` there record new lines.
+The end card now shows the current offer: 7 days free, any one course.

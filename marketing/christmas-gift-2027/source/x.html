@@ -14,8 +14,8 @@ body.L .stage{padding:150px 120px 70px;gap:40px}
 body.L .lg{top:44px}.lg img{height:56px}
 h1{font:600 92px/1.1 Fr,serif;letter-spacing:-1px;text-wrap:balance}h1 i,.g{color:#A8E07F}.big{font-size:170px;line-height:1}
 .card{background:var(--paper);color:var(--ink);border-radius:26px;padding:34px 40px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
-.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*1s)}@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
-.p{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*1s)}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*var(--k,1)*1s)}@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.p{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*var(--k,1)*1s)}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;width:100%}
 .vid{width:270px;height:330px;padding:0;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:30px}
 .vid svg{width:84px}.vid b{position:absolute;bottom:0;left:0;right:0;background:var(--paper);color:var(--ink);padding:14px;font-size:28px}
@@ -54,7 +54,9 @@ const V=[
  `${a(.1,'Yours for <i>2027</i>','h1')}${a(.3,'<i></i>','div','bar')}<div class="ends">${a(.4,'1 Jan','span')}${a(3,'1 Dec','span')}</div>${['Hands-on work in every part','A capstone project','A verified certificate on completion'].map((x,i)=>a([5.7,7.4,8.8][i],tk+x,'div','card li')).join('')}`,
  `${a(.1,'Give any amount from','h1')}${p(1.1,'<h1 class="big g">₦1,000</h1>')}<div class="row">${['₦1,000','₦2,000','₦5,000'].map((x,i)=>p(2.1+i*.25,x,'card chip')).join('')}</div>${a(3.3,'Same full course.','h1')}`,
  `<div class="split"><div class="split" style="flex-direction:column;gap:44px;width:auto">${a(.1,'100 seats <i>per course</i>','h1')}<div class="dots">${Array.from({length:100},(_,i)=>`<i class="p" style="--d:${.3+i*.014}"></i>`).join('')}</div></div>${p(2.6,'<b>Claims close</b><span style="font-size:128px;line-height:1.5">3 Jan</span>','card cal')}</div>`,
- `<div class="split"><div>${gift(L?620:560)}</div><div class="split" style="flex-direction:column;gap:44px;width:auto">${a(1.1,'Any one course,<br><i>all of 2027</i>','h1')}${a(1.7,'For a gift of <b>₦1,000 and above</b>')}${p(2.1,btn)}${a(2.5,'thementorineschool.com/YourGiftforChristmas','div','url')}</div></div>`];
+ `<div class="split"><div>${gift(L?620:560)}</div><div class="split" style="flex-direction:column;gap:44px;width:auto">${a(1.1,'Any one course,<br><i>all of 2027</i>','h1')}${a(1.7,'For a gift of <b>₦1,000 and above</b>')}${p(2.1,btn)}${a(2.5,'thementorineschool.com/YourGiftforChristmas','div','url')}</div></div>`,
+ `${p(.35,'<h1 class="big">Comment</h1>')}${p(1.1,'<h1 class="big" style="color:#0D8C4F;font-size:230px">GIFT</h1>','card')}${a(1.6,'right now','h1')}`,
+ `<div class="split"><div>${gift(L?560:430)}</div><div class="split" style="flex-direction:column;gap:40px;width:auto">${a(.2,'Any one course from','h1')}${p(1.3,'<h1 class="big g">₦1,000</h1>')}${a(2.9,'<i>All of 2027</i>','h1')}${p(4.6,'Claim by 3 January','card chip')}${a(5.2,'thementorineschool.com/YourGiftforChristmas','div','url')}</div></div>`];
 const still=(mid,foot='',s='')=>`<div class="still ${s}"><div class="top"><img src="logo.svg">The Mentorine School</div><div class="mid">${mid}</div><div class="foot"><span>${foot||'thementorineschool.com/YourGiftforChristmas'}</span></div></div>`;
 const li=x=>`<div class="li">${tk}${x}</div>`;
 const C={
@@ -72,5 +74,6 @@ const C={
 let bk='';for(let i=0;i<22;i++){const s=18+i*37%46;bk+=`<div class="bk" style="left:${i*47%100}%;top:${i*31%100}%;width:${s}px;height:${s}px;animation-delay:${-(i*.7)}s"></div>`}
 const lg='<div class="lg"><img src="logo.svg">The Mentorine School</div>';
 document.body.innerHTML=Q.has('c')?C[Q.get('c')]+(Q.get('c')=='cover'?bk+lg:''):`<div class="bg"></div>${bk}<div class="stage">${V[+Q.get('v')]}</div>${lg}`;
+if(Q.has('k'))document.body.style.setProperty('--k',Q.get('k')); // reveals keep step with the voice
 window.seek=t=>document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000});
 </script>

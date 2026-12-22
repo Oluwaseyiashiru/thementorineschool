@@ -67,20 +67,20 @@ def s5b(lt, L):
     a, _ = ada(300, face='happy', aL=(-140, -170), aR=(40, 20))
     return o + m + a + bubble(40, 880, 580, 170, ['And my first client', 'abroad, Mama!'], P(lt, 0.05, 0.5), size=38, tail='left')
 
-def s6(lt, L): return ms_cta(lt, ['There is a', 'track for', 'you.'], 'Starter plan · 1 track · 30 days', ['40+ tracks', 'Learn at your pace', 'Certificate'], 'thementorineschool.com')
+def s6(lt, L): return ms_cta(lt, ['There is a', 'track for', 'you.'], 'Any one course · no card, no payment', ['40+ tracks', 'Learn at your pace', 'Certificate'], 'thementorineschool.com')
 
-NARR = lambda s: (MV, '+3%', '+0Hz', s)       # Abeo, narrator
+NARR = lambda k, s: ('HER', k, '', s)      # the Christmas gift presenter's voice, narrator
 MAMA = lambda s: (NV, '-6%', '-14Hz', s)      # Ezinne, older and lower
 ADA = lambda s: (NV, '+6%', '+8Hz', s)        # Ezinne, younger and brighter
 beats = [
  dict(say=MAMA("Joy! Remote job? Is it not yahoo-yahoo?"), draw=s1, scene='a', pre=0.4, post=0.2),
  dict(say=ADA("Mama, no o! It's real work, from my laptop."), draw=s1b, scene='a', pre=0.1, post=0.5),
- dict(say=NARR("Remote work is real. What you need is a skill that people will pay for."), draw=s2, post=0.5),
- dict(say=NARR("At The Mentorine School, there are over forty career tracks to choose from. Virtual assistant, data, design, social media, project management, and many more."), draw=s3, post=0.6),
- dict(say=NARR("Joy chose Virtual Assistant. She learned at her own pace, did a practical in every part, built a capstone for her portfolio, and earned a verified certificate."), draw=s4, post=0.6),
+ dict(say=NARR("m2", "Remote work is real. What you need is a skill that people will pay for."), draw=s2, post=0.5),
+ dict(say=NARR("m3", "At The Mentorine School, there are over forty career tracks to choose from. Virtual assistant, data, design, social media, project management, and many more."), draw=s3, post=0.6),
+ dict(say=NARR("m4", "Joy chose Virtual Assistant. She learned at her own pace, did a practical in every part, built a capstone for her portfolio, and earned a verified certificate."), draw=s4, post=0.6),
  dict(say=MAMA("Ehen! My daughter don get certificate!"), draw=s5, scene='c', pre=0.6, post=0.2),
  dict(say=ADA("And my first client abroad, Mama!"), draw=s5b, scene='c', pre=0.1, post=0.8),
- dict(say=NARR("Whatever you want to do, there is a track for you. Start with one track for thirty days, from fifty thousand naira. Register today at the mentorine school dot com."), draw=s6, post=1.6, min=9),
+ dict(say=NARR("m7", "Whatever you want to do, there is a track for you. Start free for seven days, with any one course. Register today at the mentorine school dot com."), draw=s6, post=1.6, min=9),
 ]
 if __name__ == '__main__':
     st = [float(x) for x in sys.argv[1:]] or None

@@ -1,4 +1,4 @@
-// node frames.js P|L worker  -> k/seq/<ratio><v>/%04d.jpg (4 workers share the frames)
-const {chromium}=require('playwright'),fs=require('fs'),R=process.argv[2],w=+process.argv[3],D=require('./k/vo/d.json');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:R=='L'?{width:1920,height:1080}:{width:1080,height:1920}});
-for(let v=0;v<7;v++){const n=Math.round((D[v]+(v==6?2.2:.5))*24),d=`k/seq/${R}${v}`;fs.mkdirSync(d,{recursive:true});await p.goto('file://'+__dirname+'/k/x.html?v='+v);await p.evaluate(()=>document.fonts.ready);
+// node frames.js P|L worker [scenes]  -> k/seq/<ratio><v>/%04d.jpg (4 workers share the frames)
+const {chromium}=require('playwright'),fs=require('fs'),R=process.argv[2],w=+process.argv[3],D=require('./k/vo/d.json'),O=[6.781563,4.17175,7.528917,10.838813,6.096,4.557479,5.113292];(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:R=='L'?{width:1920,height:1080}:{width:1080,height:1920}});
+for(const v of (process.argv[4]||'0,1,2,3,4,5,6,7').split(',')){const n=Math.round((D[v]+(v==6||v==8?1.8:.4))*24),d=`k/seq/${R}${v}`;fs.mkdirSync(d,{recursive:true});await p.goto('file://'+__dirname+'/k/x.html?v='+v+'&k='+(O[v]?D[v]/O[v]:1));await p.evaluate(()=>document.fonts.ready);
 for(let i=w;i<n;i+=2){await p.evaluate(t=>seek(t),i/24);await p.screenshot({path:`${d}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:92})}}await b.close()})()
