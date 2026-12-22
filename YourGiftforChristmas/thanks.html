@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose Your Gift Course — The Mentorine School</title>
+<meta name="robots" content="noindex">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="../manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Access Your Training — The Mentorine School by Ona Services">
+<meta property="og:description" content="Enter your access code to unlock your training portal at The Mentorine School.">
+<meta property="og:image" content="../assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="../assets/og/page-home.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.gate-shell{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:clamp(2rem,6vw,4rem) 1.2rem}
+.gate-card{width:100%;max-width:440px;padding:clamp(1.8rem,5vw,2.6rem)}
+.gate-card h1{font-size:clamp(1.7rem,5vw,2.2rem);margin-bottom:.5rem}
+.gate-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem}
+.code-input{font-family:'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;text-align:center;font-size:1.05rem !important}
+.err{display:none;font-size:.85rem;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1.1rem;color:var(--ink-soft)}
+.code-box{font-family:Consolas,Menlo,monospace;font-size:1.25rem;letter-spacing:3px;font-weight:700;color:var(--accent);
+  border:2px solid var(--accent);border-radius:var(--r);padding:.9rem;text-align:center;margin:.6rem 0 .4rem;word-break:break-all}
+.state{display:none}.state.on{display:block}
+.field{margin-bottom:1rem}.field label{display:block;font-size:.82rem;color:var(--ink-soft);margin-bottom:.35rem}
+.field input,.field select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit;font-size:.92rem}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="../dashboard.html">My Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<div class="gate-shell">
+  <div class="card gate-card" style="max-width:500px" aria-live="polite">
+    <div class="state on" id="stLoading"><div class="kicker">Christmas Gift 2027</div><h1>Confirming your <em class="ac">gift</em>.</h1><p class="sub">We are checking with Paystack. This takes a few seconds.</p></div>
+    <div class="state" id="stChoose">
+      <div class="kicker">Gift confirmed</div>
+      <h1>Thank you<span id="chName"></span>. Choose your <em class="ac">course</em>.</h1>
+      <p class="sub">You get one course for 2027. Choose the one you will finish. It cannot be changed later.</p>
+      <form id="chForm">
+        <div class="field"><label for="chCourse">Your gift course</label><select id="chCourse" required></select></div>
+        <p style="font-size:.85rem;margin:-.3rem 0 1rem"><a class="link-quiet" id="chSyl" href="#" target="_blank" rel="noopener" hidden>Read this syllabus first</a></p>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Send my gift pass <span class="arr">→</span></button>
+      </form>
+      <p style="font-size:.8rem;color:var(--ink-faint);margin-top:1rem">Your pass will work with <strong id="chEmail"></strong>.</p>
+      <div class="err" id="chErr" role="alert"></div>
+    </div>
+    <div class="state" id="stDone">
+      <div class="kicker">Seat confirmed</div>
+      <h1>See you on <em class="ac">1 January</em>.</h1>
+      <p class="sub">Your course is <strong id="dnCourse"></strong>. It opens on 1 January and stays open until 1 December 2027.</p>
+      <div class="code-box" id="dnCode"></div>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:1.2rem" id="dnMail"></p>
+      <a class="btn" id="dnLink" href="#">Open my course page <span class="arr">→</span></a>
+    </div>
+    <div class="state" id="stMsg">
+      <div class="kicker">Christmas Gift 2027</div>
+      <h1 id="msgH"></h1><p class="sub" id="msgP"></p>
+      <button class="btn" id="msgRetry" type="button">Check again <span class="arr">→</span></button>
+      <a class="link-quiet" href="https://wa.me/message/OF4HWNSJM6ZTK1" target="_blank" rel="noopener" style="display:inline-block;margin-left:1rem">Chat with us</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="../assets/app.js"></script>
+<script>
+MS.initTheme();
+var q = new URLSearchParams(location.search), ref = q.get('reference') || q.get('trxref') || '';
+var $ = function (id) { return document.getElementById(id); }, gift = null;
+function show(id) { document.querySelectorAll('.state').forEach(function (el) { el.classList.toggle('on', el.id === id); }); }
+function message(h, p, retry) { $('msgH').textContent = h; $('msgP').textContent = p; $('msgRetry').hidden = !retry; show('stMsg'); }
+function courseOptions(full) {
+  $('chCourse').innerHTML = '<option value="">Choose one course</option>' + MS.CATALOGUE.map(function (c) {
+    return '<optgroup label="' + c.label + '">' + c.tracks.map(function (t) {
+      var f = full.indexOf(t.slug) !== -1;
+      return '<option value="' + t.slug + '"' + (f ? ' disabled' : '') + '>' + t.name + (f ? ' (full)' : '') + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
+}
+function render(r) {
+  gift = r;
+  if (r.code) {
+    $('dnCourse').textContent = (MS.findTrack(r.course) || {}).name || '';
+    $('dnCode').textContent = r.code;
+    $('dnMail').textContent = r.emailed ? 'We have emailed this pass to ' + r.email + '. Please keep that email until 1 January.' : 'Please save this pass now. It works only with ' + r.email + '. We will email it to you as well.';
+    $('dnLink').href = '../access.html?via=gift&course=' + encodeURIComponent(r.course) + '&email=' + encodeURIComponent(r.email) + '&code=' + encodeURIComponent(r.code);
+    return show('stDone');
+  }
+  if (r.status !== 'Choose course') return message('Thank you for your gift.', r.status === 'Below ₦1,000'
+    ? 'A gift pass starts from ₦1,000, and this gift was ₦' + Number(r.amount).toLocaleString() + '. Chat with us and we will help you complete it.'
+    : 'We need to check this gift with you before we send a pass. Please chat with us on WhatsApp.', false);
+  $('chName').textContent = r.name ? ', ' + String(r.name).split(' ')[0] : '';
+  $('chEmail').textContent = r.email; courseOptions(r.full || []); show('stChoose');
+}
+function load() {
+  if (!ref) return message('We could not find your payment.', 'This page needs the link Paystack or our email gives you. If you have paid, check your email or chat with us.', false);
+  show('stLoading');
+  MS.giftPayment(ref).then(function (r) {
+    if (r && r.ok && 'status' in r) return render(r);
+    if (r && r.error === 'not_gift') return message('This payment is for something else.', 'It was not made on the Christmas gift page. Please chat with us and we will sort it out.', false);
+    message('We could not confirm it yet.', 'If money has left your account, do not pay again. We check every hour and will email you a link to choose your course.', true);
+  }, function () { message('We could not reach our server.', 'Your payment is safe. Check your connection and try again.', true); });
+}
+$('msgRetry').addEventListener('click', load);
+$('chCourse').addEventListener('change', function () { $('chSyl').hidden = !this.value; $('chSyl').href = '../syllabus/' + this.value + '/'; });
+$('chForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var slug = $('chCourse').value, btn = this.querySelector('button'), label = btn.innerHTML, err = $('chErr'); err.style.display = 'none';
+  function fail(t) { err.textContent = t; err.style.display = 'block'; btn.disabled = false; btn.innerHTML = label; }
+  if (!slug) return fail('Please choose a course.');
+  btn.disabled = true; btn.textContent = 'Saving your seat';
+  MS.giftPayment(ref, slug).then(function (r) {
+    if (r && r.ok) return render(r);
+    if (r && r.error === 'full') { courseOptions(r.full || []); return fail('That course has just reached 100 seats. Please choose another one.'); }
+    fail('We could not save that. Please try again, or chat with us on WhatsApp.');
+  }, function () { fail('We could not reach our server. Please try again.'); });
+});
+load();
+</script>
+</body>
+</html>

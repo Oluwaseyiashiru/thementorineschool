@@ -1,0 +1,59 @@
+// node backend/test-mentorine-backend.js : runs the real Apps Script against fake Sheets, Paystack and Brevo.
+const fs = require('fs'), assert = require('assert'), path = require('path');
+function world(txs, props) {
+  const tabs = {}, mails = [], keys = [];
+  const sheet = rows => ({ rows, getLastRow: () => rows.length, appendRow: r => { rows.push([...r]); }, setFrozenRows() {},
+    getRange: (r, c, h = 1, w = 1) => ({ setFontWeight() {}, getValue: () => (rows[r - 1] || [])[c - 1] ?? '',
+      setValue: v => { rows[r - 1][c - 1] = v; }, setValues: vs => vs.forEach((x, i) => { rows[r - 1 + i] = rows[r - 1 + i] || []; x.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = v; }); }),
+      getValues: () => Array.from({ length: h }, (_, i) => Array.from({ length: w }, (_, j) => (rows[r - 1 + i] || [])[c - 1 + j] ?? '')) }) });
+  const env = {
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null, setProperty: (k, v) => { props[k] = v; } }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: n => (tabs[n] = sheet([])), getSheets: () => Object.values(tabs) }) },
+    ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyHours: () => ({ create() {} }) }) }) },
+    Logger: { log() {} }, Utilities: { getUuid: () => 'uuid-' + Math.random().toString(16).slice(2) },
+    ContentService: { MimeType: {}, createTextOutput: t => ({ setMimeType: () => t }) },
+    UrlFetchApp: { fetch: (u, o) => {
+      if (u.includes('brevo')) { mails.push(JSON.parse(o.payload)); return { getResponseCode: () => props.MAIL_DOWN ? 500 : 201 }; }
+      keys.push(o.headers.Authorization); const m = u.match(/verify\/(.+)$/), mine = txs.filter(t => (t.acct || 'main') === (o.headers.Authorization.includes('gift') ? 'gift' : 'main'));
+      const d = m ? mine.find(t => t.reference === decodeURIComponent(m[1])) : mine.filter(t => t.status === 'success');
+      return { getContentText: () => JSON.stringify(d ? { status: true, data: d } : { status: false }) }; } } };
+  const src = fs.readFileSync(path.join(__dirname, 'mentorine-backend-Code.gs'), 'utf8');
+  const api = new Function(...Object.keys(env), src + '\nreturn { setup, syncPayments, doPost, COURSES };')(...Object.values(env));
+  api.setup();
+  return { ...api, tabs, mails, post: b => JSON.parse(api.doPost({ postData: { contents: JSON.stringify({ secret: 'MS-signups-2026', ...b }) } })) };
+}
+const tx = (reference, naira, about, more) => ({ reference, amount: naira * 100, currency: 'NGN', status: 'success', paid_at: '2026-12-23T10:00:00Z', customer: { first_name: 'Ada', last_name: 'Obi', email: reference + '@x.com' }, ...about, ...more });
+const page = slug => ({ metadata: { referrer: 'https://paystack.shop/pay/' + slug } }), GIFT = page('mentorine-christmas-gift');
+module.exports = { world, tx, page, GIFT };
+if (require.main !== module) return;
+
+let w = world([tx('gift5000', 5000, GIFT), tx('gift500', 500, GIFT), tx('late1', 2000, GIFT, { paid_at: '2027-01-04T08:00:00Z' }), tx('usd1', 2000, GIFT, { currency: 'USD' }),
+  tx('failed1', 2000, GIFT, { status: 'failed' }), tx('partner1', 15000, page('TMS-Quarterly')), tx('renewal', 5000, { metadata: '', plan: { name: 'TMS-Monthly' } }),
+  tx('erj1', 250000, page('rjmtstages1-4')), tx('sprint1', 10000, { plan: { name: 'AI Sprint', plan_code: 'PLN_x' } }), tx('mystery', 50000, { metadata: '' })], { PAYSTACK_SECRET: 'main', BREVO_KEY: 'k' });
+w.syncPayments(); w.syncPayments();
+const col = (t, i) => w.tabs[t].rows.slice(1).map(r => r[i]);
+assert.deepStrictEqual(col('Partners', 5), ['partner1', 'renewal']);                       // ERJ, AI Sprint, unknown and gifts never become partners
+assert.deepStrictEqual(col('Other payments', 3), ['erj1', 'sprint1', 'mystery']);
+assert.deepStrictEqual(col('Gifts', 6), ['Choose course', 'Below ₦1,000', 'Paid after 3 January', 'Check: not naira']);
+assert.deepStrictEqual(w.mails.map(m => m.to[0].email), ['partner1@x.com', 'renewal@x.com', 'gift5000@x.com']);   // once each, although it ran twice
+const G = (reference, course) => w.post({ action: 'gift', reference, course });
+assert.strictEqual(G('gift5000').status, 'Choose course');
+const got = G('gift5000', 'data-analyst'); assert.match(got.code, /^MS-DATA-334-/); assert.ok(got.emailed);
+assert.strictEqual(G('gift5000', 'react').code, got.code);                                 // the first choice stands
+assert.strictEqual(G('gift500', 'react').error, 'not_eligible'); assert.strictEqual(G('late1', 'react').error, 'not_eligible');
+assert.strictEqual(G('failed1').error, 'not_paid'); assert.strictEqual(G('partner1').error, 'not_gift'); assert.strictEqual(G('erj1').error, 'not_gift');
+assert.strictEqual(w.post({ action: 'confirm', reference: 'gift5000' }).error, 'not_partner');
+// bank transfer typed in by hand
+w.tabs.Gifts.appendRow(['', 'Bola Ade', 'Bola@X.com', '', 1000]); w.syncPayments();
+const ref = w.tabs.Gifts.rows.at(-1)[5]; assert.match(ref, /^TRANSFER-/); assert.strictEqual(G(ref, 'react').email, 'bola@x.com');
+// 100 seats, then full
+for (let i = 0; i < 99; i++) w.tabs.Gifts.appendRow(['', '', 'a' + i, '', 1000, 'r' + i, 'Pass given', 'React', 'MS-X', 'yes', 'yes', '']);
+w.tabs.Gifts.appendRow(['', 'C', 'c@x.com', '', 1000, 'last', 'Choose course', '', '', '', 'yes', '']);
+assert.strictEqual(G('last', 'react').error, 'full'); assert.deepStrictEqual(G('last').full, ['react']);
+// separate Paystack business for gifts + email outage is retried
+const p = { PAYSTACK_SECRET: 'main', PAYSTACK_GIFT_SECRET: 'gift', BREVO_KEY: 'k', MAIL_DOWN: 1 };
+w = world([tx('gift-two', 1000, GIFT, { acct: 'gift' }), tx('biz', 90000, page('something'), { acct: 'gift' })], p); w.syncPayments();
+assert.strictEqual(w.tabs.Gifts.rows.length, 2); assert.strictEqual(w.tabs.Partners.rows.length, 1);
+assert.strictEqual(G('gift-two', 'react').emailed, false); delete p.MAIL_DOWN; w.syncPayments(); assert.strictEqual(G('gift-two').emailed, true);
+console.log('all backend checks passed');

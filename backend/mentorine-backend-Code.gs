@@ -12,13 +12,21 @@
  *                 from their ERJ dashboard (ERJM-CORE-… / ERJM-FULL-…). Stored in the "ERJ" tab.
  *                 3 months, every course. The 3 months run from the FIRST activation of that
  *                 email, so activating again on a new phone doesn't restart the clock.
+ *   • gift      — Christmas Gift 2027. Called by /YourGiftforChristmas/thanks.html after
+ *                 Paystack redirects back: confirms the payment, lets them choose one course,
+ *                 emails the gift pass, counts seats. Everything is in the "Gifts" tab.
+ *                 Paid by direct bank transfer? Check your bank, then add a row in "Gifts"
+ *                 with Name, Email and Amount only. The next hourly check emails their link.
  *   • syncPayments (hourly trigger) — catches renewals and anyone who closed the tab
  *                 before the redirect. Same checks, same email. Never emails twice for
- *                 the same Paystack reference.
+ *                 the same Paystack reference. Payments that are not Mentorine's (ERJ, AI Sprint)
+ *                 get no email; they are only listed in the "Other payments" tab.
  *
  * SECRETS — never put these in the website or GitHub.
  *   Apps Script editor ▸ Project Settings (gear) ▸ Script properties ▸ Add:
  *     PAYSTACK_SECRET   sk_live_…   (Paystack ▸ Settings ▸ API Keys & Webhooks)
+ *     PAYSTACK_GIFT_SECRET  sk_live_…  (ONLY if the gift page is on a different Paystack
+ *                                       business from the partner pages)
  *     BREVO_KEY         xkeysib-…   (Brevo ▸ SMTP & API ▸ API keys)
  *
  * SETUP
@@ -30,6 +38,8 @@
  *      (keeps the same /exec URL the website already uses).
  *   5. On each Paystack payment page ▸ Edit ▸ Redirect URL:
  *        https://thementorineschool.com/partner/thanks.html
+ *      On the Christmas gift page:
+ *        https://thementorineschool.com/YourGiftforChristmas/thanks.html
  */
 
 var SITE_SECRET = 'MS-signups-2026';          // must match SIGNUP_SECRET in assets/app.js
@@ -53,13 +63,78 @@ var TABS = {
   Students: ['Timestamp', 'Name', 'Email', 'Course', 'Plan', 'Source'],
   Partners: ['Timestamp', 'Name', 'Email', 'Tier', 'Amount (₦)', 'Paystack reference', 'Access code', 'Days', 'Email sent', 'Via'],
   Birthday: ['Timestamp', 'Name', 'Email', 'Course', 'Source', 'Device time'],
-  ERJ:      ['First activated', 'Name', 'Email', 'Course', 'ERJ code', 'ERJ cohort', 'Last activated', 'Activations']
+  ERJ:      ['First activated', 'Name', 'Email', 'Course', 'ERJ code', 'ERJ cohort', 'Last activated', 'Activations'],
+  Gifts:    ['Timestamp', 'Name', 'Email', 'Phone', 'Amount (₦)', 'Reference', 'Status', 'Course', 'Gift pass', 'Pass emailed', 'Link emailed', 'Via'],
+  'Other payments': ['Timestamp', 'Email', 'Amount (₦)', 'Reference', 'What Paystack says it was for']
+};
+
+/* Christmas Gift 2027 */
+var GIFT_PAGE  = 'mentorine-christmas-gift';                    // the end of the Paystack page link
+var GIFT_MIN   = 1000, GIFT_SEATS = 100;
+var GIFT_CLOSE = '2027-01-03T23:59:59+01:00';
+var GIFT_THANKS = SITE + '/YourGiftforChristmas/thanks.html?reference=';
+var G = { AT: 1, NAME: 2, EMAIL: 3, PHONE: 4, AMOUNT: 5, REF: 6, STATUS: 7, COURSE: 8, PASS: 9, PASS_SENT: 10, LINK_SENT: 11, VIA: 12 };
+var COURSES = {
+  "software-development-full": "Software Development — Full Program",
+  "software-development": "Software Development — Core (JS + HTML)",
+  "javascript-developer": "JavaScript Developer",
+  "frontend-developer": "Front-end Web Developer",
+  "backend-developer": "Back-end Web Developer",
+  "fullstack-developer": "Full-stack Developer",
+  "mobile-developer": "Mobile App Developer (iOS/Android)",
+  "data-analyst": "Data Analyst",
+  "data-scientist": "Data Scientist",
+  "ml-engineer": "Machine Learning Engineer",
+  "cybersecurity-analyst": "Cybersecurity Analyst",
+  "cloud-architect": "Cloud Architect (AWS/Azure)",
+  "devops-engineer": "DevOps Engineer",
+  "sdet": "SDET (Software Dev Engineer in Test)",
+  "database-admin": "Database Administrator",
+  "graphic-designer": "Graphic Designer",
+  "product-designer": "Product Designer (UI/UX)",
+  "motion-designer": "Motion Graphics Designer",
+  "video-editor": "Video Editor",
+  "3d-artist": "3D Artist / Animator",
+  "brand-designer": "Brand Identity Designer",
+  "digital-marketer": "Digital Marketer",
+  "content-creator": "Content Creator",
+  "seo-specialist": "SEO Specialist",
+  "social-media-manager": "Social Media Manager",
+  "email-marketer": "Email Marketing Specialist",
+  "copywriter": "Copywriter",
+  "project-manager": "Project Manager",
+  "product-manager": "Product Manager",
+  "business-analyst": "Business Analyst",
+  "operations-manager": "Operations Manager",
+  "scrum-master": "Scrum Master",
+  "healthcare-analyst": "Healthcare Analyst",
+  "salesforce-admin": "Salesforce Administrator",
+  "virtual-assistant": "Virtual Assistant",
+  "customer-support": "Customer Support Specialist",
+  "community-manager": "Community Manager",
+  "executive-assistant": "Executive Assistant (Remote)",
+  "technical-support": "Technical Support Specialist",
+  "remote-team-lead": "Remote Team Lead",
+  "nocode-developer": "No-Code Developer (Bubble/Adalo)",
+  "automation-specialist": "Zapier/Make Automation Specialist",
+  "ai-prompt-engineer": "AI Prompt Engineer",
+  "lowcode-builder": "Low-Code App Builder",
+  "git-github": "Git & GitHub",
+  "node-js": "Node.js",
+  "react": "React",
+  "javascript": "JavaScript",
+  "ai-agent-creation": "AI Agent Creation",
+  "cloudflare": "Cloudflare",
+  "microsoft-office": "Microsoft Office",
+  "google-workspace": "Google Workspace",
+  "time-management": "Time Management"
 };
 var ERJ_DAYS = 90;
 
 /* ============================ setup ============================ */
 function setup() {
   Object.keys(TABS).forEach(tab_);
+  giftSeatsTab_();
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'syncPayments') ScriptApp.deleteTrigger(t);
   });
@@ -70,7 +145,7 @@ function setup() {
 }
 
 /* ============================ web entry ============================ */
-function doGet() { return json_({ ok: true, service: 'Mentorine students & partners', version: 2 }); }
+function doGet() { return json_({ ok: true, service: 'Mentorine students & partners', version: 3 }); }
 
 function doPost(e) {
   try {
@@ -80,6 +155,7 @@ function doPost(e) {
     if (action === 'register') return json_(register_(b));
     if (action === 'confirm')  return json_(confirm_(String(b.reference || '')));
     if (action === 'erj')      return json_(erj_(b));
+    if (action === 'gift')     return json_(gift_(String(b.reference || ''), String(b.course || '')));
     if (action === 'birthday') { append_('Birthday', [new Date(), clip_(b.name), lower_(b.email), clip_(b.course), clip_(b.source), clip_(b.at)]); return json_({ ok: true }); }
     return json_({ ok: false, error: 'unknown_action' });
   } catch (err) {
@@ -130,20 +206,51 @@ function confirm_(reference) {
   if (done) return publicResult_(done);                      // already processed: same answer, no 2nd email
   var tx = paystack_('/transaction/verify/' + encodeURIComponent(reference));
   if (!tx || !tx.status || !tx.data || tx.data.status !== 'success') return { ok: false, error: 'not_paid' };
+  var from = origin_(tx.data);
+  if (from === 'gift' || from === 'other') return { ok: false, error: 'not_partner' };
   return publicResult_(process_(tx.data, 'redirect'));
 }
 
+/* Which page was this payment made on? One Paystack business sells several brands,
+   so the amount alone says nothing. 'unknown' = Paystack gave no page or plan. */
+function origin_(tx) {
+  var about = JSON.stringify([tx.metadata, tx.source, tx.plan, tx.plan_object]).toLowerCase();
+  if (about.indexOf(GIFT_PAGE) !== -1) return 'gift';
+  if (/tms-|tmspartners/.test(about)) return 'partner';
+  return /\/pay\/|pln_/.test(about) ? 'other' : 'unknown';
+}
+
 function syncPayments() {
+  var own = PropertiesService.getScriptProperties().getProperty('PAYSTACK_GIFT_SECRET');
+  syncAccount_('LAST_SYNC', undefined, function (tx) {
+    var from = origin_(tx);
+    if (from === 'partner') { if (!findPartner_(tx.reference)) process_(tx, 'hourly check'); }
+    else if (from === 'gift') addGift_(tx, 'hourly check');
+    else if (!findPartner_(tx.reference) && !giftRow_(tx.reference)) logOther_(tx);
+  });
+  if (own) syncAccount_('LAST_GIFT_SYNC', own, function (tx) { if (origin_(tx) === 'gift') addGift_(tx, 'hourly check'); });
+  giftFollowUps_();
+}
+
+function syncAccount_(prop, key, each) {
   var props = PropertiesService.getScriptProperties();
-  var since = props.getProperty('LAST_SYNC') || new Date(Date.now() - 3 * 86400000).toISOString();
-  var started = new Date().toISOString(), page = 1, more = true;
+  var last = props.getProperty(prop), started = new Date().toISOString(), page = 1, more = true;
+  // look back a day further: a bank transfer can settle hours after the page was opened
+  var since = new Date((last ? Date.parse(last) : Date.now() - 2 * 86400000) - 86400000).toISOString();
   while (more && page <= 10) {
-    var res = paystack_('/transaction?status=success&perPage=100&page=' + page + '&from=' + encodeURIComponent(since));
-    var list = (res && res.data) || [];
-    list.forEach(function (tx) { if (!findPartner_(tx.reference)) process_(tx, 'hourly check'); });
-    more = list.length === 100; page++;
+    var res = paystack_('/transaction?status=success&perPage=100&page=' + page + '&from=' + encodeURIComponent(since), key);
+    if (!res || !res.status) throw new Error('Paystack did not answer the hourly check');   // LAST_SYNC stays, so nothing is skipped
+    res.data.forEach(each);
+    more = res.data.length === 100; page++;
   }
-  props.setProperty('LAST_SYNC', started);
+  props.setProperty(prop, started);
+}
+
+function logOther_(tx) {
+  if (rows_('Other payments').some(function (r) { return String(r[3]) === String(tx.reference); })) return;
+  var plan = (tx.plan_object && tx.plan_object.name) || (tx.plan && tx.plan.name) || '';
+  append_('Other payments', [new Date(), lower_((tx.customer || {}).email), Math.round(tx.amount / 100), tx.reference,
+    clip_(plan || (tx.metadata && tx.metadata.referrer) || JSON.stringify(tx.metadata || ''))]);
 }
 
 function process_(tx, via) {
@@ -166,6 +273,107 @@ function publicResult_(rec) {
   return { ok: true, name: rec[1], email: rec[2], tier: rec[3], amount: rec[4], code: rec[6], days: rec[7], emailed: rec[8] === 'yes' };
 }
 
+/* ============================ Christmas gifts ============================ */
+function giftKey_() { return PropertiesService.getScriptProperties().getProperty('PAYSTACK_GIFT_SECRET') || undefined; }
+
+function giftRow_(ref) {      // {n: sheet row number, v: values} or null
+  var rows = rows_('Gifts');
+  for (var i = 0; i < rows.length; i++) if (String(rows[i][G.REF - 1]) === String(ref)) return { n: i + 2, v: rows[i] };
+  return null;
+}
+function giftSet_(n, col, value) { tab_('Gifts').getRange(n, col).setValue(value); }
+
+function addGift_(tx, via) {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    if (giftRow_(tx.reference)) return;
+    var c = tx.customer || {}, naira = Math.floor(tx.amount / 100);
+    var status = tx.currency && tx.currency !== 'NGN' ? 'Check: not naira' :
+      naira < GIFT_MIN ? 'Below ₦1,000' :
+      Date.parse(tx.paid_at || tx.paidAt || new Date()) > Date.parse(GIFT_CLOSE) ? 'Paid after 3 January' : 'Choose course';
+    append_('Gifts', [new Date(), clip_([c.first_name, c.last_name].filter(String).join(' ')), lower_(c.email), clip_(c.phone), naira, tx.reference, status, '', '', '', '', via]);
+  } finally { lock.releaseLock(); }
+}
+
+/* The thanks page calls this twice: first to confirm the payment, then with the chosen course. */
+function gift_(ref, slug) {
+  if (!/^[A-Za-z0-9_.\-]{4,100}$/.test(ref)) return { ok: false, error: 'bad_reference' };
+  if (!giftRow_(ref)) {
+    var tx = paystack_('/transaction/verify/' + encodeURIComponent(ref), giftKey_());
+    if (!tx || !tx.status || !tx.data || tx.data.status !== 'success') return { ok: false, error: 'not_paid' };
+    var from = origin_(tx.data);
+    if (from === 'partner' || from === 'other' || findPartner_(ref)) return { ok: false, error: 'not_gift' };
+    addGift_(tx.data, 'redirect');
+  }
+  if (slug) { var err = givePass_(ref, slug); if (err) return { ok: false, error: err, full: fullCourses_() }; }
+  var v = giftRow_(ref).v, slugNow = slugOf_(v[G.COURSE - 1]);
+  return { ok: true, name: v[G.NAME - 1], email: lower_(v[G.EMAIL - 1]), amount: v[G.AMOUNT - 1], status: v[G.STATUS - 1],
+           course: slugNow, code: v[G.PASS - 1], emailed: v[G.PASS_SENT - 1] === 'yes', full: fullCourses_() };
+}
+
+/* Locked, so two people can never take the 100th seat together. */
+function givePass_(ref, slug) {
+  if (!COURSES.hasOwnProperty(slug)) return 'bad_course';
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var row = giftRow_(ref);
+    if (row.v[G.PASS - 1]) return '';                               // already chosen: the first choice stands
+    if (row.v[G.STATUS - 1] !== 'Choose course') return 'not_eligible';
+    if (fullCourses_().indexOf(slug) !== -1) return 'full';
+    var email = lower_(row.v[G.EMAIL - 1]);
+    var code = mintGift_(slug, email);
+    tab_('Gifts').getRange(row.n, G.STATUS, 1, 3).setValues([['Pass given', COURSES[slug], code]]);
+    giftSet_(row.n, G.PASS_SENT, sendPass_(row.v[G.NAME - 1], email, slug, code) ? 'yes' : 'FAILED');
+    return '';
+  } finally { lock.releaseLock(); }
+}
+
+function giftFollowUps_() {
+  rows_('Gifts').forEach(function (v, i) {
+    var n = i + 2, email = lower_(v[G.EMAIL - 1]), ref = v[G.REF - 1], status = v[G.STATUS - 1];
+    if (!email) return;
+    if (!ref && Number(v[G.AMOUNT - 1]) >= GIFT_MIN) {               // a bank transfer you added by hand
+      ref = 'TRANSFER-' + Utilities.getUuid(); status = 'Choose course';
+      tab_('Gifts').getRange(n, G.REF, 1, 2).setValues([[ref, status]]);
+      giftSet_(n, G.AT, new Date()); giftSet_(n, G.VIA, 'bank transfer');
+    }
+    if (status === 'Choose course' && v[G.LINK_SENT - 1] !== 'yes') giftSet_(n, G.LINK_SENT, sendGiftLink_(v[G.NAME - 1], email, ref) ? 'yes' : 'FAILED');
+    if (v[G.PASS - 1] && v[G.PASS_SENT - 1] !== 'yes' && slugOf_(v[G.COURSE - 1]))
+      giftSet_(n, G.PASS_SENT, sendPass_(v[G.NAME - 1], email, slugOf_(v[G.COURSE - 1]), v[G.PASS - 1]) ? 'yes' : 'FAILED');
+  });
+}
+
+function slugOf_(name) { return Object.keys(COURSES).filter(function (k) { return COURSES[k] === name; })[0] || ''; }
+function fullCourses_() {
+  var n = {}; rows_('Gifts').forEach(function (v) { if (v[G.PASS - 1]) n[v[G.COURSE - 1]] = (n[v[G.COURSE - 1]] || 0) + 1; });
+  return Object.keys(COURSES).filter(function (k) { return (n[COURSES[k]] || 0) >= GIFT_SEATS; });
+}
+function giftSeatsTab_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(); if (ss.getSheetByName('Gift seats')) return;
+  var rows = [['Course', 'Seats taken (of ' + GIFT_SEATS + ')']].concat(Object.keys(COURSES).map(function (k, i) {
+    return [COURSES[k], '=COUNTIFS(Gifts!H:H,A' + (i + 2) + ',Gifts!I:I,"MS-*")']; }));
+  var sh = ss.insertSheet('Gift seats'); sh.getRange(1, 1, rows.length, 2).setValues(rows); sh.setFrozenRows(1);
+}
+/* Same pass as mintGiftCode() in assets/app.js: one email, one course, 1 Jan to 1 Dec 2027. */
+function mintGift_(slug, email) {
+  var base = 'MS-' + slug.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) + '-334-' + rand4_();
+  return base + '-' + signChars_(base + '|' + email + '|' + slug + '|GIFT|' + CODE_SALT, 4);
+}
+function sendGiftLink_(name, email, ref) {
+  return mail_(name, email, 'Your Christmas gift is confirmed. Choose your course',
+    '<p>Hello ' + first_(name) + ',</p><p>Thank you. Your gift is confirmed.</p><p>One step is left. Choose the one course you will finish in 2027:</p>' +
+    '<p><a href="' + GIFT_THANKS + encodeURIComponent(ref) + '">Choose my course</a></p>' +
+    '<p>There are 100 seats per course, so please choose early.</p><p>Thank you,<br>Oluwaseyi Ashiru<br>The Mentorine School</p>');
+}
+function sendPass_(name, email, slug, code) {
+  var link = SITE + '/access.html?via=gift&course=' + encodeURIComponent(slug) + '&email=' + encodeURIComponent(email) + '&code=' + encodeURIComponent(code);
+  return mail_(name, email, 'Your gift pass: ' + COURSES[slug],
+    '<p>Hello ' + first_(name) + ',</p><p>Thank you for your gift. Your seat is confirmed.</p>' +
+    '<p>Course: <strong>' + esc_(COURSES[slug]) + '</strong><br>Open from 1 January to 1 December 2027</p>' + codeBox_('Your gift pass', code, email) +
+    '<p>From 1 January, <a href="' + esc_(link) + '">open your course here</a> and create a password. Please keep this email until then.</p>' +
+    '<p>Take one step at a time and give 2027 your best.</p><p>Thank you,<br>Oluwaseyi Ashiru<br>The Mentorine School</p>');
+}
+
 /* ============================ access codes ============================
    Same format as the site: MS-ALL-<days>-<rand>-<sig>. "ALL" = every course.
    The signature includes the email, so a code only works for that email. */
@@ -183,17 +391,22 @@ function signChars_(str, n) {
   }
   return out;
 }
+function rand4_() { var r = ''; for (var i = 0; i < 4; i++) r += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length)); return r; }
 function mintCode_(email, days) {
-  var rand = ''; for (var i = 0; i < 4; i++) rand += ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
-  var base = 'MS-ALL-' + days + '-' + rand;
+  var base = 'MS-ALL-' + days + '-' + rand4_();
   return base + '-' + signChars_(base + '|' + email + '|' + CODE_SALT, 4);
 }
 
 /* ============================ email (Brevo) ============================ */
+function first_(name) { return esc_(String(name || '').split(' ')[0] || 'friend'); }
+function codeBox_(label, code, email) {
+  return '<div style="margin:24px 0;padding:18px 20px;border:2px solid #0D8C4F;border-radius:10px;text-align:center">' +
+    '<div style="font-size:12px;letter-spacing:2px;color:#5A5A5A;text-transform:uppercase">' + label + '</div>' +
+    '<div style="font-family:Consolas,Menlo,monospace;font-size:22px;letter-spacing:3px;font-weight:700;color:#0D8C4F;margin-top:6px">' + code + '</div>' +
+    '<div style="font-size:12px;color:#8A8378;margin-top:6px">Works only with ' + esc_(email) + '</div></div>';
+}
 function sendThanks_(name, email, tier, code, naira) {
-  var key = PropertiesService.getScriptProperties().getProperty('BREVO_KEY');
-  if (!key || !email) return false;
-  var first = esc_(name.split(' ')[0] || 'friend');
+  var first = first_(name);
   var naira_ = '₦' + Number(naira).toLocaleString('en-NG');
   var subject, body;
   if (tier) {
@@ -204,10 +417,7 @@ function sendThanks_(name, email, tier, code, naira) {
       'You are now a <strong>' + esc_(tier.label) + '</strong> of The Mentorine School, with every course open to you ' + esc_(tier.period) + '.</p>' +
       '<p>Your partnership does more than open the courses for you. It pays for hosting, new course uploads and the day-to-day logistics ' +
       'that keep learning free for others who are just starting out. Thank you for making that possible.</p>' +
-      '<div style="margin:24px 0;padding:18px 20px;border:2px solid #0D8C4F;border-radius:10px;text-align:center">' +
-      '<div style="font-size:12px;letter-spacing:2px;color:#5A5A5A;text-transform:uppercase">Your access code</div>' +
-      '<div style="font-family:Consolas,Menlo,monospace;font-size:22px;letter-spacing:3px;font-weight:700;color:#0D8C4F;margin-top:6px">' + code + '</div>' +
-      '<div style="font-size:12px;color:#8A8378;margin-top:6px">Works only with ' + esc_(email) + '</div></div>' +
+      codeBox_('Your access code', code, email) +
       '<p><strong>To start:</strong></p><ol>' +
       '<li>Go to <a href="' + SITE + '/register.html?plan=partner">thementorineschool.com</a> and register (or log in) with <strong>' + esc_(email) + '</strong>.</li>' +
       '<li>Open <a href="' + SITE + '/access.html">Enter access code</a> and paste the code above.</li>' +
@@ -221,9 +431,14 @@ function sendThanks_(name, email, tier, code, naira) {
       'so more people can learn for free.</p><p>Partnerships start at ₦5,000 and open every course for you too. ' +
       'If you meant to partner, reply to this email and we\'ll sort it out.</p><p>With gratitude,<br>The Mentorine School team</p>';
   }
+  return mail_(name, email, subject, body);
+}
+function mail_(name, email, subject, body) {
+  var key = PropertiesService.getScriptProperties().getProperty('BREVO_KEY');
+  if (!key || !email) return false;
   var html = '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#0A0A0A;max-width:560px;margin:auto">' +
              '<div style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0D8C4F;margin-bottom:18px">THE MENTORINE SCHOOL</div>' + body + '</div>';
-  var payload = { sender: SENDER, to: [{ email: email, name: name }], replyTo: SENDER, subject: subject, htmlContent: html };
+  var payload = { sender: SENDER, to: [{ email: email, name: name || email }], replyTo: SENDER, subject: subject, htmlContent: html };
   if (ADMIN_COPY && ADMIN_COPY !== email) payload.bcc = [{ email: ADMIN_COPY }];
   var r = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'post', contentType: 'application/json', headers: { 'api-key': key, accept: 'application/json' },
@@ -233,8 +448,8 @@ function sendThanks_(name, email, tier, code, naira) {
 }
 
 /* ============================ helpers ============================ */
-function paystack_(path) {
-  var key = PropertiesService.getScriptProperties().getProperty('PAYSTACK_SECRET');
+function paystack_(path, otherKey) {
+  var key = otherKey || PropertiesService.getScriptProperties().getProperty('PAYSTACK_SECRET');
   if (!key) throw new Error('PAYSTACK_SECRET not set in Script properties');
   var r = UrlFetchApp.fetch('https://api.paystack.co' + path, { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
   try { return JSON.parse(r.getContentText()); } catch (e) { return null; }
