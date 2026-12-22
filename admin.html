@@ -23,6 +23,11 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
+.gift-ta{width:100%;min-height:130px;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font:.85rem/1.5 ui-monospace,Menlo,monospace}
+.gift-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.9rem}
+.gift-table th,.gift-table td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.gift-table td.code{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.gift-table td.bad{color:#B4442E}
 .admin-shell{max-width:1080px;margin:0 auto;padding:clamp(2rem,6vw,3.6rem) clamp(1.2rem,4vw,2rem)}
 .adm-bar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
 .adm-bar input{flex:1;min-width:200px;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit;font-size:.88rem}
@@ -129,6 +134,31 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       </div>
     </div>
 
+    <!-- CHRISTMAS GIFT PASSES 2027 -->
+    <div class="card" style="max-width:640px;margin-bottom:1.4rem">
+      <div class="kicker" style="margin-bottom:.5rem">Christmas Gift passes · 2027</div>
+      <p style="font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem">For people who claimed on the <a class="link-quiet" href="YourGiftforChristmas/" target="_blank">/YourGiftforChristmas</a> form. A pass opens <b>one course</b> for <b>one email</b>, and only works from <b>1 January to 1 December 2027</b>. Use the exact email and course from their form.</p>
+      <div class="field"><label for="xEmail">Learner's email</label><input id="xEmail" type="email" placeholder="learner@example.com" style="width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit"></div>
+      <div class="field"><label for="xTrack">Course</label><select id="xTrack"></select></div>
+      <button class="btn" type="button" id="xMake" style="justify-content:center">Make gift pass <span class="arr">&rarr;</span></button>
+      <div id="xResult" style="display:none;margin-top:1.3rem">
+        <div class="code-pill"><span id="xCodeText"></span><button type="button" id="xCopy">Copy</button></div>
+        <p id="xMeta" style="font-size:.8rem;color:var(--ink-soft);margin-top:.7rem;line-height:1.6"></p>
+        <button class="btn-quiet" type="button" id="xWa" style="margin-top:.4rem">Copy message for WhatsApp / email</button>
+      </div>
+
+      <details style="margin-top:1.4rem">
+        <summary style="cursor:pointer;font-size:.88rem;color:var(--navy)">Many at once: paste from your Tally responses</summary>
+        <p style="font-size:.8rem;color:var(--ink-soft);margin:.7rem 0">One person per line: <code>email, course</code>. The course can be its name as on the site (e.g. <i>Data Analyst</i>) or its short name (e.g. <i>data-analyst</i>). You can paste straight from a spreadsheet (tab-separated works too).</p>
+        <textarea id="xBulk" class="gift-ta" placeholder="ada@example.com, Data Analyst&#10;bola@example.com, Front-end Web Developer"></textarea>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem">
+          <button class="btn" type="button" id="xBulkMake" style="justify-content:center">Make all passes <span class="arr">&rarr;</span></button>
+          <button class="btn-quiet" type="button" id="xBulkCopy" hidden>Copy as spreadsheet rows</button>
+        </div>
+        <div id="xBulkOut"></div>
+      </details>
+    </div>
+
     <!-- REVOKE -->
     <div class="card" style="max-width:640px">
       <div class="kicker" style="margin-bottom:.5rem">Revoke a code</div>
@@ -215,6 +245,97 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
   Array.prototype.forEach.call(document.querySelectorAll('input[name=gDur]'), function(r){
     r.addEventListener('change', syncErjLock);
   });
+
+
+  /* ---- Christmas Gift passes 2027 ---- */
+  (function(){
+    var SITE = 'https://thementorineschool.com/';
+    var sel = document.getElementById('xTrack');
+    sel.innerHTML = MS.CATALOGUE.map(function(c){ return '<optgroup label="'+c.label+'">' + c.tracks.map(function(t){ return '<option value="'+t.slug+'">'+t.name+'</option>'; }).join('') + '</optgroup>'; }).join('');
+    function link(slug, email, code){ return SITE + 'access.html?via=gift&course=' + encodeURIComponent(slug) + '&email=' + encodeURIComponent(email) + '&code=' + encodeURIComponent(code); }
+    function message(name, slug, email, code){
+      return "Merry Christmas! 🎄 Your Mentorine gift pass is ready.\n\n" +
+        "Course: " + name + "\nEmail: " + email + "\nGift pass: " + code + "\n\n" +
+        "Your course opens on 1 January 2027 and stays open until 1 December 2027.\n\n" +
+        "From 1 January, open this link, create a password and your course opens:\n" + link(slug, email, code) + "\n\n" +
+        "The pass works only with this email and this course. One step at a time — give 2027 your best. 💚";
+    }
+    // Common ways people name a course (as in the Christmas post) -> the site's course
+    var ALIAS = {
+      'ui/ux design':'product-designer','ui/ux':'product-designer','ui ux design':'product-designer','ux design':'product-designer','ui design':'product-designer','product design':'product-designer',
+      'data analysis':'data-analyst','data analytics':'data-analyst','data science':'data-scientist',
+      'digital marketing':'digital-marketer','project management':'project-manager','product management':'product-manager',
+      'social media management':'social-media-manager','social media marketing':'social-media-manager','graphic design':'graphic-designer',
+      'video editing':'video-editor','copywriting':'copywriter','seo':'seo-specialist','cybersecurity':'cybersecurity-analyst','cyber security':'cybersecurity-analyst',
+      'customer support':'customer-support','customer service':'customer-support','email marketing':'email-marketer','content creation':'content-creator',
+      'prompt engineering':'ai-prompt-engineer','machine learning':'ml-engineer','brand design':'brand-designer','motion graphics':'motion-designer',
+      'business analysis':'business-analyst','operations management':'operations-manager','web development':'fullstack-developer',
+      'frontend development':'frontend-developer','front-end development':'frontend-developer','backend development':'backend-developer','back-end development':'backend-developer',
+      'mobile app development':'mobile-developer','excel':'microsoft-office','ms office':'microsoft-office','git':'git-github','github':'git-github'
+    };
+    function findCourse(txt){
+      var k = String(txt || '').trim().toLowerCase().replace(/[‐–—]/g,'-').replace(/\s+/g,' ');
+      if (!k) return { t:null, why:'No course given' };
+      var all = MS.allTracks(), slugged = k.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      var plain = function(x){ return x.toLowerCase().replace(/\s*\(.*?\)/g,'').replace(/[‐–—]/g,'-').trim(); };
+      for (var i=0;i<all.length;i++){ var t = all[i];
+        if (t.slug === k || (k.indexOf(' ') === -1 && t.slug === slugged) || t.name.toLowerCase() === k || plain(t.name) === plain(k)) return { t:t }; }
+      if (ALIAS[k]) return { t: MS.findTrack(ALIAS[k]) };
+      // every word they typed appears in exactly one course name
+      var words = plain(k).split(/[^a-z0-9.+#]+/).filter(Boolean);
+      var hits = all.filter(function(t){ var n = t.name.toLowerCase() + ' ' + t.slug; return words.every(function(w){ return n.indexOf(w) !== -1; }); });
+      if (hits.length === 1) return { t:hits[0] };
+      if (hits.length > 1) return { t:null, why:'"' + txt.trim() + '" could be: ' + hits.map(function(h){ return h.name; }).join(' / ') + '. Type the exact one.' };
+      return { t:null, why:'Course not found: "' + txt.trim() + '". Use the name as on the site.' };
+    }
+    var last = null;
+    document.getElementById('xMake').addEventListener('click', function(){
+      var email = document.getElementById('xEmail').value.trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { alert('Enter the learner\'s email exactly as on their gift form.'); return; }
+      var t = MS.findTrack(sel.value), code = MS.mintGiftCode(t.slug, email);
+      last = { t:t, email:email, code:code };
+      document.getElementById('xCodeText').textContent = code;
+      document.getElementById('xMeta').innerHTML = '<b>' + t.name + '</b> &middot; ' + email + ' &middot; opens 1 Jan 2027, ends 1 Dec 2027 &middot; works only for this email and course.';
+      document.getElementById('xResult').style.display = 'block';
+    });
+    document.getElementById('xCopy').addEventListener('click', function(){
+      if (!last) return; navigator.clipboard.writeText(last.code); var b=this; b.textContent='Copied ✓'; setTimeout(function(){b.textContent='Copy';},1500);
+    });
+    document.getElementById('xWa').addEventListener('click', function(){
+      if (!last) return; navigator.clipboard.writeText(message(last.t.name, last.t.slug, last.email, last.code));
+      var b=this; b.textContent='Message copied ✓'; setTimeout(function(){b.textContent='Copy message for WhatsApp / email';},1800);
+    });
+    var rows = [];
+    document.getElementById('xBulkMake').addEventListener('click', function(){
+      rows = [];
+      document.getElementById('xBulk').value.split(/\r?\n/).forEach(function(line){
+        if (!line.trim()) return;
+        var parts = line.split(/\t|,/), email = (parts.shift() || '').trim().toLowerCase(), course = parts.join(',').trim();
+        if (/^e-?mail$/.test(email)) return; // header row
+        var f = findCourse(course), t = f.t, okEmail = /^\S+@\S+\.\S+$/.test(email);
+        rows.push(t && okEmail ? { email:email, t:t, code: MS.mintGiftCode(t.slug, email) }
+                               : { email:email, bad: !okEmail ? 'Email looks wrong' : f.why });
+      });
+      var esc = function(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+      var good = rows.filter(function(r){ return !r.bad; }).length;
+      document.getElementById('xBulkOut').innerHTML = '<p style="font-size:.8rem;margin-top:.8rem">' + good + ' pass' + (good===1?'':'es') + ' made' + (rows.length-good ? ', <b style="color:#B4442E">' + (rows.length-good) + ' need fixing</b>' : '') + '.</p>' +
+        '<table class="gift-table"><tr><th>Email</th><th>Course</th><th>Gift pass</th><th></th></tr>' + rows.map(function(r, i){
+          return r.bad ? '<tr><td>'+esc(r.email)+'</td><td class="bad" colspan="3">'+esc(r.bad)+'</td></tr>'
+            : '<tr><td>'+esc(r.email)+'</td><td>'+esc(r.t.name)+'</td><td class="code">'+r.code+'</td><td><button class="btn-quiet" style="padding:.3rem .6rem;font-size:.75rem" data-i="'+i+'" type="button">Copy message</button></td></tr>';
+        }).join('') + '</table>';
+      document.getElementById('xBulkCopy').hidden = !good;
+    });
+    document.getElementById('xBulkOut').addEventListener('click', function(e){
+      var i = e.target.getAttribute('data-i'); if (i === null) return;
+      var r = rows[+i]; navigator.clipboard.writeText(message(r.t.name, r.t.slug, r.email, r.code));
+      e.target.textContent = 'Copied ✓';
+    });
+    document.getElementById('xBulkCopy').addEventListener('click', function(){
+      var out = 'Email\tCourse\tGift pass\tActivation link\n' + rows.filter(function(r){ return !r.bad; }).map(function(r){
+        return [r.email, r.t.name, r.code, link(r.t.slug, r.email, r.code)].join('\t'); }).join('\n');
+      navigator.clipboard.writeText(out); var b=this; b.textContent='Copied ✓ — paste into a sheet'; setTimeout(function(){b.textContent='Copy as spreadsheet rows';},2000);
+    });
+  })();
 
   /* ---- generate ---- */
   var lastCode = '', lastDays = 30, lastTrackName = '', lastErj = false;

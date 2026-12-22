@@ -81,6 +81,14 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <div class="field"><label for="bCode">Your Build First access code</label><input id="bCode" class="code-input" required autocomplete="off" spellcheck="false" placeholder="MS-FULL-60-BFXX-XXXX"></div>
       <button class="btn" type="submit" style="width:100%;justify-content:center">Open my pilot course <span class="arr">→</span></button>
     </form>
+    <form id="giftForm" novalidate hidden>
+      <div class="field"><label for="xName">Full name</label><input id="xName" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="field"><label for="xEmail">Email (the one on your gift form)</label><input id="xEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="xPass">Create a password</label><input id="xPass" type="password" minlength="4" required autocomplete="new-password" placeholder="••••••••"></div>
+      <div class="field"><label for="xCourse">Your gift course</label><select id="xCourse"></select></div>
+      <div class="field"><label for="xCode">Your gift pass</label><input id="xCode" class="code-input" required autocomplete="off" spellcheck="false" placeholder="MS-XXXX-334-XXXX-XXXX"></div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Open my gift course <span class="arr">→</span></button>
+    </form>
     <p id="gateHint" style="font-size:.78rem;color:var(--ink-faint);margin-top:1rem;text-align:center">Codes are issued once per student per course. Need yours? Chat with admissions via the ✆ button.</p>
   </div>
 </div>
@@ -96,15 +104,33 @@ MS.initTheme(); MS.initChat();
 var params = new URLSearchParams(location.search);
 var viaErj = params.get('via') === 'erj';
 var viaBf = params.get('via') === 'buildfirst';
+var viaGift = params.get('via') === 'gift';
 var BF_HOME = 'training/fullstack/buildfirst.html';
 var student = MS.session();
-if (!student && !viaErj && !viaBf) location.replace('login.html');
+if (!student && !viaErj && !viaBf && !viaGift) location.replace('login.html');
 var course = params.get('course') || (student && student.course);
 var track = MS.findTrack(course);
 var syl = course && MS.getSyllabus(course);
 var trainingUrl = (track && track.training) || (syl && syl.training);
 
-if (viaBf && student && /^MS-FULL-60-BF/.test(String(student.accessCode || '')) && MS.codeStatus().state === 'active') {
+if (viaGift) {
+  /* Christmas Gift pass 2027: one form signs in and opens the one gift course. */
+  document.querySelector('.kicker').textContent = 'Christmas Gift 2027';
+  document.getElementById('gateTitle').innerHTML = 'Open your <em class="ac">gift course</em>.';
+  document.getElementById('gateSub').innerHTML = 'Use the same email you put on the gift form. Your pass opens one course, from 1 January to 1 December 2027.';
+  document.getElementById('gateHint').innerHTML = 'No pass yet? It is sent to the email and WhatsApp on your gift form. <a class="link-quiet" href="YourGiftforChristmas/">About the gift →</a>';
+  document.getElementById('gateForm').hidden = true;
+  document.getElementById('giftForm').hidden = false;
+  var xc = document.getElementById('xCourse');
+  xc.innerHTML = '<option value="">Choose the course on your gift form</option>' + MS.CATALOGUE.map(function(c){ return '<optgroup label="'+c.label+'">' + c.tracks.map(function(t){ return '<option value="'+t.slug+'">'+t.name+'</option>'; }).join('') + '</optgroup>'; }).join('');
+  if (course && MS.findTrack(course)) xc.value = course;
+  var xCodeP = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (xCodeP) document.getElementById('xCode').value = xCodeP;
+  var xEmailP = params.get('email');
+  if (xEmailP) document.getElementById('xEmail').value = xEmailP;
+  else if (student) document.getElementById('xEmail').value = student.email || '';
+  if (student) document.getElementById('xName').value = student.name || '';
+} else if (viaBf && student && /^MS-FULL-60-BF/.test(String(student.accessCode || '')) && MS.codeStatus().state === 'active') {
   location.replace(BF_HOME);
 } else if (viaBf) {
   /* Build First pilot: one form registers (or signs in) and activates the pilot code. */
@@ -146,6 +172,33 @@ document.getElementById('eShow').addEventListener('click', function(){
   var i = document.getElementById('eCode'), on = i.type === 'password';
   i.type = on ? 'text' : 'password'; this.textContent = on ? 'Hide' : 'Show'; this.setAttribute('aria-label', on ? 'Hide code' : 'Show code');
 });
+/* Christmas Gift pass activation */
+document.getElementById('giftForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var errEl = document.getElementById('gateErr'); errEl.style.display = 'none';
+  function err(t){ errEl.textContent = t; errEl.style.display = 'block'; }
+  var name = document.getElementById('xName').value.trim(), email = document.getElementById('xEmail').value.trim().toLowerCase();
+  var pass = document.getElementById('xPass').value, slug = document.getElementById('xCourse').value;
+  var code = document.getElementById('xCode').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || pass.length < 4) return err('Please fill in your name, a valid email and a password of at least 4 characters.');
+  if (!slug) return err('Please choose the course you picked on your gift form.');
+  if (!MS.isGiftCode(code)) return err("That doesn't look like a gift pass. Copy it from your message. It looks like MS-XXXX-334-XXXX-XXXX.");
+  var btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Opening…';
+  MS.activateGift({ name:name, email:email, pass:pass, course:slug, code:code }).then(function(){
+    var t = MS.findTrack(slug), sy = MS.getSyllabus(slug);
+    location.href = (t && t.training) || (sy && sy.training) || 'dashboard.html';
+  }, function(x){
+    btn.disabled = false; btn.innerHTML = btn.dataset.label;
+    var why = x && x.code;
+    err(why === 'notyet' ? 'Your pass is ready, but gift courses open on 1 January 2027. Come back then. Your pass will work straight away.' :
+        why === 'expired' ? 'This gift pass ended on 1 December 2027.' :
+        why === 'wrongtrack' ? 'This pass is for a different course. Choose the course you picked on your gift form.' :
+        why === 'giftmismatch' ? "This pass doesn't match that email and course. Use the exact email you put on the gift form, check the course, and copy the pass again." :
+        why === 'revoked' ? 'This pass is no longer active. Please chat with admissions on WhatsApp.' :
+        "We couldn't open your course with that pass. Check it, or chat with admissions on WhatsApp.");
+  });
+});
+
 /* Build First pilot activation */
 document.getElementById('bfForm').addEventListener('submit', function(e){
   e.preventDefault();
@@ -217,6 +270,8 @@ document.getElementById('gateForm').addEventListener('submit', function(e){
       why === 'nostudent' ? 'Please register for this track first, then enter your code here.' :
       why === 'wrongemail'? 'This partner code belongs to a different email. Log in with the email you used on Paystack.' :
       why === 'used'      ? 'You have already used this code on this account.' :
+      why === 'notyet'    ? 'Gift courses open on 1 January 2027. Your pass will work from then.' :
+      why === 'giftmismatch' ? 'This gift pass belongs to a different email or course. Use the email and course on your gift form.' :
       (why === 'format' || why === 'badsig') ? "That code doesn't look right. Check it carefully — codes look like MS-XXXX-30-XXXX-XXXX." :
       "That code doesn't match. Check it carefully — or chat with admissions if you haven't received yours.";
     errEl.style.display = 'block';

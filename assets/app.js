@@ -2727,6 +2727,67 @@ window.MS = (function () {
     return { state: "active", daysLeft: daysLeft, expiresAt: s.expiresAt };
   }
 
+  /* ------------------------------------------------------------------
+     CHRISTMAS GIFT PASS 2027 — /YourGiftforChristmas
+     One course, one email, a fixed window: opens 1 Jan 2027, ends 1 Dec 2027.
+     A pass looks like  MS-DATA-334-7K2P-9QX4  (334 = the gift marker).
+     The checksum is signed with the learner's EMAIL and the EXACT course slug,
+     so it only opens that one course for that one email.
+     ------------------------------------------------------------------ */
+  var GIFT_DAYS = 334;
+  var GIFT_START = "2027-01-01T00:00:00+01:00";
+  var GIFT_END   = "2027-12-01T23:59:59+01:00";
+  var GIFT_TIER  = "Christmas Gift 2027";
+  function giftSig(base, email, slug) {
+    return signChars(base + "|" + String(email || "").toLowerCase().trim() + "|" + slug + "|GIFT|" + CODE_SALT, 4);
+  }
+  function isGiftCode(input) {
+    return /^MS-[A-Z0-9]{1,6}-334-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(String(input || "").trim().toUpperCase().replace(/\s+/g, ""));
+  }
+  function mintGiftCode(slug, email) {
+    var base = "MS-" + trackTag(slug) + "-" + GIFT_DAYS + "-" + randChars(4);
+    return base + "-" + giftSig(base, email, slug);
+  }
+  /* checkGift(): format, course, email and dates. Returns {ok} or {ok:false, reason} */
+  function checkGift(input, email, slug, nowMs) {
+    var code = String(input || "").trim().toUpperCase().replace(/\s+/g, "");
+    var m = code.match(/^MS-([A-Z0-9]{1,6})-334-([A-Z0-9]{4})-([A-Z0-9]{4})$/);
+    if (!m) return { ok: false, reason: "format" };
+    if (!findTrack(slug) || m[1] !== trackTag(slug)) return { ok: false, reason: "wrongtrack" };
+    var base = "MS-" + m[1] + "-334-" + m[2];
+    if (giftSig(base, email, slug) !== m[3]) return { ok: false, reason: "giftmismatch" };
+    if (revokedList().indexOf(code) !== -1) return { ok: false, reason: "revoked" };
+    var now = nowMs || Date.now();
+    if (now < Date.parse(GIFT_START)) return { ok: false, reason: "notyet" };
+    if (now > Date.parse(GIFT_END)) return { ok: false, reason: "expired" };
+    return { ok: true, code: code };
+  }
+  function giftRecord(prev, d, code) {
+    var email = String(d.email || "").toLowerCase().trim(), same = prev && prev.email === email;
+    return {
+      name: d.name || (same && prev.name) || "", email: email, pass: d.pass || (same && prev.pass) || "",
+      course: d.course, tier: GIFT_TIER, accessCode: code, codeVerified: true, gift: true,
+      activatedAt: new Date().toISOString(), expiresAt: new Date(Date.parse(GIFT_END)).toISOString(), codeDays: GIFT_DAYS,
+      registeredAt: (same && prev.registeredAt) || new Date().toISOString(),
+      progress: (same && prev.progress) || {}, usedCodes: (same && prev.usedCodes) || []
+    };
+  }
+  /* activateGift(): name + email + password + course + pass, in one step. */
+  function activateGift(d) {
+    var email = String(d.email || "").toLowerCase().trim();
+    var chk = checkGift(d.code, email, d.course);
+    if (!chk.ok) { var e = new Error(chk.reason); e.code = chk.reason; return Promise.reject(e); }
+    api("register", { name: d.name, email: email, course: d.course, plan: GIFT_TIER, source: "christmasgift" }, 12000).catch(function () {});
+    var prev = getStudent();
+    // Someone who already partners (every course) for longer keeps that.
+    if (prev && prev.email === email && prev.allCourses && prev.expiresAt && new Date(prev.expiresAt) > new Date(GIFT_END)) {
+      prev.course = d.course; saveStudent(prev); sessionStorage.setItem("ms_session", email); return Promise.resolve(prev);
+    }
+    var s = giftRecord(prev, d, chk.code);
+    saveStudent(s); sessionStorage.setItem("ms_session", email);
+    return Promise.resolve(s);
+  }
+
   /* verifyCode(): offline. Confirms the signature, checks the track matches,
      checks it isn't revoked, and — on FIRST use — stamps the activation date
      and computes the expiry. Returns a Promise<boolean>. */
@@ -2756,6 +2817,15 @@ window.MS = (function () {
       s.expiresAt = new Date(pNow.getTime() + promo.days * 86400000).toISOString();
       s.codeDays = promo.days;
       saveStudent(s);
+      lastVerifyReason = "ok";
+      return Promise.resolve(true);
+    }
+
+    // Christmas Gift pass: locked to this email + this course, fixed 2027 window.
+    if (isGiftCode(code)) {
+      var g = checkGift(code, s.email, s.course);
+      if (!g.ok) { lastVerifyReason = g.reason; return Promise.resolve(false); }
+      saveStudent(giftRecord(s, { name: s.name, email: s.email, pass: s.pass, course: s.course }, g.code));
       lastVerifyReason = "ok";
       return Promise.resolve(true);
     }
@@ -2979,6 +3049,9 @@ window.MS = (function () {
     revoke: revoke, unrevoke: unrevoke, revokedList: revokedList, adminAuth: adminAuth,
     lastVerifyReason: function () { return lastVerifyReason; },
     // free starter + partners
-    PARTNER: PARTNER, TRIAL_DAYS: TRIAL_DAYS, confirmPayment: confirmPayment, activateErj: activateErj, switchCourse: switchCourse
+    PARTNER: PARTNER, TRIAL_DAYS: TRIAL_DAYS, confirmPayment: confirmPayment, activateErj: activateErj, switchCourse: switchCourse,
+    // Christmas Gift pass 2027
+    mintGiftCode: mintGiftCode, checkGift: checkGift, activateGift: activateGift, isGiftCode: isGiftCode,
+    GIFT: { start: GIFT_START, end: GIFT_END, tier: GIFT_TIER }
   };
 })();

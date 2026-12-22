@@ -153,3 +153,13 @@ On **every HTML change**, bump the cache version in `sw.js` (`mentorine-v19` →
 ---
 
 *Mentorine School by Ona Services — building the workforce of tomorrow, today.*
+
+
+## Christmas Gift 2027 (`/YourGiftforChristmas`)
+
+Unlisted preview page for the Christmas offer (noindex, not in the sitemap, not linked from the homepage). Claims run 21 Dec 2026 to 3 Jan 2027 through the Tally form (https://tally.so/r/Kpoqzg): any one course for a gift of ₦1,000 and above, 100 seats per course.
+
+- **Gift pass**: `MS-<TAG>-334-XXXX-XXXX`, signed with the learner's email and the exact course, so it opens one course for one email. It works only from 1 Jan 2027 to 1 Dec 2027 (end of day, WAT), whenever they activate. Logic in `assets/app.js` (`mintGiftCode`, `checkGift`, `activateGift`).
+- **Issue passes**: `admin.html` → *Christmas Gift passes · 2027*. One at a time (email + course), or paste `email, course` lines from the Tally responses to make them all at once and copy them as spreadsheet rows with activation links.
+- **Activation**: `access.html?via=gift` (the link in each message pre-fills course, email and pass). Before 1 Jan it tells them to come back on 1 Jan.
+- `404.html` sends mistyped capitals (e.g. `/yourgiftforchristmas`) to the right page.
