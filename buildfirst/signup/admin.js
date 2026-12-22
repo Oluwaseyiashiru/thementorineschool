@@ -59,7 +59,8 @@ function renderRows(signups) {
       btn.addEventListener("click", function () { approve(s.ref, btn); });
       actionTd.appendChild(btn);
     } else if (s.status === "APPROVED" && s.hasCode === false) {
-      // Approved before access codes were added: send them their code now.
+      // Approved, but no code for their own course yet (approved before codes existed,
+      // or given an early Full-stack code for another course): send the right code now.
       const btn = document.createElement("button");
       btn.className = "btn btn-small";
       btn.textContent = "Send code";

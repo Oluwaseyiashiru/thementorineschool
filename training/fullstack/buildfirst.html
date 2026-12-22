@@ -48,7 +48,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       </span>
     </a>
     <div style="display:flex;align-items:center;gap:.4rem">
-      <a class="bf-navlink" href="index.html">Full guide</a>
+      <a class="bf-navlink" href="index.html">My lessons</a>
       <button class="theme-btn" aria-label="Toggle theme">◐</button>
     </div>
   </div>
@@ -61,8 +61,8 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <h1>Start with the <em class="ac">finished site</em>. Then build it yourself.</h1>
       <p class="lead">You don't start with topic one. You start by using a real course sign-up site, looking inside it and drawing a map of its parts. Then you build each part, join them, and in about six weeks your own version is live.</p>
       <div class="bf-cta">
-        <a class="btn" href="#start">Start the day-one tour <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="bf-link-arrow" href="#modules">See the modules</a>
+        <a class="btn" href="index.html">Open my course lessons <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="bf-link-arrow" href="#start">Start the day-one tour</a>
       </div>
       <ul class="bf-facts" aria-label="The course at a glance">
         <li><b>10</b><span>modules</span></li>
@@ -192,24 +192,18 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <script>MS.initTheme();</script>
 <script>window.MS_GATE={course:"fullstack-developer",home:"../../"};</script>
 <script src="../../assets/gate.js"></script>
+<script src="../../assets/buildfirst-course.js"></script>
 <script>
-/* Pilot settings: fill these in when the class details are ready. */
+/* Class times and WhatsApp groups live in assets/buildfirst-course.js (one place for all four pilot courses). */
 var BUILDFIRST_CLASS = {
-  sessions: "You learn at your own pace. The class meets in the WhatsApp group for accountability at 8 PM (Lagos time) every Thursday and Friday.",
-  // One WhatsApp group per course. The page shows the student's own course group,
-  // or all of them if it can't tell which course they are on.
-  groups: [
-    { course: "data-analyst",        label: "Data Analyst",                    url: "https://chat.whatsapp.com/LqA2oWJjdqCKjHSK457JF3?s=cl&p=a&iam=2" },
-    { course: "frontend-developer",  label: "Front End Basis (How to Code)",   url: "https://chat.whatsapp.com/JpUjDjVoZJVFYNC37251WL?s=cl&p=a&iam=2" },
-    { course: "fullstack-developer", label: "Full Stack Web Development",      url: "https://chat.whatsapp.com/CnlrVbHr1ru1NUZcLiasb1?s=cl&p=a&iam=2" },
-    { course: "product-designer",    label: "UI/UX Design",                    url: "https://chat.whatsapp.com/FLoTt2sCDAP5aTpswz1PnI?s=cl&p=a&iam=2" }
-  ]
+  sessions: BF.SESSIONS,
+  groups: BF.COURSES.map(function (c) { return { course: c.slug, label: c.groupLabel, url: c.group }; })
 };
 (function () {
   var s = window.MS && MS.session();
   if (!s) return; // gate.js has already sent them to log in
   // Only pilot codes (MS-FULL-60-BF...) and all-course partners see this page.
-  var pilot = /^MS-FULL-60-BF/.test(String(s.accessCode || "")) || localStorage.getItem("ms_buildfirst") === s.email;
+  var pilot = BF.isPilot(s);
   if (!pilot && !s.allCourses) { location.replace("index.html"); return; }
   if (BUILDFIRST_CLASS.sessions) document.getElementById("bfSessions").textContent = BUILDFIRST_CLASS.sessions;
   var all = (BUILDFIRST_CLASS.groups || []).filter(function (x) { return /^https:\/\//.test(x.url); });

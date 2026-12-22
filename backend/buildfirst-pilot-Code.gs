@@ -30,13 +30,21 @@ const SHEET_NAME = "SignUps";
 const HEADERS = ["Timestamp", "Ref", "Name", "Email", "Phone", "Course", "Status", "Approved At", "Access code"];
 
 // Course access through the live site's existing login. On approval this script
-// mints a normal Mentorine access code for the Full-stack Developer track, the same
-// kind admissions issues, signed the same way as assets/app.js. Pilot codes start
-// MS-FULL-60-BF so the Full-stack portal knows to show the Build First course.
+// mints a normal Mentorine access code for the course the student chose, the same
+// kind admissions issues, signed the same way as assets/app.js. Pilot codes have BF
+// at the start of the random part (MS-DATA-60-BF..), so the site knows they are on
+// the pilot. The tags must match the courses in assets/buildfirst-course.js.
 const CODE_SALT = "Mentorine-Ona-2026";               // must match CODE_SALT in assets/app.js
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const PILOT_TRACK = { slug: "fullstack-developer", name: "Full-stack Developer", tag: "FULL", days: 60 };
-const COURSES = ["FullStack Web Development", "Frontend Basics", "Data Analysis", "UI/UX Design"];
+const PILOT_DAYS = 60;
+// Sign-up form course  ->  the live site's course (its training portal) and code tag
+const COURSE_TRACKS = {
+  "FullStack Web Development": { slug: "fullstack-developer", name: "Full-Stack Developer",     tag: "FULL" },
+  "Frontend Basics":           { slug: "frontend-developer",  name: "Front-End Web Developer",  tag: "FRON" },
+  "Data Analysis":             { slug: "data-analyst",        name: "Data Analyst",             tag: "DATA" },
+  "UI/UX Design":              { slug: "product-designer",    name: "Product Designer (UI/UX)", tag: "PROD" }
+};
+const COURSES = Object.keys(COURSE_TRACKS);
 
 // Email (Brevo), same sender as the live backend.
 const SENDER = { name: "The Mentorine School", email: "admin@thementorineschool.com" };
@@ -124,13 +132,16 @@ function approve(data) {
     const values = sheet.getDataRange().getValues();
     for (let i = 1; i < values.length; i++) {
       if (values[i][1] === ref) {
-        const hasCode = String(values[i][8] || "").indexOf("MS-") === 0;
-        if (values[i][6] === "APPROVED" && hasCode) return { ok: true, ref: ref, already: true };
-        // New approval, or approved before access codes existed: issue the code now.
-        const code = hasCode ? String(values[i][8]) : pilotCode_();
+        const track = trackFor_(values[i][5]);
+        if (!track) return { ok: false, error: "This sign-up's course (" + values[i][5] + ") isn't one the pilot knows." };
+        const rightCode = codeFits_(values[i][8], track);
+        if (values[i][6] === "APPROVED" && rightCode) return { ok: true, ref: ref, already: true };
+        // New approval, approved before codes existed, or holding a code for another
+        // course (early pilot codes were all Full-stack): issue the right code now.
+        const code = rightCode ? String(values[i][8]) : pilotCode_(track);
         if (sheet.getRange(1, 9).getValue() === "") sheet.getRange(1, 9).setValue("Access code");
         sheet.getRange(i + 1, 7, 1, 3).setValues([["APPROVED", values[i][7] || new Date(), code]]);
-        const emailed = sendApproved(String(values[i][2]), String(values[i][3]), code);
+        const emailed = sendApproved(String(values[i][2]), String(values[i][3]), code, track);
         return { ok: true, ref: ref, emailed: emailed };
       }
     }
@@ -171,7 +182,9 @@ function readRows(sheet) {
     phone: String(r[4]),
     course: String(r[5]),
     status: String(r[6] || "PENDING"),
-    hasCode: String(r[8] || "").indexOf("MS-") === 0
+    // true only when the row holds a code for its own course; the admin page shows
+    // "Send code" for approved rows where this is false.
+    hasCode: codeFits_(r[8], trackFor_(r[5]))
   }));
 }
 
@@ -205,22 +218,29 @@ function sendRegistered(name, email, course, ref) {
     "<p>We'll email you again once the admin approves your sign-up.</p>");
 }
 
-function sendApproved(name, email, code) {
+function sendApproved(name, email, code, track) {
   const link = SITE + "/access.html?via=buildfirst&code=" + encodeURIComponent(code);
-  return sendEmail_(name, email, "You're in: open your Build First course",
+  return sendEmail_(name, email, "You're in: open your " + track.name + " course",
     "<p>Hi " + esc_(firstName_(name)) + ",</p>" +
-    "<p><strong>You're in.</strong> Your place in the Build First pilot is approved. Here is your access code:</p>" +
+    "<p><strong>You're in.</strong> Your place in the Build First pilot for <strong>" + esc_(track.name) + "</strong> is approved. Here is your access code:</p>" +
     codeBox_(code, "Your access code") +
-    '<p><a href="' + link + '" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600">Open my pilot course</a></p>' +
-    "<p>On that page, type your name, this email (<strong>" + esc_(email) + "</strong>) and a password you will remember. Your code is filled in for you. Then press <strong>Open my pilot course</strong>.</p>" +
-    "<p>Next time, log in at thementorineschool.com with the same email and password, open your Full-stack training portal and click <strong>Build First pilot</strong> at the top. Your login is saved on the phone or laptop you use, so if you switch devices, use the button above again.</p>");
+    '<p><a href="' + link + '" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600">Open my course</a></p>' +
+    "<p>On that page, type your name, this email (<strong>" + esc_(email) + "</strong>) and a password you will remember. Your code is filled in for you. Then press <strong>Open my course</strong>. Your course lessons open straight away, with your class group link at the top.</p>" +
+    "<p>Next time, log in at thementorineschool.com with the same email and password and press <strong>Open training portal</strong> on your dashboard. Your login is saved on the phone or laptop you use, so if you switch devices, use the button above again.</p>");
 }
 
-// MS-FULL-60-BFxx-SIG: a normal Full-stack code for 60 days, marked as a pilot code.
-function pilotCode_() {
+function trackFor_(course) { return COURSE_TRACKS[String(course || "").replace(/^'/, "")] || null; }
+
+// Does this cell hold a pilot code for this course?
+function codeFits_(code, track) {
+  return !!track && String(code || "").indexOf("MS-" + track.tag + "-" + PILOT_DAYS + "-BF") === 0;
+}
+
+// MS-<TAG>-60-BFxx-SIG: a normal code for the student's course for 60 days, marked as a pilot code.
+function pilotCode_(track) {
   let rand = "BF";
   for (let i = 0; i < 2; i++) rand += CODE_ALPHABET.charAt(Math.floor(Math.random() * CODE_ALPHABET.length));
-  const base = "MS-" + PILOT_TRACK.tag + "-" + PILOT_TRACK.days + "-" + rand;
+  const base = "MS-" + track.tag + "-" + PILOT_DAYS + "-" + rand;
   return base + "-" + signChars_(base + "|" + CODE_SALT, 4);
 }
 
