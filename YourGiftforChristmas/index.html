@@ -79,13 +79,14 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .gx-faq p{color:var(--ink-soft);margin-top:.5rem;font-size:.93rem}
 /* Christmas touches: hat on the logo, red ribbon and bow on the claim button */
 .brand .mark-xmas{height:40px;margin-top:-8px}
-.btn-gift{position:relative;overflow:visible;padding-right:3.6rem}
+.gift-wrap{position:relative;display:inline-flex}
+.gift-wrap .btn{padding-right:3.6rem}
 /* a red ribbon wrapped around the button, like a present */
-.btn-gift::before{content:"";position:absolute;top:0;bottom:0;right:1.55rem;width:9px;background:#C41E3A;
-  box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 0 rgba(0,0,0,.14);pointer-events:none}
-.btn-gift::after{content:"";position:absolute;right:calc(1.55rem - 17px);top:-13px;width:44px;height:26px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 26'%3E%3Cpath d='M22 15C15 4 5 1 3 7c-2 6 9 9 19 8z' fill='%23C41E3A'/%3E%3Cpath d='M22 15c7-11 17-14 19-8 2 6-9 9-19 8z' fill='%23C41E3A'/%3E%3Cpath d='M22 15C16 8 9 6 7 9' fill='none' stroke='%23E8576B' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M22 15c6-7 13-9 15-6' fill='none' stroke='%23E8576B' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M20 15l-5 10M24 15l5 10' stroke='%23A8172F' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='15' r='4.2' fill='%23A8172F'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));transition:transform .3s}
-.btn-gift:hover::after{transform:rotate(-6deg) scale(1.06)}
+.gift-wrap::before{content:"";position:absolute;top:0;bottom:0;right:1.55rem;width:9px;background:#C41E3A;
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.14),inset -2px 0 0 rgba(0,0,0,.14);pointer-events:none;z-index:2;border-radius:0}
+.gift-wrap::after{content:"";position:absolute;right:calc(1.55rem - 17px);top:-13px;width:44px;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 26'%3E%3Cpath d='M22 15C15 4 5 1 3 7c-2 6 9 9 19 8z' fill='%23C41E3A'/%3E%3Cpath d='M22 15c7-11 17-14 19-8 2 6-9 9-19 8z' fill='%23C41E3A'/%3E%3Cpath d='M22 15C16 8 9 6 7 9' fill='none' stroke='%23E8576B' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M22 15c6-7 13-9 15-6' fill='none' stroke='%23E8576B' stroke-width='1.6' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M20 15l-5 10M24 15l5 10' stroke='%23A8172F' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='15' r='4.2' fill='%23A8172F'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18));transition:transform .3s;z-index:3}
+.gift-wrap:hover::after{transform:rotate(-6deg) scale(1.06)}
 </style>
 <script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
 </head>
@@ -118,7 +119,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <p class="gx-lead">Every year it's "next year I'll learn a proper skill." Then December comes and you're in the same place. This gift is here to break that cycle: any one course at The Mentorine School, for the whole of 2027.</p>
       <div class="gx-offer"><strong>Any one course</strong><span>for a gift of ₦1,000 and above</span></div>
       <div class="gx-ctas">
-        <a class="btn btn-gift" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
+        <span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span>
         <a class="link-quiet" href="#courses">See the courses ↓</a>
       </div>
       <div class="gx-facts" data-live="stagger">
@@ -228,7 +229,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <div class="kicker" style="justify-content:center">This year can be different</div>
       <h2>Claim your seat before <em class="ac">3 January</em>.</h2>
       <div class="gx-ctas">
-        <a class="btn btn-gift" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
+        <span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span>
         <a class="link-quiet" href="../access.html?via=gift">Already have your pass? Open your course →</a>
       </div>
     </div>
