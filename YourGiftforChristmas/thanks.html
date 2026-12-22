@@ -118,6 +118,7 @@ function render(r) {
     : 'We need to check this gift with you before we send a pass. Please chat with us on WhatsApp.', false);
   $('chName').textContent = r.name ? ', ' + String(r.name).split(' ')[0] : '';
   $('chEmail').textContent = r.email; courseOptions(r.full || []); show('stChoose');
+  try { var p = localStorage.getItem('ms_giftpick'); if (p && MS.findTrack(p) && (r.full || []).indexOf(p) === -1) { $('chCourse').value = p; $('chCourse').dispatchEvent(new Event('change')); } } catch (e) {}
 }
 function load() {
   if (!ref) return message('We could not find your payment.', 'This page needs the link Paystack or our email gives you. If you have paid, check your email or chat with us.', false);

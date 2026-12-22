@@ -36,47 +36,91 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .gx-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
   color:var(--navy);border:1px solid color-mix(in srgb,var(--navy) 40%,transparent);background:var(--navy-wash);border-radius:99px;padding:.4rem .95rem;margin-bottom:1.1rem}
 .gx-hero h1{font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.06;max-width:16ch}
-.gx-lead{color:var(--ink-soft);font-size:1.05rem;max-width:56ch;margin:1.1rem 0 0}
-.gx-offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem;margin:1.6rem 0 1.4rem}
-.gx-offer strong{font-family:'Fraunces',serif;font-size:clamp(1.7rem,4vw,2.2rem);font-weight:500;color:var(--accent)}
-.gx-offer span{color:var(--ink-soft)}
-.gx-ctas{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
-.gx-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.2rem}
-@media(max-width:820px){.gx-facts{grid-template-columns:repeat(2,1fr)}}
-.gx-fact{border:1px solid var(--line);border-radius:var(--r-sm);padding:.9rem 1rem;background:var(--paper)}
-.gx-fact b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem;color:var(--ink)}
-.gx-fact small{font-size:.8rem;color:var(--ink-faint)}
-.gx-two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
-@media(max-width:820px){.gx-two{grid-template-columns:1fr}}
-.gx-list{list-style:none}
-.gx-list li{padding:.6rem 0 .6rem 1.7rem;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);position:relative}
-.gx-list li::before{content:"✓";position:absolute;left:0;top:.6rem;color:var(--accent);font-weight:600}
-.gx-steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem}
-@media(max-width:900px){.gx-steps{grid-template-columns:1fr 1fr}}
-@media(max-width:540px){.gx-steps{grid-template-columns:1fr}}
-.gx-step{border:1px solid var(--line);border-radius:var(--r-sm);padding:1.1rem;background:var(--paper)}
-.gx-step::before{counter-increment:s;content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;
-  align-items:center;justify-content:center;background:var(--navy-wash);color:var(--navy);font-weight:600;font-size:.9rem;margin-bottom:.7rem}
-.gx-step h3{font-size:1.05rem;margin-bottom:.35rem}
-.gx-step p{font-size:.88rem;color:var(--ink-soft)}
-.gx-field{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);margin-bottom:.7rem}
-.gx-field summary{cursor:pointer;padding:1rem 1.1rem;display:flex;justify-content:space-between;align-items:center;font-weight:500;list-style:none}
-.gx-field summary::-webkit-details-marker{display:none}
-.gx-field summary span{font-size:.8rem;color:var(--ink-faint);font-weight:400}
-.gx-field[open] summary{border-bottom:1px solid var(--line-soft)}
-.gx-tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.2rem .9rem;padding:.8rem 1.1rem 1rem}
-.gx-tracks a{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem 0;border-bottom:1px dashed var(--line-soft);color:var(--ink);text-decoration:none;font-size:.9rem}
-.gx-tracks a:hover{color:var(--accent)}
-.gx-tracks a small{color:var(--ink-faint);white-space:nowrap}
-.gx-rules{border-left:3px solid var(--navy)}
-.gx-rules li{margin:.55rem 0 .55rem 1.1rem;color:var(--ink-soft)}
-.gx-note{font-family:'Fraunces',serif;font-size:1.15rem;line-height:1.55;color:var(--ink)}
+.gx-hero{position:relative;overflow:hidden}
+.gx-hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:1.5rem clamp(1.5rem,5vw,4rem);align-items:center}
+.gx-lead{color:var(--ink-soft);font-size:1.1rem;margin:1rem 0 1.5rem}
+.gx-lead b{color:var(--accent);font-weight:500}
+.gx-ctas{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center}
+.gx-count{display:flex;gap:.5rem;margin-top:1.8rem;font-variant-numeric:tabular-nums}
+.gx-count div{min-width:62px;text-align:center;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:.55rem .4rem}
+.gx-count b{display:block;font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;line-height:1.15}
+.gx-count small{font-size:.72rem;color:var(--ink-soft)}
+.gx-countlab{font-size:.85rem;color:var(--ink-soft);margin-top:.5rem}
+/* snow */
+.gx-snow i{position:absolute;top:-12px;width:var(--z);height:var(--z);border-radius:50%;background:var(--brand-navy);opacity:.22;pointer-events:none;animation:gxsnow var(--t) linear var(--d) infinite}
+@keyframes gxsnow{to{transform:translate(var(--x),760px)}}
+/* the present */
+.gx-stage{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:330px;justify-content:flex-end}
+@media(max-width:820px){.gx-hero .wrap{grid-template-columns:1fr}.gx-stage{min-height:0}.gx-box svg{width:150px}}
+.gx-reveal{width:100%;max-width:330px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:34px;box-shadow:0 14px 34px rgba(26,24,20,.12);position:relative;z-index:1}
+.gx-reveal h3{font-size:1.15rem;margin-bottom:.6rem}
+.gx-reveal small{display:block;color:var(--ink-soft);margin-bottom:.2rem}
+.gx-reveal .gx-ctas{justify-content:center}
+.gx-reveal.pop{animation:gxrise .55s cubic-bezier(.2,.8,.3,1.15)}
+@keyframes gxrise{from{transform:translateY(120px) scale(.5)}}
+.gx-box{background:none;border:0;cursor:pointer;padding:0;color:var(--ink);font:inherit;position:relative;z-index:2}
+.gx-box svg{width:190px;height:auto;display:block;overflow:visible;margin:0 auto}
+.gx-box .lid{transform-box:fill-box;transform-origin:5% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.gx-box:not(.open) svg{animation:gxwig 3.4s ease-in-out infinite;transform-origin:50% 100%}
+.gx-box.open .lid{transform:translate(-10px,-6px) rotate(-17deg)}
+.gx-box span{display:block;margin-top:.7rem;font-weight:500}
+@keyframes gxwig{0%,72%,100%{transform:none}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+/* course picker */
+.gx-pills{display:flex;flex-wrap:wrap;gap:.55rem}
+.gx-tabs{margin:1.2rem 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.gx-pill{font:inherit;font-size:.92rem;cursor:pointer;min-height:44px;padding:.5rem 1rem;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .2s,background .2s,border-color .2s}
+.gx-pill:hover{border-color:var(--accent);transform:translateY(-2px)}
+.gx-pill:active{transform:scale(.96)}
+.gx-pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+#gxCourses .gx-pill{animation:gxin .35s both;animation-delay:calc(var(--i)*22ms)}
+#gxCourses .gx-pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+@keyframes gxin{from{transform:translateY(12px) scale(.94)}}
+.gx-pick{margin-top:1.3rem;border:1px solid var(--accent);border-radius:var(--r);background:var(--card);padding:1.2rem 1.3rem;scroll-margin:90px}
+.gx-pick .link-quiet{color:var(--accent)}
+.gx-pick h3{font-size:1.3rem}
+.gx-pick p{color:var(--ink-soft);margin:.4rem 0 1rem;max-width:62ch}
+/* steps */
+.gx-path{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:1.8rem 0 1.4rem}
+.gx-path::before,.gx-path::after{content:"";position:absolute;top:22px;left:12.5%;height:3px;border-radius:3px;background:var(--line);width:75%}
+.gx-path::after{background:var(--accent);width:calc(25%*var(--at,0));transition:width .5s}
+.gx-dot{background:none;border:0;cursor:pointer;font:inherit;font-size:.9rem;color:var(--ink-soft);padding:0;position:relative;z-index:1}
+.gx-dot i{display:flex;width:46px;height:46px;margin:0 auto .5rem;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:1.25rem;background:var(--card);border:2px solid var(--line);transition:transform .3s,border-color .3s}
+.gx-dot.done i{border-color:var(--accent)}
+.gx-dot[aria-pressed=true]{color:var(--ink);font-weight:500}
+.gx-dot[aria-pressed=true] i{transform:scale(1.2);border-color:var(--accent)}
+.gx-say{text-align:center;font-family:'Fraunces',serif;font-size:1.25rem;line-height:1.45;min-height:3.8em;max-width:34ch;margin:0 auto}
+/* what is inside */
+.gx-in{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.4rem}
+@media(max-width:820px){.gx-in{grid-template-columns:1fr 1fr}}
+.gx-in div{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:1.1rem;transition:transform .3s}
+.gx-in div:hover{transform:translateY(-5px) rotate(-1deg)}
+.gx-in i{font-style:normal;font-size:1.7rem;display:block;margin-bottom:.3rem;transition:transform .3s}
+.gx-in div:hover i{transform:scale(1.25) rotate(8deg)}
+.gx-in b{font-weight:500}
+/* promise */
 .gx-final{text-align:center}
-.gx-final h2{max-width:20ch;margin:0 auto}
-.gx-final .gx-ctas{justify-content:center;margin-top:1.4rem}
+.gx-final h2{max-width:28ch;margin:0 auto .6rem}
+.gx-final p{color:var(--ink-soft);margin-bottom:1.3rem}
+.gx-final .gx-ctas{justify-content:center}
+.gx-promise{font:inherit;font-size:1.05rem;font-weight:500;cursor:pointer;border:2px dashed #C41E3A;border-radius:var(--r-pill);background:none;color:var(--ink);padding:.85rem 1.7rem;transition:transform .2s}
+.gx-promise:hover{transform:scale(1.04)}
+.gx-promise[aria-pressed=true]{border-style:solid;border-color:var(--accent);color:var(--accent)}
 .gx-faq details{border-bottom:1px solid var(--line-soft);padding:.9rem 0}
 .gx-faq summary{cursor:pointer;font-weight:500}
-.gx-faq p{color:var(--ink-soft);margin-top:.5rem;font-size:.93rem}
+.gx-faq p{color:var(--ink-soft);margin-top:.5rem;font-size:.95rem}
+/* chosen course follows you down the page */
+.gx-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 26px rgba(26,24,20,.12);transform:translateY(110%);visibility:hidden;transition:transform .4s,visibility .4s;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom))}
+.gx-bar>div{max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.gx-bar small{display:block;color:var(--ink-soft)}
+.gx-bar b{font-weight:500;line-height:1.25;display:block}
+.gx-bar .btn{white-space:nowrap}
+body.picked .gx-bar{transform:none;visibility:visible}
+body.picked .chip-float{bottom:96px}
+body.picked .footer{padding-bottom:110px!important}
+body.closed .gx-bar,body.closed .gift-wrap,body.closed .gx-count{display:none}
+.gx-bit{position:fixed;width:9px;height:9px;z-index:90;pointer-events:none}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.gx-snow{display:none}.gx-hero *,.gx-pill,.gx-reveal.pop{animation:none!important}}
 /* Christmas touches: hat on the logo, red ribbon and bow on the claim button */
 .brand .mark-xmas{height:40px;margin-top:-8px}
 .gift-wrap{position:relative;display:inline-flex}
@@ -111,130 +155,96 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 </nav>
 
 <main>
-  <!-- HERO -->
-  <section class="section gx-hero">
+  <!-- HERO: a present you can open -->
+  <section class="section gx-hero" data-live="off">
+    <div class="gx-snow" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="gx-badge">🎄 Christmas gift · Claim by 3 Jan</span>
-      <h1>Make 2027 the year you <em class="ac">finally learn the skill</em>.</h1>
-      <p class="gx-lead">Every year it's "next year I'll learn a proper skill." Then December comes and you're in the same place. This gift is here to break that cycle: any one course at The Mentorine School, for the whole of 2027.</p>
-      <div class="gx-offer"><strong>Any one course</strong><span>for a gift of ₦1,000 and above</span></div>
-      <div class="gx-ctas">
-        <span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span>
-        <a class="link-quiet" href="#courses">See the courses ↓</a>
+      <div>
+        <span class="gx-badge">🎄 Christmas gift</span>
+        <h1>Make 2027 the year you <em class="ac">finally learn the skill</em>.</h1>
+        <p class="gx-lead">Any one course, all year, for a gift of <b>₦1,000 or more</b>.</p>
+        <div class="gx-ctas"><span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span><a class="link-quiet" href="#courses">Pick a course ↓</a></div>
+        <div class="gx-count" id="gxCount" role="timer" aria-label="Time left to claim"></div>
+        <p class="gx-countlab" id="gxCountLab">left to claim. Closes 3 January.</p>
       </div>
-      <div class="gx-facts" data-live="stagger">
-        <div class="gx-fact"><b>1 Jan – 1 Dec</b><small>Your access in 2027</small></div>
-        <div class="gx-fact"><b>53 courses</b><small>Pick the one you want</small></div>
-        <div class="gx-fact"><b>100 seats</b><small>Per course. Then it closes.</small></div>
-        <div class="gx-fact"><b>3 January</b><small>Last day to claim</small></div>
+      <div class="gx-stage">
+        <div class="gx-reveal" id="gxReveal" aria-live="polite" hidden></div>
+        <button class="gx-box" id="gxBox" type="button">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <rect x="22" y="66" width="156" height="100" rx="5" fill="#0D8C4F"/><rect x="22" y="66" width="156" height="12" fill="#000" opacity=".14"/><rect x="88" y="66" width="24" height="100" fill="#C41E3A"/>
+            <g class="lid"><rect x="12" y="40" width="176" height="32" rx="5" fill="#0FA05B"/><rect x="88" y="40" width="24" height="32" fill="#D32543"/>
+            <path d="M100 40C80 8 48 4 46 20c-2 14 28 22 54 20z" fill="#C41E3A"/><path d="M100 40c20-32 52-36 54-20 2 14-28 22-54 20z" fill="#C41E3A"/><circle cx="100" cy="38" r="10" fill="#A8172F"/></g>
+          </svg>
+          <span id="gxBoxLab">Tap to unwrap a course</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- WHY -->
-  <section class="section" style="background:var(--paper-2)">
-    <div class="wrap gx-two">
-      <div>
-        <div class="kicker">The honest truth</div>
-        <h2>It's rarely because you're <em class="ac">lazy</em>.</h2>
-      </div>
-      <div>
-        <p style="color:var(--ink-soft)">Most good courses either cost too much right now, or dump too much on you at once when you already have a busy life. So you buy nothing, save videos you never watch, and another year passes.</p>
-        <p style="color:var(--ink-soft);margin-top:1rem">This gift removes both problems. The cost is whatever you can give from ₦1,000. And you get eleven months, so you can take one step at a time around your work, school or family.</p>
+  <!-- PICK -->
+  <section class="section" id="courses" style="background:var(--paper-2)">
+    <div class="wrap">
+      <h2>Which one will <em class="ac">you finish</em>?</h2>
+      <div data-live="off">
+        <div class="gx-pills gx-tabs" id="gxTabs" role="group" aria-label="Fields"></div>
+        <div class="gx-pills" id="gxCourses" role="group" aria-label="Courses"></div>
+        <div class="gx-pick" id="gxPick" aria-live="polite" hidden></div>
       </div>
     </div>
   </section>
 
-  <!-- WHAT YOU GET -->
+  <!-- HOW -->
   <section class="section">
-    <div class="wrap gx-two">
-      <div>
-        <div class="kicker">What you get</div>
-        <h2>One full course, <em class="ac">all year</em>.</h2>
-        <p style="color:var(--ink-soft);margin-top:1rem">The same course paying learners get. Nothing is held back because it's a gift.</p>
+    <div class="wrap">
+      <h2>Four steps. <em class="ac">Tap through</em>.</h2>
+      <div data-live="off">
+        <div class="gx-path" id="gxPath" role="group" aria-label="Steps"></div>
+        <p class="gx-say" id="gxSay"></p>
       </div>
-      <ul class="gx-list" data-live="stagger">
-        <li>The complete course you choose, every guided part, open from 1 January to 1 December 2027</li>
-        <li>Learn at your own pace on your phone or laptop (some courses need a laptop; the syllabus tells you)</li>
-        <li>Hands-on work in every part, so you build skills by doing, not just watching</li>
-        <li>A capstone project at the end, and a verified certificate when you complete it</li>
-        <li>Your progress is saved as you go, so you can pick up where you left off</li>
-        <li>Admissions on WhatsApp if you get stuck getting in</li>
-      </ul>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
+  <!-- INSIDE -->
   <section class="section" style="background:var(--paper-2)">
     <div class="wrap">
-      <div class="kicker">How it works</div>
-      <h2>Four steps from here to <em class="ac">your first lesson</em>.</h2>
-      <div class="gx-steps" data-live="stagger">
-        <div class="gx-step"><h3>Pick your course</h3><p>Look through the courses below and open the syllabus of the one you want. You get one course, so choose the one you'll finish.</p></div>
-        <div class="gx-step"><h3>Claim your seat</h3><p>Fill the short form and send your gift of ₦1,000 or more by 3 January 2027. The form shows you how. Use the same email on the form and when you pay.</p></div>
-        <div class="gx-step"><h3>Get your gift pass</h3><p>Once your payment is confirmed, choose your course. We send your gift pass to the email you paid with. It works only with that email, for that course.</p></div>
-        <div class="gx-step"><h3>Start on 1 January</h3><p>Open the link in your message, create a password, and your course opens. It stays open until 1 December 2027.</p></div>
+      <h2>The full course. <em class="ac">Nothing held back</em>.</h2>
+      <div class="gx-in" data-live="stagger">
+        <div><i>🗓️</i><b>1 Jan to 1 Dec 2027</b></div>
+        <div><i>📱</i><b>Learn at your own pace</b></div>
+        <div><i>🛠️</i><b>Practise in every part</b></div>
+        <div><i>🎓</i><b>Final project and certificate</b></div>
       </div>
     </div>
   </section>
 
-  <!-- COURSES -->
-  <section class="section" id="courses">
+  <!-- PROMISE -->
+  <section class="section gx-final">
     <div class="wrap">
-      <div class="kicker">Choose one</div>
-      <h2>53 courses across <em class="ac">7 fields</em>.</h2>
-      <p style="color:var(--ink-soft);margin:1rem 0 1.6rem;max-width:60ch">Tap a field to see its courses. Each course opens its full syllabus, so you know exactly what you'll learn before you claim.</p>
-      <div id="gxFields"></div>
-    </div>
-  </section>
-
-  <!-- RULES -->
-  <section class="section" style="background:var(--paper-2)">
-    <div class="wrap gx-two">
-      <div class="card gx-rules">
-        <div class="kicker">Before you click, read this</div>
-        <ul>
-          <li>You only need a device (phone or laptop, depending on the course) and the consistency to take one step at a time.</li>
-          <li>Each course has 100 seats. Once a course reaches 100, it closes.</li>
-          <li>Claims close on <b>3 January 2027</b>.</li>
-          <li>Your gift pass is for one person, one email, one course.</li>
-          <li>If you can promise to give 2027 your best, I'll be right here for you. If not, please skip the form and use other resources.</li>
-        </ul>
-      </div>
-      <div>
-        <p class="gx-note">"My name is Oluwaseyi Ashiru, and I help you make that move on what you know. If you can promise me to give your best to 2027, I will be right here for you."</p>
-        <p style="margin-top:1rem;color:var(--ink-soft)">— Oluwaseyi Ashiru, The Mentorine School</p>
+      <h2>"If you can promise me to give your best to 2027, <em class="ac">I will be right here for you</em>."</h2>
+      <p>Oluwaseyi Ashiru</p>
+      <div data-live="off">
+        <button class="gx-promise" id="gxPromise" type="button" aria-pressed="false">🤝 I promise</button>
+        <div id="gxAfter" aria-live="polite" hidden style="margin-top:1.8rem"><div class="gx-ctas"><span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span></div></div>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section">
+  <section class="section" style="background:var(--paper-2)">
     <div class="wrap gx-faq">
-      <div class="kicker">Questions</div>
-      <h2 style="margin-bottom:1rem">Good to <em class="ac">know</em>.</h2>
-      <details><summary>When can I start?</summary><p>On 1 January 2027. Your gift pass reaches you before then, but courses open on 1 January. You keep access until 1 December 2027.</p></details>
-      <details><summary>Is ₦1,000 the price?</summary><p>It's a gift, not a price. Give any amount from ₦1,000 upwards. The course you get is the same whatever you give.</p></details>
-      <details><summary>Can I change my course later?</summary><p>No. Your pass is made for the course you choose after your payment is confirmed, so look at the syllabus first and choose the one you'll finish.</p></details>
-      <details><summary>Can I share my pass?</summary><p>No. It only works with the email you paid with. If a friend wants a seat, send them this page.</p></details>
-      <details><summary>I already tried the free 7 days. Can I still claim?</summary><p>Yes. Use the same email if you want your saved progress to carry over.</p></details>
-      <details><summary>What if my course is full?</summary><p>When a course reaches 100 seats it closes. Pick another course you'd be glad to finish.</p></details>
-      <details><summary>I have my pass. Where do I enter it?</summary><p>Use the link in your message, or go to <a class="link-quiet" href="../access.html?via=gift">the gift activation page</a> from 1 January 2027.</p></details>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="section gx-final" style="background:var(--paper-2)">
-    <div class="wrap">
-      <div class="kicker" style="justify-content:center">This year can be different</div>
-      <h2>Claim your seat before <em class="ac">3 January</em>.</h2>
-      <div class="gx-ctas">
-        <span class="gift-wrap"><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a></span>
-        <a class="link-quiet" href="../access.html?via=gift">Already have your pass? Open your course →</a>
-      </div>
+      <h2 style="margin-bottom:.6rem">Quick <em class="ac">answers</em>.</h2>
+      <details><summary>Is ₦1,000 the price?</summary><p>It's a gift, not a price. Give ₦1,000 or more. The course is the same whatever you give.</p></details>
+      <details><summary>Do I need a laptop?</summary><p>Some courses need one, others work on a phone. The syllabus tells you.</p></details>
+      <details><summary>Can I change my course later?</summary><p>No. Your pass is made for the course you choose after your payment is confirmed. Read the syllabus first.</p></details>
+      <details><summary>Can I share my pass?</summary><p>No. It works only with the email you paid with. If a friend wants a seat, send them this page.</p></details>
+      <details><summary>What if my course is full?</summary><p>Each course closes at 100 seats. You can choose another one.</p></details>
+      <details><summary>I tried the free 7 days. Can I still claim?</summary><p>Yes. Use the same email to keep your saved progress.</p></details>
+      <details><summary>Where do I enter my pass?</summary><p>Use the link in your email, or go to <a class="link-quiet" href="../access.html?via=gift">the gift activation page</a> from 1 January 2027.</p></details>
     </div>
   </section>
 </main>
+
+<div class="gx-bar" data-live="off"><div><span><small>Your pick</small><b id="gxBarName"></b></span><a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat</a></div></div>
 
 <a class="chip-float" href="https://wa.me/message/OF4HWNSJM6ZTK1" target="_blank" rel="noopener" data-live="off" aria-label="Chat with admissions" title="Chat with admissions">✆</a>
 
@@ -244,12 +254,78 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <script>
 MS.initTheme();
 (function(){
+  var $ = function(id){ return document.getElementById(id); };
   var esc = function(x){ var d = document.createElement('div'); d.textContent = x; return d.innerHTML; };
-  document.getElementById('gxFields').innerHTML = MS.CATALOGUE.map(function(c, i){
-    return '<details class="gx-field"' + (i === 0 ? ' open' : '') + '><summary>' + c.label + ' <span>' + c.tracks.length + ' courses</span></summary><div class="gx-tracks">' +
-      c.tracks.map(function(t){ return '<a href="../syllabus/' + t.slug + '/" target="_blank" rel="noopener">' + esc(t.name) + ' <small>' + esc(t.duration) + '</small></a>'; }).join('') +
-      '</div></details>';
-  }).join('');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var all = MS.allTracks(), field = 0, pick = null;
+
+  /* confetti */
+  function party(el){
+    if (still || !el.animate) return;
+    var r = el.getBoundingClientRect(), col = ['#C41E3A','#0D8C4F','#305D85','#E9B949'];
+    for (var i = 0; i < 34; i++) (function(i){
+      var b = document.createElement('i'); b.className = 'gx-bit'; b.style.background = col[i % 4];
+      b.style.left = r.left + r.width / 2 + 'px'; b.style.top = r.top + r.height / 3 + 'px'; document.body.appendChild(b);
+      var x = (Math.random() - .5) * 340, y = -80 - Math.random() * 190;
+      b.animate([{ transform:'none', opacity:1 }, { transform:'translate('+x+'px,'+y+'px) rotate(260deg)', opacity:1, offset:.45 }, { transform:'translate('+x*1.25+'px,'+(y+330)+'px) rotate(620deg)', opacity:0 }],
+        { duration:1300 + Math.random() * 600, easing:'cubic-bezier(.2,.7,.4,1)' }).onfinish = function(){ b.remove(); };
+    })(i);
+  }
+
+  /* snow */
+  if (!still) { var flakes = ''; for (var i = 0; i < 22; i++) flakes += '<i style="left:'+Math.random()*100+'%;--z:'+(3+Math.random()*5)+'px;--t:'+(9+Math.random()*9)+'s;--d:-'+Math.random()*18+'s;--x:'+(Math.random()*80-40)+'px"></i>'; document.querySelector('.gx-snow').innerHTML = flakes; }
+
+  /* countdown to the last moment a gift counts (same as GIFT_CLOSE in the backend) */
+  var end = Date.parse('2027-01-03T23:59:59+01:00');
+  $('gxCount').innerHTML = ['days','hours','mins','secs'].map(function(u){ return '<div><b></b><small>'+u+'</small></div>'; }).join('');
+  function tick(){
+    var s = Math.floor((end - Date.now()) / 1000);
+    if (s < 0) { clearInterval(timer); document.body.classList.add('closed'); $('gxCountLab').textContent = 'Claims closed on 3 January 2027.'; return; }
+    [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60].forEach(function(n, i){ $('gxCount').children[i].firstChild.textContent = n; });
+  }
+  var timer = setInterval(tick, 1000); tick();
+
+  /* course picker */
+  function draw(){
+    $('gxTabs').innerHTML = MS.CATALOGUE.map(function(c, i){ return '<button type="button" class="gx-pill" data-f="'+i+'" aria-pressed="'+(i===field)+'">'+esc(c.label)+'</button>'; }).join('');
+    $('gxCourses').innerHTML = MS.CATALOGUE[field].tracks.map(function(t, i){ return '<button type="button" class="gx-pill" style="--i:'+i+'" data-s="'+t.slug+'" aria-pressed="'+(pick===t)+'">'+esc(t.name)+'</button>'; }).join('');
+  }
+  function choose(slug, quiet){
+    pick = MS.findTrack(slug); if (!pick) return;
+    MS.CATALOGUE.forEach(function(c, i){ if (c.tracks.indexOf(pick) !== -1 && field !== i) { field = i; draw(); } });
+    document.querySelectorAll('#gxCourses .gx-pill').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.s === slug); });
+    $('gxPick').innerHTML = '<h3>'+esc(pick.name)+'</h3><p>'+esc(pick.duration)+' · '+esc(pick.blurb.split(' — ')[0].replace(/[.,]$/, ''))+'.</p><a class="link-quiet" href="../syllabus/'+pick.slug+'/" target="_blank" rel="noopener">See the full syllabus →</a>';
+    $('gxPick').hidden = false; $('gxBarName').textContent = pick.name; document.body.classList.add('picked');
+    try { localStorage.setItem('ms_giftpick', slug); } catch (e) {}   // thanks.html starts from this course
+    if (!quiet) { party($('gxPick')); $('gxPick').scrollIntoView({ block:'nearest', behavior: still ? 'auto' : 'smooth' }); }
+  }
+  $('gxTabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (!b) return; field = +b.dataset.f; draw(); $('gxTabs').children[field].focus({ preventScroll:true }); });
+  $('gxCourses').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if (b) choose(b.dataset.s); });
+  draw();
+  try { var saved = localStorage.getItem('ms_giftpick'); if (saved) choose(saved, true); } catch (e) {}
+
+  /* the present */
+  var last = null;
+  $('gxBox').addEventListener('click', function(){
+    var t; do { t = all[Math.floor(Math.random() * all.length)]; } while (t === last); last = t;
+    this.classList.add('open'); $('gxBoxLab').textContent = 'Unwrap another';
+    var r = $('gxReveal'); r.hidden = false; r.classList.remove('pop'); void r.offsetWidth; r.classList.add('pop');
+    r.innerHTML = '<small>How about</small><h3>'+esc(t.name)+'?</h3><div class="gx-ctas"><button type="button" class="gx-pill" data-s="'+t.slug+'">Yes, this one</button></div>';
+    party(this);
+  });
+  $('gxReveal').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if (b) choose(b.dataset.s); });
+
+  /* steps: move by themselves until someone taps */
+  var steps = [['🎯','Pick','Choose the one course you will finish.'],['🎁','Give','Fill the short form and give ₦1,000 or more. Use the same email in both places.'],['🎟️','Get your pass','Confirm your course after you pay. Your pass comes to that email.'],['🚀','Start','On 1 January, open the link in your email and begin.']], at = 0;
+  $('gxPath').innerHTML = steps.map(function(s){ return '<button type="button" class="gx-dot"><i>'+s[0]+'</i>'+s[1]+'</button>'; }).join('');
+  function step(n){ at = n; $('gxSay').textContent = steps[n][2]; $('gxPath').style.setProperty('--at', n);
+    [].forEach.call($('gxPath').children, function(b, i){ b.setAttribute('aria-pressed', i === n); b.classList.toggle('done', i <= n); }); }
+  step(0);
+  var walk = still ? 0 : setInterval(function(){ step((at + 1) % 4); }, 3800);
+  $('gxPath').addEventListener('click', function(e){ var b = e.target.closest('.gx-dot'); if (!b) return; clearInterval(walk); step([].indexOf.call(this.children, b)); });
+  $('gxPath').addEventListener('focusin', function(){ clearInterval(walk); });
+
+  $('gxPromise').addEventListener('click', function(){ this.setAttribute('aria-pressed', 'true'); this.textContent = '✓ Promise made'; $('gxAfter').hidden = false; party(this); });
 })();
 </script>
 <script src="../assets/liveliness.js" defer></script>
