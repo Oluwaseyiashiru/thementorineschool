@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found · The Mentorine School</title>
+<script>
+/* GitHub Pages is case-sensitive. Send mistyped capitals of known pages to the right address. */
+(function(){
+  var KNOWN = ["YourGiftforChristmas", "seyibirthday", "buildfirst"];
+  var parts = location.pathname.split("/").filter(Boolean);
+  if (!parts.length) return;
+  for (var i = 0; i < KNOWN.length; i++) {
+    if (parts[0].toLowerCase() === KNOWN[i].toLowerCase() && parts[0] !== KNOWN[i]) {
+      parts[0] = KNOWN[i];
+      location.replace("/" + parts.join("/") + (parts.length === 1 ? "/" : "") + location.search + location.hash);
+      return;
+    }
+  }
+})();
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();
+</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="section" style="min-height:70vh;display:flex;align-items:center">
+  <div class="wrap" style="text-align:center">
+    <div class="kicker" style="justify-content:center">Page not found</div>
+    <h1>This page <em class="ac">isn't here</em>.</h1>
+    <p style="color:var(--ink-soft);margin:1rem auto 1.6rem;max-width:44ch">The link may be mistyped or the page may have moved.</p>
+    <a class="btn" href="/">Go to the homepage <span class="arr">→</span></a>
+  </div>
+</main>
+</body>
+</html>
