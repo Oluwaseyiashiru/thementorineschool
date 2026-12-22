@@ -25,7 +25,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <meta name="twitter:description" content="Give ₦1,000 or more, learn from 1 January to 1 December 2027. 100 seats per course. Claim by 3 January.">
 <meta name="twitter:image" content="https://thementorineschool.com/assets/og/christmas-gift-2027.jpg">
 <link rel="manifest" href="../manifest.json">
-<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo-christmas.svg" type="image/svg+xml">
 <meta name="theme-color" content="#305D85">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,13 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .gx-faq details{border-bottom:1px solid var(--line-soft);padding:.9rem 0}
 .gx-faq summary{cursor:pointer;font-weight:500}
 .gx-faq p{color:var(--ink-soft);margin-top:.5rem;font-size:.93rem}
+/* Christmas touches: hat on the logo, red gift-tag arrow in the claim button */
+.brand .mark-xmas{height:40px;margin-top:-8px}
+.btn-gift{gap:.85rem;padding-right:.55rem}
+.btn-gift .arr{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;
+  background:#D7263D;color:#fff;font-size:1rem;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.btn-gift:hover .arr,.btn-gift:active .arr{background:#B81E33}
+html[data-theme="night"] .btn-gift .arr{background:#E5485C;color:#fff}
 </style>
 <script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
 </head>
@@ -85,7 +92,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 <nav class="nav" data-live="off">
   <div class="nav-inner">
     <a class="brand" href="../index.html">
-      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark">
+      <img class="mark mark-xmas" src="../assets/logo-christmas.svg" alt="The Mentorine School mark, wearing a Christmas hat">
       <span class="wm">
         <span class="wm-the">THE</span>
         <span class="wm-name">MENTORINE</span>
@@ -109,7 +116,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <p class="gx-lead">Every year it's "next year I'll learn a proper skill." Then December comes and you're in the same place. This gift is here to break that cycle: any one course at The Mentorine School, for the whole of 2027.</p>
       <div class="gx-offer"><strong>Any one course</strong><span>for a gift of ₦1,000 and above</span></div>
       <div class="gx-ctas">
-        <a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
+        <a class="btn btn-gift" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
         <a class="link-quiet" href="#courses">See the courses ↓</a>
       </div>
       <div class="gx-facts" data-live="stagger">
@@ -219,7 +226,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <div class="kicker" style="justify-content:center">This year can be different</div>
       <h2>Claim your seat before <em class="ac">3 January</em>.</h2>
       <div class="gx-ctas">
-        <a class="btn" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
+        <a class="btn btn-gift" href="https://tally.so/r/Kpoqzg" target="_blank" rel="noopener">Claim my seat <span class="arr">→</span></a>
         <a class="link-quiet" href="../access.html?via=gift">Already have your pass? Open your course →</a>
       </div>
     </div>
