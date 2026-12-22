@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Fr;src:url(fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#305D85;--green:#0D8C4F;--leaf:#79C24C;--red:#C41E3A;--paper:#FAF8F4;--ink:#1A1814;--soft:#57524A}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{font:500 44px/1.35 DM,Inter,sans-serif;color:var(--ink);background:var(--paper)}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:250px 80px 400px;text-align:center;color:#fff}
+body.L .stage{padding:150px 120px 70px;gap:40px}
+.bg{position:absolute;inset:-40px;background:url(bgP.jpg) center/cover;animation:pan 14s linear both}body.L .bg{background-image:url(bgL.jpg)}
+@keyframes pan{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.bk{position:absolute;border-radius:50%;background:#FFD98A;filter:blur(3px);animation:tw 3s ease-in-out infinite alternate}@keyframes tw{from{opacity:.08}to{opacity:.42}}
+.lg{position:absolute;top:120px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:var(--paper);color:var(--ink);border-radius:99px;padding:12px 34px 12px 24px;font:600 32px Fr;white-space:nowrap}
+body.L .lg{top:44px}.lg img{height:56px}
+h1{font:600 92px/1.1 Fr,serif;letter-spacing:-1px;text-wrap:balance}h1 i,.g{color:#A8E07F}.big{font-size:170px;line-height:1}
+.card{background:var(--paper);color:var(--ink);border-radius:26px;padding:34px 40px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.a{animation:up .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*1s)}@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.p{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--d,0)*1s)}@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;width:100%}
+.vid{width:270px;height:330px;padding:0;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:30px}
+.vid svg{width:84px}.vid b{position:absolute;bottom:0;left:0;right:0;background:var(--paper);color:var(--ink);padding:14px;font-size:28px}
+.cal{padding:0;overflow:hidden;width:430px}.cal b{display:block;background:var(--red);color:#fff;font:600 48px Fr;padding:16px}.cal span{display:block;font:600 150px/1.35 Fr}
+.chip{padding:24px 42px;font-weight:700;font-size:48px;border-radius:99px}
+.bar{height:44px;border-radius:99px;background:rgba(255,255,255,.28);width:100%;max-width:1300px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy),var(--green),var(--leaf));transform-origin:left;animation:fill 3s .5s ease-in-out both}@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.ends{display:flex;justify-content:space-between;width:100%;max-width:1300px;font:600 52px Fr;margin-top:-26px}
+.li{display:flex;align-items:center;gap:26px;text-align:left;font-weight:700;font-size:46px;width:100%;max-width:840px}
+.tk{flex:none;width:58px;height:58px;border-radius:50%;background:var(--green);display:grid;place-items:center}.tk svg{width:32px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:15px;width:560px}.dots i{aspect-ratio:1;border-radius:50%;background:#A8E07F}
+.btn{position:relative;background:var(--navy);color:#fff;font-weight:700;font-size:50px;padding:30px 150px 30px 54px;border-radius:14px}
+.btn svg{position:absolute;right:34px;top:-34px;height:calc(100% + 34px);width:76px}
+.url{font-weight:700;font-size:39px;white-space:nowrap}
+.lid{animation:lid .9s .5s cubic-bezier(.3,1.4,.5,1) both;transform-origin:20% 90%;transform-box:fill-box}@keyframes lid{from{transform:none}to{transform:translate(-30px,-95px) rotate(-14deg)}}
+.out{animation:out .8s .85s cubic-bezier(.2,1.2,.4,1) both}@keyframes out{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:1}}
+.split{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%}body.L .split{flex-direction:row;justify-content:center;gap:110px}
+/* stills */
+.still{position:absolute;inset:0;padding:90px 84px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(rgba(26,24,20,.08) 1.4px,transparent 1.5px) 0 0/30px 30px,var(--paper)}
+.still.h h1{font-size:128px}.still.s{padding:270px 84px 330px}.still .top{display:flex;align-items:center;gap:18px;font:600 38px Fr}.still .top img{height:78px}
+.still h1{color:var(--ink);font-size:104px}.still h1 i{color:var(--green)}.still p{color:var(--soft);font-size:46px;max-width:20em}.still .mid{display:flex;flex-direction:column;gap:44px;align-items:flex-start}
+.still .foot{display:flex;justify-content:space-between;align-items:center;font-size:32px;color:var(--soft)}.still .li{font-weight:500;font-size:44px;max-width:none}
+.still::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(90deg,var(--navy),var(--green),var(--leaf))}
+.still b{color:var(--navy)}
+</style><body><script>
+const Q=new URLSearchParams(location.search),L=innerWidth>innerHeight*1.05;if(L)document.body.className='L';
+const a=(d,h,t='div',c='')=>`<${t} class="a ${c}" style="--d:${d}">${h}</${t}>`,p=(d,h,c='')=>`<div class="p ${c}" style="--d:${d}">${h}</div>`;
+const tk='<span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5 9-11"/></svg></span>';
+const play='<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>';
+const rib='<svg viewBox="0 0 76 134" preserveAspectRatio="xMidYMin meet"><rect x="29" y="30" width="18" height="110" fill="#C41E3A"/><path d="M38 34C26 6 6 2 3 14c-3 12 18 20 35 20z" fill="#C41E3A"/><path d="M38 34C50 6 70 2 73 14c3 12-18 20-35 20z" fill="#C41E3A"/><circle cx="38" cy="33" r="8" fill="#9E1530"/></svg>';
+const btn=`<div class="btn">Claim your seat${rib}</div>`;
+const gift=(h,open=1)=>`<svg viewBox="-20 -110 300 370" style="height:${h}px;overflow:visible">${open?`<g class="out"><rect x="40" y="-40" width="180" height="130" rx="14" fill="#FAF8F4"/><text x="130" y="12" text-anchor="middle" font-family="DM" font-weight="700" font-size="22" fill="#57524A">any one course</text><text x="130" y="66" text-anchor="middle" font-family="Fr" font-style="italic" font-size="54" fill="#0D8C4F">2027</text></g>`:''}<rect x="12" y="76" width="236" height="170" rx="14" fill="#305D85"/><rect x="113" y="76" width="34" height="170" fill="#79C24C"/><g class="${open?'lid':''}"><rect x="0" y="36" width="260" height="50" rx="12" fill="#24476A"/><rect x="113" y="36" width="34" height="50" fill="#79C24C"/><path d="M130 36C108-8 52-10 52 14s46 24 78 22zM130 36c22-44 78-46 78-22s-46 24-78 22z" fill="none" stroke="#79C24C" stroke-width="15"/><circle cx="130" cy="34" r="14" fill="#A8E07F"/></g></svg>`;
+const V=[
+ `${a(.1,'“Next year I’ll learn a skill.”','h1')}<div class="row">${['Saved','Saved','Saved'].map((x,i)=>p(.4+i*.35,play+`<b>${x}</b>`,'card vid')).join('')}</div>${p(3.1,'<b>December</b><span>2026</span>','card cal')}`,
+ `${a(.1,'The real problem','h1')}<div class="split">${p(.6,'<h1 style="font-size:66px;color:#C41E3A">Costs too much</h1>right now','card')}${p(2.1,'<h1 style="font-size:66px;color:#C41E3A">Too much at once</h1>for a busy life','card')}</div>`,
+ `${a(.1,'Pick any <i>one</i> of','h1')}${p(1.1,'<h1 class="big">53 courses</h1>')}<div class="row" style="max-width:1300px">${['Tech','Design','Marketing','Business','Support','No-code'].map((x,i)=>p([3.1,3.6,4.4,5.4,6.25,7][i],x,'card chip')).join('')}</div>`,
+ `${a(.1,'Yours for <i>2027</i>','h1')}${a(.3,'<i></i>','div','bar')}<div class="ends">${a(.4,'1 Jan','span')}${a(3,'1 Dec','span')}</div>${['Hands-on work in every part','A capstone project','A verified certificate on completion'].map((x,i)=>a([5.7,7.4,8.8][i],tk+x,'div','card li')).join('')}`,
+ `${a(.1,'Give any amount from','h1')}${p(1.1,'<h1 class="big g">₦1,000</h1>')}<div class="row">${['₦1,000','₦2,000','₦5,000'].map((x,i)=>p(2.1+i*.25,x,'card chip')).join('')}</div>${a(3.3,'Same full course.','h1')}`,
+ `<div class="split"><div class="split" style="flex-direction:column;gap:44px;width:auto">${a(.1,'100 seats <i>per course</i>','h1')}<div class="dots">${Array.from({length:100},(_,i)=>`<i class="p" style="--d:${.3+i*.014}"></i>`).join('')}</div></div>${p(2.6,'<b>Claims close</b><span style="font-size:128px;line-height:1.5">3 Jan</span>','card cal')}</div>`,
+ `<div class="split"><div>${gift(L?620:560)}</div><div class="split" style="flex-direction:column;gap:44px;width:auto">${a(1.1,'Any one course,<br><i>all of 2027</i>','h1')}${a(1.7,'For a gift of <b>₦1,000 and above</b>')}${p(2.1,btn)}${a(2.5,'thementorineschool.com/YourGiftforChristmas','div','url')}</div></div>`];
+const still=(mid,foot='',s='')=>`<div class="still ${s}"><div class="top"><img src="logo.svg">The Mentorine School</div><div class="mid">${mid}</div><div class="foot"><span>${foot||'thementorineschool.com/YourGiftforChristmas'}</span></div></div>`;
+const li=x=>`<div class="li">${tk}${x}</div>`;
+const C={
+ c1:still(`<h1>“Next year I’ll learn a proper <i>skill</i>.”</h1><p>You said it in 2024. You said it in 2025. How is 2026 ending?</p>`,'Swipe','h'),
+ c2:still(`<h1>You saved the videos. You never got to <i>finish</i>.</h1><p>One tutorial today. A different one next week. Then work, family and data finish the plan.</p>`,'Swipe','h'),
+ c3:still(`<h1>It is rarely because you are <i>lazy</i>.</h1><p>Most good courses cost too much right now, or dump too much on you at once.</p>`,'Swipe','h'),
+ c4:still(`<h1>So take <i>one</i> course, for all of 2027.</h1>${['Open from 1 January to 1 December','Learn at your own pace','Hands-on work in every part','Capstone project and a verified certificate on completion'].map(li).join('')}`,'Swipe'),
+ c5:still(`<h1>Give any amount from <i>₦1,000</i>.</h1><p>The course you get is the same whatever you give.</p>${['53 courses to choose from','100 seats per course','Claim by 3 January 2027'].map(li).join('')}`,'Swipe'),
+ c6:still(`${gift(400,0)}<h1>Claim your <i>seat</i>.</h1><p>Comment <b>GIFT</b> and I will send you the link.</p>${btn}`),
+ s1:still(`<h1>How many times have you said <i>“next year”</i>&#8202;&nbsp;?</h1><p>You saved the videos. You planned to start.<br><br>December is here again.</p>`,' ','s'),
+ s2:still(`<h1>It is rarely because you are <i>lazy</i>.</h1><p>Good courses cost too much right now. Or they dump everything on you at once.<br><br>So you buy nothing, and another year goes.</p>`,' ','s'),
+ s3:still(`${gift(330,0)}<h1 style="font-size:92px">Any one course, all of <i>2027</i>.</h1>${['For a gift of ₦1,000 and above','53 courses, 100 seats per course','Claim by 3 January'].map(li).join('')}<p>Reply <b>GIFT</b> and I will send you the link.</p>`,'','s'),
+ x1:still(`<div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:60px"><div class="mid" style="gap:24px"><h1 style="font-size:82px">Any one course, for all of <i>2027</i>.</h1><p>For a gift of <b>₦1,000 and above</b>.<br>53 courses. 100 seats per course.<br>Claim by 3 January.</p>${btn}</div>${gift(500,0)}</div>`),
+ cover:`<div class="bg"></div><div class="stage" style="justify-content:flex-start;padding-top:330px"><h1 style="font-size:112px">Is 2027 going to be another <i>“next year”</i>&#8202;&nbsp;?</h1>${gift(620,0)}<h1>Any one course,<br>from <i>₦1,000</i></h1></div>`};
+let bk='';for(let i=0;i<22;i++){const s=18+i*37%46;bk+=`<div class="bk" style="left:${i*47%100}%;top:${i*31%100}%;width:${s}px;height:${s}px;animation-delay:${-(i*.7)}s"></div>`}
+const lg='<div class="lg"><img src="logo.svg">The Mentorine School</div>';
+document.body.innerHTML=Q.has('c')?C[Q.get('c')]+(Q.get('c')=='cover'?bk+lg:''):`<div class="bg"></div>${bk}<div class="stage">${V[+Q.get('v')]}</div>${lg}`;
+window.seek=t=>document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000});
+</script>
