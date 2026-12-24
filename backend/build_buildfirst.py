@@ -76,6 +76,9 @@ def block(b):
     if k == 'chat': return '<div class="k-chat">' + ''.join(f'<p{" class=me" if me else ""}><b>{who}</b>{text}</p>' for who, text, me in v) + '</div>'
     if k == 'page': return f'<div class="k-page">{v}</div>'
     if k == 'why': return f'<details><summary>Why it works</summary><p>{v}</p></details>'
+    if k == 'try':  # a choice to tap: question, answers, index of the best one, what to say about it
+        q, opts, ok, say = v; assert 0 <= ok < len(opts), q
+        return f'<div class="k-try" data-ok="{ok}"><span class="bf-step-label">What would you do?</span><h4>{q}</h4><div>' + ''.join(f'<button type="button" aria-pressed="false">{o}</button>' for o in opts) + f'</div><p role="status" data-say="{say}"></p></div>'
     assert k == 'table', k; H, *rows = v; assert all(len(r) == len(H) for r in rows), rows
     # On a phone each row becomes a small card, so every cell carries its column name.
     return '<table class="k-t"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in H) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td data-l="{h}">{x}</td>' for h, x in zip(H, r)) + '</tr>' for r in rows) + '</tbody></table>'
@@ -88,7 +91,13 @@ KIT_CSS = '''<style>
 .k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
 .k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
 .k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
 </style>'''
+KIT_JS = '''<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+</script>'''
 
 def kit(folder, c):
     K = c['kit']; h = head[:head.index('</head>')]; name = c['course']; d = f'{R}/backend/buildfirst/{folder}.demo.html'
@@ -114,6 +123,7 @@ def kit(folder, c):
 <script>MS.initTheme();</script>
 <script>window.MS_GATE={{course:"{c['slug']}",home:"../../"}};</script>
 <script src="../../assets/gate.js"></script>
+{KIT_JS if any('try' in b for p in K['parts'] for b in p['b']) else ''}
 </body>
 </html>
 '''
