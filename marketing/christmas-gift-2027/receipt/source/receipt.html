@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>What did your last ₦1,000 buy?</title><style>
+@font-face{font-family:Fr;src:url(../../walkthrough/source/fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(../../walkthrough/source/fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(../../walkthrough/source/fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(../../walkthrough/source/fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}:root{--navy:#305D85;--green:#0D8C4F;--leaf:#A8E07F;--red:#C41E3A;--gold:#E9B949;--paper:#FFFDF8;--ink:#1A1814;--soft:#57524A}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font:500 46px/1.3 DM;color:var(--ink);background:radial-gradient(900px 900px at 50% 35%,#F6D27A,transparent),var(--gold)}
+#win{position:absolute;left:0;width:1080px;top:0;height:1500px;overflow:hidden}
+#pp{position:absolute;left:100px;width:880px;top:0;background:var(--paper);box-shadow:0 0 40px rgba(90,60,0,.25)}
+#pp::before{content:"";position:absolute;left:0;right:0;top:-22px;height:23px;background:linear-gradient(135deg,transparent 50%,var(--paper) 50.5%) 0 0/22px 22px,linear-gradient(225deg,transparent 50%,var(--paper) 50.5%) 0 0/22px 22px}
+.k{padding:34px 60px;position:relative;border-bottom:5px dashed #ddd4c2}.k:last-child{border:0}
+#pr{position:absolute;left:40px;right:40px;top:1478px;height:520px;border-radius:56px 56px 0 0;background:#23303a;z-index:4;box-shadow:0 -14px 50px rgba(70,45,0,.35)}#pr::before{content:"";position:absolute;left:36px;right:36px;top:20px;height:20px;border-radius:9px;background:#0d1318}
+.lg{display:flex;align-items:center;gap:16px;font:600 38px Fr;justify-content:center;white-space:nowrap}.lg img{height:70px}
+#pr .lg{position:absolute;left:50px;top:76px;background:var(--paper);border-radius:99px;padding:8px 32px 8px 20px;font-size:34px}#led{position:absolute;right:62px;top:104px;width:30px;height:30px;border-radius:50%;background:var(--leaf)}
+h1{font:600 136px/1.04 Fr;letter-spacing:-3px}h1 i{color:var(--green)}
+.it{display:flex;align-items:center;gap:28px;height:190px}.it svg{width:108px;flex:none}.it b{font:600 64px Fr}.it em{margin-left:auto;font-style:normal;font-weight:700;font-size:46px;color:var(--soft)}
+.st{position:absolute;right:46px;top:50%;border:9px solid var(--red);color:var(--red);border-radius:18px;font-weight:700;font-size:50px;letter-spacing:2px;padding:8px 20px;background:rgba(255,253,248,.88)}.st.o{color:#fff;border-color:#fff;background:var(--green);right:46px;top:72%}
+.gr{background:var(--green);color:#fff;border:0}.gr h2{font:600 126px/1.05 Fr;letter-spacing:-2px}.gr p{font:600 64px Fr;color:#FFE3A1;margin-top:10px}
+.bar{height:52px;border-radius:99px;background:#e8e2d3;overflow:hidden;margin:20px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--green),#79C24C);border-radius:99px}
+.rw{display:flex;align-items:center;gap:28px;font-weight:700;font-size:54px;margin:18px 0}.ok{flex:none;width:62px;height:62px;border-radius:50%;background:var(--green);display:grid;place-items:center}.ok svg{width:36px}
+.pass{display:flex;width:760px;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(60,40,0,.28);position:relative;z-index:2}.pass b{background:var(--red);color:#fff;font:600 64px Fr;padding:50px 30px;border-right:7px dashed #fff}.pass span{background:var(--leaf);flex:1;font:600 54px/1.1 Fr;padding:36px 34px}.pass small{display:block;font:500 38px/1.3 DM;margin-top:8px}
+.to{position:absolute;left:60px;right:60px;top:34px;height:180px;border:5px dashed var(--green);border-radius:22px;display:grid;place-items:center;font:600 62px Fr;color:var(--green)}
+.nt{font-weight:700;font-size:38px;white-space:nowrap;text-align:center;margin-top:26px;color:var(--soft)}
+.cal{width:300px;border-radius:24px;overflow:hidden;text-align:center;border:4px solid #e6e0d6;flex:none}.cal b{display:block;background:var(--red);color:#fff;font:600 42px Fr;padding:12px}.cal span{display:block;font:600 108px/1.4 Fr}
+.gd{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;width:420px;margin-bottom:16px}.gd i{aspect-ratio:1;border-radius:50%;background:var(--green)}
+#end{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(900px 800px at 50% 30%,#12734a,transparent),#06331f;gap:46px;padding:0 70px 180px}#end .lg{background:var(--paper);color:var(--ink);border-radius:99px;padding:14px 38px 14px 26px}
+#end h2{font:600 118px/1.05 Fr;letter-spacing:-2px}#end h2 i{color:var(--leaf)}.pill{background:var(--paper);color:var(--ink);border-radius:26px;padding:24px 32px;font-size:42px;white-space:nowrap}.pill b{display:block;font:600 56px/1.15 Fr;color:var(--green)}
+.btn{background:var(--red);border-radius:22px;padding:34px 64px;font-weight:700;font-size:58px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+</style><body><div id="win"><div id="pp"></div></div><div id="pr"><div class="lg"><img src="../../../../assets/logo-christmas.svg">The Mentorine School</div><div id="led"></div></div>
+<div id="end"><div class="lg e"><img src="../../../../assets/logo-christmas.svg">The Mentorine School</div><h2 class="e">Any one course,<br><i>all of 2027</i></h2><div class="e" style="display:flex;gap:30px"><div class="pill">Give<b>₦1,000 or more</b></div><div class="pill">Closes<b style="color:#C41E3A">3 January</b></div></div><div class="btn e">Claim your seat</div><div class="e" style="font-weight:700;font-size:42px;white-space:nowrap">thementorineschool.com/YourGiftforChristmas</div><div class="e" id="cg" style="font:600 72px Fr">or comment <span style="background:var(--leaf);color:#06331f;border-radius:16px;padding:2px 26px">GIFT</span></div></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>(x=cl(x),1-Math.pow(1-x,3)),bk=x=>(x=cl(x),1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)),io=x=>(x=cl(x),x*x*(3-2*x));
+const ok='<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l5 5 9-11"/></svg></span>';
+const ic={Snack:'<path d="M12 60a38 34 0 0176 0z" fill="#E9A23B"/><path d="M8 60h84v9q-10 9-21 0-11 9-21 0-11 9-21 0-11 9-21 0z" fill="#0D8C4F"/><path d="M12 76h76q0 14-14 14H26q-14 0-14-14z" fill="#C98326"/><circle cx="36" cy="44" r="3" fill="#fff"/><circle cx="52" cy="38" r="3" fill="#fff"/><circle cx="66" cy="46" r="3" fill="#fff"/>',Data:'<rect x="10" y="62" width="14" height="26" rx="4" fill="#305D85"/><rect x="32" y="46" width="14" height="42" rx="4" fill="#305D85"/><rect x="54" y="30" width="14" height="58" rx="4" fill="#305D85"/><rect x="76" y="14" width="14" height="74" rx="4" fill="#b9c4ba"/>',Transport:'<rect x="6" y="24" width="88" height="52" rx="10" fill="#E9B949"/><rect x="14" y="33" width="20" height="17" rx="3" fill="#305D85"/><rect x="39" y="33" width="20" height="17" rx="3" fill="#305D85"/><rect x="64" y="33" width="23" height="17" rx="3" fill="#305D85"/><rect x="6" y="57" width="88" height="6" fill="#1A1814"/><circle cx="28" cy="78" r="11" fill="#1A1814"/><circle cx="72" cy="78" r="11" fill="#1A1814"/>'};
+const item=n=>`<div class="it"><svg viewBox="0 0 100 100">${ic[n]}</svg><b>${n}</b></div><div class="st">FINISHED</div>`;
+// one block of paper per spoken line; the last line plays over the end card
+const B=['<h1>What did your last <i>₦1,000</i> buy?</h1>',item('Snack'),item('Data'),item('Transport'),
+'<h2>1 full course</h2><p>₦1,000 or more</p><div class="st o">OPEN</div>',
+'<b style="font:600 60px Fr">Open for 11 months</b><div class="bar"><i></i></div><div style="display:flex;justify-content:space-between;font-weight:700"><span>1 Jan</span><span>1 Dec 2027</span></div>',
+['Practical work','Final project','Certificate'].map(x=>`<div class="rw">${ok}${x}</div>`).join(''),
+'<div class="to">Sent to them</div><div class="pass"><b>2027</b><span>Gift pass<small>Any one course</small></span></div><div class="nt">Their email on the form and on Paystack</div>',
+`<div style="display:flex;align-items:center;gap:40px"><div class="cal"><b>Last day</b><span>3 Jan</span></div><div><div class="gd">${'<i></i>'.repeat(100)}</div><b style="font-size:42px;white-space:nowrap">100 seats per course</b></div></div>`,
+'<h1>What will your next <i>₦1,000</i> buy?</h1>'];
+const SLOT=1500,FEED=.75,STAMP={1:.62,2:.55,3:.68,4:0},hit=i=>i==4?T[5]+D[5]*.12:T[i]+D[i]*STAMP[i];let T,D,END,BT,EL,FX;
+window.init=dur=>{D=dur;T=[];let t=.35;D.forEach(d=>{T.push(t);t+=d+.38});END=t+1.8;
+ pp.innerHTML=B.map((h,i)=>`<div class="k${i==4?' gr':''}">${h}</div>`).join('');EL=[...pp.children];BT=EL.map(e=>e.offsetTop+e.offsetHeight);
+ FX=[...B.map((_,i)=>['feed',T[i]-.2]),...Object.keys(STAMP).map(i=>['stamp',hit(i)]),['tear',T[7]+D[7]*.7]]};
+window.seek=t=>{let y=0;BT.forEach((b,i)=>{const p=cl((t-T[i]+.2)/FEED),q=Math.floor(p*22)/22*.6+p*.4;y+=(b-(i?BT[i-1]:0))*q}); // paper jerks out line by line
+ const busy=BT.some((b,i)=>t>T[i]-.2&&t<T[i]-.2+FEED);pp.style.transform=`translateY(${SLOT-y}px)`;pr.style.transform=`translateY(${busy?Math.sin(t*90)*2.5:0}px)`;led.style.opacity=busy?(Math.sin(t*40)>0?1:.3):1;
+ for(const i in STAMP){const u=t-hit(i),s=EL[i].querySelector('.st');s.style.opacity=u<0?0:1;s.style.transform=`translateY(-50%) rotate(-9deg) scale(${1+1.4*(1-cl(u/.13))})`;if(i<4)EL[i].firstChild.style.opacity=1-.5*cl(u/.2)}
+ const shake=Object.keys(STAMP).reduce((a,i)=>{const u=t-hit(i)-.13;return a+(u>0&&u<.2?Math.sin(u*70)*9*(1-u/.2):0)},0);win.style.transform=`translateY(${shake}px)`;
+ let u=t-T[4];EL[4].querySelector('h2').style.cssText=`transform-origin:0 50%;transform:scale(${1+.05*Math.sin(cl((u-.9)/.5)*3.14)})`;
+ EL[5].querySelector('i').style.width=100*io((t-T[5]-D[5]*.2)/(D[5]*.72))+'%';
+ EL[6].querySelectorAll('.rw').forEach((e,i)=>{const p=bk((t-T[6]-D[6]*[.1,.42,.62][i])/.35);e.querySelector('.ok').style.transform=`scale(${p})`});
+ const v=t-T[7]-D[7]*.7,r=EL[7],ps=r.querySelector('.pass'),h=cl(v/.25),g=io((v-.3)/.8);ps.style.transform=`translate(${g*1250}px,${-30*h-g*320}px) rotate(${-4*h+g*16}deg)`;ps.style.opacity=g>=1?0:1;r.querySelector('.to').style.opacity=cl((v-.6)/.3);
+ EL[8].querySelectorAll('.gd i').forEach((e,i)=>e.style.opacity=.15+.85*cl((t-T[8]-D[8]*.55-i*.008)/.1));
+ const L=T[10]-.12,z=t-L;end.style.display=z<0?'none':'flex';end.style.clipPath=`inset(${1920*(1-ez(z/.45))}px 0 0 0)`;const G=T[10]+D[10]*.66;
+ document.querySelectorAll('.e').forEach((e,i)=>{const at=e.id=='cg'?G:L+.15+i*.12,p=bk((t-at)/.4);e.style.opacity=cl((t-at)/.15);e.style.transform=`translateY(${(1-p)*50}px) scale(${e.classList.contains('btn')?1+.03*Math.sin(t*5):1})`})};
+// the cover: the first question with all three items stamped
+window.cover=()=>{seek(T[4]-.25);win.style.transform=pr.style.transform='translateY(190px)'} // lower, so Instagram's grid does not crop the question;
+</script>
