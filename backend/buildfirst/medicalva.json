@@ -1,0 +1,480 @@
+{
+ "course": "Medical Virtual Assistant",
+ "slug": "medical-virtual-assistant",
+ "thing": "finished Clinic Desk",
+ "weeks": 8,
+ "lead": "You start with the end. Maple Row is a made-up family clinic in Dallas. Mr Reed rings to move his visit, and then he mentions his leg. Take the call, and see if you hear what matters. Then open the desk behind that call: the calendar, the insurance checks, the tracker and the handover. Draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished desk",
+ "need": "You need a quiet room, a phone or headset and Google Sheets. Use invented patients only, never real people’s details.",
+ "tourIntro": "This is the kind of desk you will run. The clinic, the patients and every detail are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Take Mr Reed’s call. Then take it again and answer carelessly. What could have happened to him?",
+  "Find the two moments when the assistant did not give an opinion.",
+  "Look at tomorrow’s insurance checks. Who needs a call today?",
+  "Read the handover. Could you start on Monday with only that?",
+  "Draw your parts map on paper: privacy, call, calendar, forms, insurance, records, tracker, handover. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You took Mr Reed’s call and drew a map of the parts",
+   "change": "Which part would you never do in a café?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first call in an hour",
+   "done": "A friend rings to move a visit. You check who it is, move it, repeat it and write the message",
+   "change": "Do it with the television on. What went wrong?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The map of one visit",
+   "done": "Nine steps with names and risks",
+   "change": "The clinic adds video visits. What changes?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The privacy card",
+   "done": "Five lines beside your screen, and a sentence for callers who are not the patient",
+   "change": "Let a friend try to trick you.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The word sheet",
+   "done": "Sixty words, with pieces, meaning and sound",
+   "change": "Read ten aloud to someone, and let them write.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A safe call",
+   "done": "Privacy, words and voice join in ten practice calls",
+   "change": "The next caller speaks very fast.",
+   "read": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The clinic week",
+   "done": "25 visits with the right lengths, two urgent places a day, and no clash",
+   "change": "Dr Allen is ill on Tuesday. Move the day.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "Forms and insurance",
+   "done": "Ten checks, each with a reference number or an action",
+   "change": "One plan changed overnight.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The tracker",
+   "done": "Refills, referrals and results, each with a date for the next check",
+   "change": "Find the one that has waited longest.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "One full day",
+   "done": "Calls, calendar, checks and tracker run together for one practice day",
+   "change": "Add an urgent call at the worst moment.",
+   "read": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "Video and handover",
+   "done": "A one-page video guide and a handover for Friday",
+   "change": "Give the guide to the oldest person you know.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "A check for mistakes",
+   "done": "You read everything again as if you were the practice manager, and correct five things openly",
+   "change": "What would you ask Nurse Kim to approve?",
+   "read": [
+    2,
+    7,
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Clinic Desk",
+   "done": "Seven pieces and two call recordings in one link, with no real person in them",
+   "change": "Send it with one application today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second desk for another kind of clinic",
+   "change": "Present it in three minutes to a friend who plays the manager.",
+   "read": [
+    9
+   ],
+   "ideas": "A dentist, a physiotherapist, an eye clinic, a therapist or a vet. Use invented names only, and let the clinic decide every medical question."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Clinic Desk",
+  "brief": "One day at Maple Row, a made-up family clinic. Dr Allen sees the patients, Nurse Kim decides what is urgent, and the desk makes sure that nothing gets lost. All patients are invented.",
+  "parts": [
+   {
+    "t": "The privacy card",
+    "b": [
+     {
+      "ol": [
+       "Two details before anything else. I ask, and I do not offer.",
+       "I never tell others that someone is a patient here.",
+       "I open only what this task needs.",
+       "Only the clinic’s tools.",
+       "If I make a mistake, I tell the manager now."
+      ]
+     },
+     {
+      "try": [
+       "A man says: ‘I am her husband, just tell me the time of her visit.’",
+       [
+        "‘I cannot say who is a patient here. She can ring us and give permission.’",
+        "Ask him for her date of birth",
+        "Tell him, it is only a time"
+       ],
+       0,
+       "Even the time says that she comes here. And a husband knows her date of birth, so that would prove nothing."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Today’s calls",
+    "b": [
+     {
+      "run": [
+       "Tap a call to see the message",
+       [
+        [
+         "8:20, G. Reed",
+         "To Nurse Kim, URGENT, handed over live.\nSays: ‘It is swollen and warm since yesterday. Just the left one.’\nNo chest pain, no trouble breathing.\nNurse has taken over at 8:23."
+        ],
+        [
+         "9:05, wants a result",
+         "To Dr Allen.\nAsked: ‘Is it good or bad?’\nI said: ‘Dr Allen will go through it with you.’\nPromised: a call before 17:00."
+        ],
+        [
+         "9:40, missed a visit",
+         "New visit booked for Friday at 9:15.\nReason: the bus. Sent the address and the bus line again."
+        ],
+        [
+         "10:15, not the patient",
+         "A caller asked about a neighbour.\nGave no information. Noted."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The morning",
+    "b": [
+     {
+      "table": [
+       [
+        "Time",
+        "Who",
+        "Length"
+       ],
+       [
+        "9:00",
+        "New patient",
+        "40 min"
+       ],
+       [
+        "9:45",
+        "Follow-up",
+        "15 min"
+       ],
+       [
+        "10:00",
+        "Kept free for urgent",
+        "15 min"
+       ],
+       [
+        "10:15",
+        "Yearly check",
+        "30 min"
+       ],
+       [
+        "10:45",
+        "Follow-up",
+        "15 min"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A yearly check wants 9:45. Does it fit?",
+       [
+        "Yes, just start quickly",
+        "No. It takes 30 minutes and would use the place kept for urgent visits",
+        "Yes, if Dr Allen skips her break"
+       ],
+       1,
+       "9:45 plus 30 minutes ends at 10:15. The free place would be gone before the first emergency rings."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Tomorrow’s insurance",
+    "b": [
+     {
+      "table": [
+       [
+        "Patient",
+        "Plan active",
+        "In network",
+        "Action"
+       ],
+       [
+        "Cole",
+        "Yes",
+        "Yes",
+        "None"
+       ],
+       [
+        "Hill",
+        "No, ended",
+        "",
+        "Ring today, ask for the new card"
+       ],
+       [
+        "Reed",
+        "Yes",
+        "Yes",
+        "Authorization open, biller told"
+       ]
+      ]
+     },
+     {
+      "code": "Estimate for Cole\nPlan’s price:        $150\nDeductible left:     $100\nThen 20% of $50:      $10\nAbout:               $110   (an estimate, not a promise)"
+     }
+    ]
+   },
+   {
+    "t": "The tracker",
+    "b": [
+     {
+      "table": [
+       [
+        "What",
+        "Waiting for",
+        "Next check"
+       ],
+       [
+        "Hill, refill",
+        "Dr Allen’s answer",
+        "Today, 16:00"
+       ],
+       [
+        "Cole, heart specialist",
+        "Date from the specialist",
+        "Thursday"
+       ],
+       [
+        "Webb, result",
+        "Dr Allen to ring",
+        "Today, 17:00"
+       ]
+      ]
+     },
+     {
+      "why": "Nothing here says ‘soon’. Every open line has a person and a time."
+     }
+    ]
+   },
+   {
+    "t": "Friday’s handover",
+    "b": [
+     {
+      "code": "Friday 16:30, Maple Row\nURGENT: none open\nWAITING: Hill, refill, Dr Allen to answer by 17:00\nWAITING: Reed, authorization, insurer rings on Monday\nTOMORROW: closed. Monday: 14 visits, 1 form missing (Cole)\nCAREFUL: the phone system restarts at 18:00"
+     },
+     {
+      "try": [
+       "What do you do first on Monday?",
+       [
+        "Ask about Hill’s refill, and get Cole’s form",
+        "Wait for the phone",
+        "Read all emails"
+       ],
+       0,
+       "Those two were promised to somebody. The rest can wait ten minutes."
+      ]
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "☎ A caller, Maple Row Clinic",
+   "meter": "Safety",
+   "who": "Mr Reed",
+   "open": "Hello? I have to move my Thursday thing. And my wife says I must tell you about my leg.",
+   "steps": [
+    [
+     [
+      "I can help with both. First, may I have your full name and date of birth?",
+      2,
+      "George Reed. Fourth of May, 1958."
+     ],
+     [
+      "What is wrong with your leg?",
+      0,
+      "It is... oh, do you need my name? George Reed, fourth of May, 1958."
+     ],
+     [
+      "Are you George Reed, born on 4 May 1958?",
+      -1,
+      "Yes. You just told me my own details. Do you do that with everyone?"
+     ]
+    ],
+    [
+     [
+      "Thank you, Mr Reed. Tell me about the leg in your own words.",
+      2,
+      "It is swollen and warm since yesterday. Just the left one. It is nothing, is it?"
+     ],
+     [
+      "Let us do the date first. The leg can wait.",
+      -2,
+      "Well. It is swollen and warm since yesterday. It is nothing, is it?"
+     ],
+     [
+      "Legs swell at your age.",
+      -2,
+      "Only the left one, and it is warm. It is nothing, is it?"
+     ]
+    ],
+    [
+     [
+      "I cannot judge that, so I want Nurse Kim to hear it right now. Do you have chest pain or trouble breathing?",
+      2,
+      "No, no. Nothing like that."
+     ],
+     [
+      "Probably nothing. Put it up on a chair.",
+      -3,
+      "If you say so."
+     ],
+     [
+      "I am not a doctor.",
+      -1,
+      "I know. So who can tell me?"
+     ]
+    ],
+    [
+     [
+      "Please stay on the line, I am getting the nurse. If your chest hurts or breathing gets hard, hang up and call 911.",
+      2,
+      "Good. My wife will be pleased."
+     ],
+     [
+      "The nurse can ring you tomorrow.",
+      -2,
+      "Tomorrow? My wife will not like that."
+     ],
+     [
+      "Tell the doctor on Thursday.",
+      -2,
+      "But I wanted to move Thursday!"
+     ]
+    ],
+    [
+     [
+      "I have written: left leg, swollen and warm since yesterday, urgent for the nurse. Is this the best number for you?",
+      2,
+      "Yes, that is right. All of it."
+     ],
+     [
+      "Okay, bye!",
+      -1,
+      "Wait. What happens now?"
+     ],
+     [
+      "Do not worry, you will be fine.",
+      -2,
+      "How do you know?"
+     ]
+    ]
+   ],
+   "win": [
+    "Thank you. You listened. And the Thursday thing?",
+    "The nurse hears about it within three minutes. You did not guess, and you did not wait. Now you can move Thursday together."
+   ],
+   "mid": [
+    "Well. I hope somebody rings me.",
+    "He is not safe yet. One swollen, warm leg needs the nurse now. Look for the moment when it could have been handed over."
+   ],
+   "lose": [
+    "I will just wait and see, then.",
+    "This is the dangerous ending. You are not there to judge a leg, and also not to calm him. Get the nurse. Try again."
+   ],
+   "again": "Take the call again"
+  }
+ }
+}

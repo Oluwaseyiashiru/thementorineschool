@@ -1,7 +1,7 @@
 """python3 backend/build_buildfirst.py     Writes the Build First page of every course in backend/buildfirst/<folder>.json
 to training/<folder>/buildfirst.html, and puts a card linking to it on training/<folder>/index.html.
 A course with a "kit" also gets its finished sample, training/<folder>/sample-kit.html, with backend/buildfirst/<folder>.demo.html
-at the top when that file exists. The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
+or the conversation in kit.talk (talk.template.html) at the top. The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
 import glob, json, os, re, html
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = f'{R}/training'
 base = open(f'{T}/fullstack/buildfirst.html').read(); head = base[:base.index('<main')]
@@ -113,6 +113,9 @@ def kit(folder, c):
     jump = ''.join(f'<li><a class="bf-chip" href="#p{i}">{i}. {p["t"]}</a></li>' for i, p in enumerate(K['parts'], 1))
     parts = ''.join(f'<section class="bf-card k-part" id="p{i}"><div class="bf-step-label">Part {i} of {len(K["parts"])}</div><h3>{p["t"]}</h3>{"".join(map(block, p["b"]))}</section>' for i, p in enumerate(K['parts'], 1))
     demo = open(d).read() if os.path.exists(d) else ''
+    if t := K.get('talk'):  # a practice conversation: three answers a turn, worth -3 to 2, and three endings
+        assert len(t['steps']) == 5 and all(len(x) == 3 and x[0][1] == 2 for x in t['steps']), folder
+        demo = open(f'{R}/backend/buildfirst/talk.template.html').read().replace('__TITLE__', t['title']).replace('__METER__', t['meter']).replace('__TALK__', json.dumps(t, ensure_ascii=False))
     return h + KIT_CSS + f'''
 </head>
 <body class="bf">

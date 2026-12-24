@@ -14,7 +14,8 @@ T = lambda *v: {'table': [list(x) for x in v]}
 W = lambda v: {'why': v}
 X = lambda v: {'code': v}
 chat = lambda *v: {'chat': [list(x) for x in v]}
-Q = lambda q, options, best, say: {'try': [q, options, best, say]}
+def Q(q, options, best, say):  # the right answer must not always sit in the same place
+    k = len(q) % len(options); return {'try': [q, options[k:] + options[:k], (best - k) % len(options), say]}
 R_ = R
 def R(title, *v): return {'run': [title, [list(x) for x in v]]}
 def P(title, when, blurb, milestone, sections, checkpoint): return dict(title=title, when=when, blurb=blurb, mile=milestone, sections=sections, check=checkpoint)

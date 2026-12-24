@@ -1,0 +1,477 @@
+{
+ "course": "AI Video & Image Creator",
+ "slug": "ai-video-image-creator",
+ "thing": "finished Campaign Reel",
+ "weeks": 8,
+ "lead": "You start with the end. Sunny Crust is a made-up bakery that wants more people on slow mornings. Ella, the owner, has just seen your reel, and she has ideas. Handle the talk, and see if you can keep the campaign good and honest. Then open the campaign itself: brief, look sheet, storyboard, prompts and delivery. Draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished campaign",
+ "need": "A phone is enough to begin, and a laptop makes editing easier. Use tools with some free use, and read their terms for business first.",
+ "tourIntro": "This is the kind of campaign you will build. The bakery and its people are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Talk to Ella. Then talk to her again and say yes to everything. What would you have to deliver?",
+  "Read the look sheet, and close your eyes. Can you see the pictures?",
+  "Tap through the prompt. Which line changed the most?",
+  "Read the storyboard aloud in 20 seconds.",
+  "Draw your parts map on paper: brief, look, pictures, story, movement, sound, rights, delivery. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You spoke with Ella, read the campaign and drew a map of the parts",
+   "change": "Which part can no tool do for you?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first picture in an hour",
+   "done": "One picture for a real object at home, chosen from four, with a reason",
+   "change": "Same object, but for a sad song.",
+   "read": [
+    0,
+    2
+   ]
+  },
+  {
+   "t": "The board",
+   "done": "20 pictures, and you can say where the light comes from",
+   "change": "Find one that breaks the rules and still works.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The prompt book",
+   "done": "15 recipes, five that work twice",
+   "change": "Give one to a friend. Do they get the same feeling?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "One look",
+   "done": "A look sheet and nine pictures that belong together",
+   "change": "Change the season and keep the look.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The picture set",
+   "done": "Board, prompts and look join. A stranger says ‘one company’",
+   "change": "Swap one picture for a worse one. Do they notice?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The storyboard",
+   "done": "Ten lines and six boxes, approved before you make a single clip",
+   "change": "Tell the same story in three boxes.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The clips",
+   "done": "Six clips, one small movement each, cut before they go wrong",
+   "change": "Make one of them slower. Is it better?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "Sound and edit",
+   "done": "A 20-second reel with voice, noise, music you may use and captions you have read",
+   "change": "Take the music away.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The reel",
+   "done": "Story, clips and sound join. It works with the sound off, and with your eyes shut",
+   "change": "Cut one second.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The promise",
+   "done": "One page about faces, voices, rights and labels",
+   "change": "Say no to the footballer in one friendly sentence.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The package",
+   "done": "An offer, a feedback form and a folder that explains itself",
+   "change": "The client wants a fourth size today.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Campaign Reel",
+   "done": "Everything in one link, with the road and not only the result",
+   "change": "Leave out your weakest piece.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second campaign for a real small business that said yes",
+   "change": "Present it in three minutes, and start with the problem.",
+   "read": [
+    9
+   ],
+   "ideas": "A barber, a tailor, a school, a farm shop or a band. Never use a real person’s face or voice without a written yes."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Campaign Reel",
+  "brief": "‘Ten minutes that belong to you’: a morning campaign for Sunny Crust, a made-up bakery. Nine pictures, one reel of 20 seconds, three sizes.",
+  "parts": [
+   {
+    "t": "The brief",
+    "b": [
+     {
+      "table": [
+       [
+        "Question",
+        "Answer"
+       ],
+       [
+        "Who is it for?",
+        "Office workers near the shop"
+       ],
+       [
+        "What do they feel?",
+        "Tired, always in a hurry"
+       ],
+       [
+        "What should they do?",
+        "Come before 10 on a weekday"
+       ],
+       [
+        "One sentence",
+        "Ten minutes that belong to you"
+       ],
+       [
+        "Must not be in it",
+        "Prices, crowds that were never there"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The look",
+    "b": [
+     {
+      "code": "Light:    morning, soft, from the left\nColours:  butter yellow, warm white, brown\nPlace:    small bakery, wood, white tiles\nCamera:   close, natural, never from below\nNever:    neon, rain on the food, plastic shine, text in the picture"
+     },
+     {
+      "try": [
+       "Which picture does not belong?",
+       [
+        "Hands with flour, morning light",
+        "A roll under blue neon light",
+        "A cup by the window"
+       ],
+       1,
+       "It may be a great picture. It is just from another company."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The prompt, step by step",
+    "b": [
+     {
+      "run": [
+       "Tap to add one thing",
+       [
+        [
+         "Subject",
+         "a cinnamon roll with melting icing"
+        ],
+        [
+         "+ action",
+         "a cinnamon roll with melting icing, a hand pulls a piece away"
+        ],
+        [
+         "+ place and light",
+         "a cinnamon roll with melting icing, a hand pulls a piece away, on a wooden table in a small bakery, soft window light from the left"
+        ],
+        [
+         "+ camera and space",
+         "a cinnamon roll with melting icing, a hand pulls a piece away, on a wooden table in a small bakery, soft window light from the left, very close, blurred background, empty space at the top"
+        ],
+        [
+         "The movement",
+         "Steam rises. The hand pulls slowly. The camera stays still.\n\nUsed: the first 2 seconds of 5. In the fourth second the thumb looked wrong."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The storyboard",
+    "b": [
+     {
+      "table": [
+       [
+        "Seconds",
+        "We see",
+        "We hear or read"
+       ],
+       [
+        "0–2",
+        "Hands pull the roll apart",
+        "‘You have ten minutes’"
+       ],
+       [
+        "2–6",
+        "Rain on the street, people rushing",
+        "City noise"
+       ],
+       [
+        "6–10",
+        "The bakery door, warm light",
+        "The bell. Silence"
+       ],
+       [
+        "10–14",
+        "A quiet table, a cup, the roll",
+        "‘They belong to you’"
+       ],
+       [
+        "14–17",
+        "A smile, seen from the side",
+        "Soft music"
+       ],
+       [
+        "17–20",
+        "Shop front, address",
+        "‘Before ten. Sunny Crust.’"
+       ]
+      ]
+     },
+     {
+      "why": "The silence after the bell is the best second of the film. It cost nothing."
+     }
+    ]
+   },
+   {
+    "t": "The check before sending",
+    "b": [
+     {
+      "table": [
+       [
+        "Check",
+        "Result"
+       ],
+       [
+        "Hands and eyes",
+        "Clip 1 cut before the thumb changes"
+       ],
+       [
+        "Product",
+        "Matches Peter’s real roll"
+       ],
+       [
+        "People",
+        "Invented, or seen from behind"
+       ],
+       [
+        "Music",
+        "Licensed for business"
+       ],
+       [
+        "Label",
+        "Marked as made with AI"
+       ],
+       [
+        "Buttons",
+        "Nothing important in the lower part"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The roll in picture 7 has twice the icing of the real one. Ella loves it. Send it?",
+       [
+        "No. Match the real roll, and tell her why",
+        "Send it and say nothing",
+        "Yes, she is the client"
+       ],
+       0,
+       "People will hold their phone beside the real one at the counter."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The delivery",
+    "b": [
+     {
+      "code": "SunnyCrust_Reel_9x16_v3_FINAL.mp4\nSunnyCrust_Post_4x5_v3.jpg\nSunnyCrust_Square_1x1_v3.jpg\nREADME: where each file goes, caption text, AI label, music licence"
+     },
+     {
+      "p": "<b>Also in the folder:</b> the first bad version. It shows Ella, and your next client, how much thinking is in the last one."
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "💬 Ella, Sunny Crust bakery",
+   "meter": "Trust",
+   "who": "Ella",
+   "open": "The reel is nice! But can you make it pop?",
+   "steps": [
+    [
+     [
+      "Gladly. Shall I make the roll bigger, or the colours stronger?",
+      2,
+      "The roll. And maybe everything a bit faster?"
+     ],
+     [
+      "Sure!",
+      -1,
+      "Great. You know what I mean, right? A bigger roll, and everything faster."
+     ],
+     [
+      "What does that even mean?",
+      -1,
+      "You know. A bigger roll. Everything faster."
+     ]
+    ],
+    [
+     [
+      "Bigger, yes. If it gets faster, the quiet table loses its calm. May I show you both?",
+      2,
+      "Good point. Show me both. And Peter has an idea: a famous footballer eating our roll!"
+     ],
+     [
+      "Faster it is.",
+      0,
+      "Will it still feel calm? Hm. And Peter has an idea: a famous footballer eating our roll!"
+     ],
+     [
+      "No, it is finished.",
+      -2,
+      "I am paying for it, you know. And Peter wants a famous footballer eating our roll."
+     ]
+    ],
+    [
+     [
+      "Not without his agreement. An invented player in your colours could stay with you for years.",
+      2,
+      "Our own player! Peter will love that. And some happy customers who say how good it is?"
+     ],
+     [
+      "Easy, nobody will notice.",
+      -3,
+      "Are you sure that is allowed?"
+     ],
+     [
+      "Forget it, that is illegal.",
+      -1,
+      "Okay, okay. It was an idea. And some happy customers who say how good it is?"
+     ]
+    ],
+    [
+     [
+      "Let us ask three real ones for a sentence each. I will write the question for you.",
+      2,
+      "The lady from the post office would do it! So, when do I get it?"
+     ],
+     [
+      "I can invent five.",
+      -3,
+      "Invent them? That feels wrong."
+     ],
+     [
+      "You do not need that.",
+      -1,
+      "But people trust people. So, when do I get it?"
+     ]
+    ],
+    [
+     [
+      "Thursday at four: both versions, in three sizes. That is round one of two.",
+      2,
+      "Thursday at four. I am writing it down."
+     ],
+     [
+      "Soon.",
+      -1,
+      "Soon is not a day."
+     ],
+     [
+      "Tonight, all of it, no problem!",
+      -1,
+      "Tonight? With the player? Are you sure?"
+     ]
+    ]
+   ],
+   "win": [
+    "You make this easy. My sister has a flower shop. May I give her your number?",
+    "You kept the film calm, the campaign honest and the client happy. That is how the next job arrives."
+   ],
+   "mid": [
+    "All right. Let us see on Thursday.",
+    "She will wait and see. Look for the answer where you said yes, or no, without asking what she needed."
+   ],
+   "lose": [
+    "I think I will ask my cousin instead.",
+    "You lost her, or you promised something that would have hurt her. Try again: ask, explain, offer another way."
+   ],
+   "again": "Talk to her again"
+  }
+ }
+}
