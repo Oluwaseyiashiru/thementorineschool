@@ -1,0 +1,28 @@
+  <style>
+  .np{width:min(100%,360px);min-height:560px;margin:0 auto 1.8rem;border:8px solid var(--ink);border-radius:34px;background:var(--paper);padding:1.4rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+  .bf .np p{margin:0}.np h2{font-size:1.5rem!important}.np button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 1rem 'DM Sans',sans-serif;cursor:pointer;padding:.5rem 1rem}
+  .np .main{background:var(--bf-link);border-color:var(--bf-link);color:#fff;margin-top:auto}html[data-theme=night] .np .main{color:#0F1A13}.np .main[disabled]{opacity:.45;cursor:default}
+  .np .who{display:flex;align-items:center;gap:.8rem;text-align:left;width:100%}.np .who small{display:block;color:var(--ink-soft);font-weight:400}
+  .np .av{width:42px;height:42px;border-radius:50%;background:var(--navy-wash);color:var(--navy);display:grid;place-items:center;font:500 1.1rem 'Fraunces',serif;flex:none}.np .big{width:84px;height:84px;font-size:2.2rem;margin:.6rem auto 0}
+  .np .nm{font:500 2rem/1.15 'Fraunces',serif;color:var(--ink);text-align:center}.np .bal{font:500 2rem 'DM Sans',sans-serif;color:var(--ink)}
+  .np input{width:100%;min-height:60px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 1.6rem 'DM Sans',sans-serif;padding:0 1rem}.np input[aria-invalid=true]{border-color:#C0392B}
+  .bf .np .err{color:#B3261E;font-size:.93rem;min-height:1.4em}html[data-theme=night] .np .err{color:#FF9B90}.np .back{align-self:flex-start;border:0;background:none;padding:0;color:var(--bf-link);min-height:44px}.np .row{display:flex;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:.7rem;color:var(--ink)}
+  </style>
+  <section class="np" id="np" aria-label="NaijaPay practice app" aria-live="polite"></section>
+  <script>
+  (function(){
+  var box=document.getElementById("np"),bal=84500,fee=10,who=null,amt=0,P=[["Amara Obi","Last sent on Friday"],["Tunde Bello","Last sent on Monday"],["Mrs Cole","New"]],n=function(x){return "₦"+x.toLocaleString("en-NG")};
+  function el(t,o,to){var e=document.createElement(t);for(var k in o||{})k==="text"?e.textContent=o[k]:k==="on"?e.onclick=o[k]:e.setAttribute(k,o[k]);(to||box).appendChild(e);return e}
+  function start(back){box.textContent="";if(back)el("button",{"class":"back",text:"← Back",on:back})}
+  function focus(e){e.focus({preventScroll:true})}
+  function home(){start();el("p",{text:"Your balance"});el("p",{"class":"bal",text:n(bal)});el("p",{text:"Practice app. No real money moves."});focusable(el("button",{"class":"main",text:"Send money",on:people}))}
+  var first=true;function focusable(e){if(!first)focus(e);first=false}
+  function people(){start(home);el("h2",{text:"Who are you sending to?"});P.forEach(function(p,i){var b=el("button",{"class":"who",on:function(){who=p;amt=0;money()}});el("span",{"class":"av","aria-hidden":"true",text:p[0].replace("Mrs ","")[0]},b);var s=el("span",{},b);s.textContent=p[0];el("small",{text:p[1]},s);if(!i)focus(b)})}
+  function money(){start(people);el("h2",{text:"How much for "+who[0]+"?"});var i=el("input",{inputmode:"numeric","aria-label":"Amount in naira",placeholder:"₦0","aria-describedby":"npE"}),e=el("p",{"class":"err",id:"npE"});el("p",{text:"You have "+n(bal)+"."});
+    var b=el("button",{"class":"main",text:"Next",on:check});if(amt)i.value=n(amt);function v(){amt=+i.value.replace(/\D/g,"").slice(0,9);i.value=amt?n(amt):"";var bad=amt+fee>bal;e.textContent=bad?"You can send up to "+n(bal-fee)+" today, after the "+n(fee)+" fee.":"";i.setAttribute("aria-invalid",bad);b.disabled=!amt||bad}i.oninput=v;v();i.onkeydown=function(k){if(k.key==="Enter"&&!b.disabled)check()};focus(i)}
+  function check(){start(money);el("p",{text:"Check the person",style:"text-align:center"});el("span",{"class":"av big","aria-hidden":"true",text:who[0].replace("Mrs ","")[0]});el("p",{"class":"nm",text:who[0]});var a=el("div",{"class":"row"});el("span",{text:"They get"},a);el("b",{text:n(amt)},a);a=el("div",{"class":"row"});el("span",{text:"Fee"},a);el("b",{text:n(fee)},a);focus(el("button",{"class":"main",text:"Yes, this is "+who[0],on:pin}));el("button",{text:"No, change the person",on:people})}
+  function pin(){start(check);el("h2",{text:"Your PIN"});el("p",{text:"Any four numbers work in this practice app."});var i=el("input",{type:"password",inputmode:"numeric",maxlength:4,autocomplete:"off","aria-label":"Four-number PIN"}),b=el("button",{"class":"main",text:"Send "+n(amt),on:done});b.disabled=true;i.oninput=function(){i.value=i.value.replace(/\D/g,"");b.disabled=i.value.length<4};focus(i)}
+  function done(){bal-=amt+fee;start();el("span",{"class":"av big","aria-hidden":"true",text:"✓"});el("p",{"class":"nm",text:"Sent"});el("p",{text:who[0]+" has it now: "+n(amt)+".",style:"text-align:center"});focus(el("button",{"class":"main",text:"Done",on:home}));el("button",{text:"Send to someone else",on:people})}
+  home();
+  })();
+  </script>

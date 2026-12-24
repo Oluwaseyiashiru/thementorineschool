@@ -1,0 +1,69 @@
+{
+ "course": "Virtual Assistant", "slug": "virtual-assistant",
+ "thing": "finished VA toolkit", "weeks": 6,
+ "lead": "You start with the end. Grace runs a small clothing shop, and her inbox has beaten her. Open the finished toolkit a virtual assistant made for her and see how each piece saves her time. Then make each piece yourself, join them, and finish with a toolkit you can show a client.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished toolkit",
+ "need": "A phone is enough for most of this path. Use a laptop for modules 5, 6 and 7 if you can. Every tool in this path has a free version.",
+ "tourIntro": "This is the kind of toolkit you will build. Grace and her shop are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished toolkit</a>. Read only the service offer. Who is it for, and what does she get?",
+  "Go to the inbox system. Cover the last column with your hand and decide what you would do with each email. Then check.",
+  "Read the message about the late fabric. Guess why it was written that way before you open Why it works.",
+  "Follow the SOP as if you were new. Is there any step where you would have to stop and ask?",
+  "Draw your parts map on paper: the offer, the inbox and calendar, the messages, the board, the research, the SOP, the pitch. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You used the finished toolkit and drew a map of its parts", "change": "Choose one email in the inbox table and write a different reply for it.", "read": [0]},
+  {"t": "Your first tidy inbox", "done": "Your own email has five labels, and the last 20 emails each have one", "change": "Add one filter that labels a sender for you.", "read": [2]},
+  {"t": "The service offer", "done": "One short page says who you help, the three things you do and what they get", "change": "Rewrite it for a different kind of client.", "read": [1, 7]},
+  {"t": "The calendar", "done": "A sample week with meetings, focus time and gaps between them, in Google Calendar", "change": "A client moves Tuesday's call to Thursday. Fix the week without squeezing anything.", "read": [2]},
+  {"t": "The message kit", "done": "Four saved messages: confirm a task, ask a question, give an update, report a delay", "change": "Make the delay message half as long and still kind.", "read": [3]},
+  {"join": 1, "t": "Run a client's Monday", "done": "You take ten practice emails and turn them into labels, replies and calendar entries in one sitting", "change": "Do it again with a 30-minute timer.", "read": [2, 3]},
+  {"t": "The task board", "done": "A Trello or Asana board holds one week of a client's work, with a date on every card", "change": "Add a column for tasks that wait for the client.", "read": [4]},
+  {"t": "The research table", "done": "Five options compared in one clean table, with a source for each and one recommendation", "change": "The budget is cut in half. Change the recommendation.", "read": [5]},
+  {"t": "The SOP", "done": "One task written so clearly that a friend finishes it without asking you anything", "change": "Cut two steps without making it harder to follow.", "read": [6]},
+  {"join": 2, "t": "A full practice week", "done": "Board, calendar, messages and SOP work together for one made-up client", "change": "Write the Friday report from that week in five lines.", "read": [4, 6]},
+  {"t": "The pitch and the welcome", "done": "A pitch about the client's problem, and a list of what you ask for in the first week", "change": "Cut the pitch to four sentences.", "read": [8]},
+  {"join": 3, "t": "The toolkit", "done": "All the pieces are in one folder or page that opens from a link", "change": "Give the link to someone for one minute. Ask them what you do.", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second toolkit, for a real person or a different kind of business", "change": "Walk someone through it in three minutes without notes.", "read": [9], "ideas": "A pastor's calendar, a family shop, a school's enquiries, or a friend who sells online. Ask before you use anyone's messages, and take out names and phone numbers."}
+ ],
+ "pace": [[0, 1, 2], [3, 4, 5], [6, 7], [8, 9], [10, 11], [12]],
+ "kit": {
+  "title": "The VA toolkit",
+  "brief": "Grace runs Palm & Thread, a small clothing shop. She answers customers at midnight and forgets supplier calls. This is what her virtual assistant set up for her.",
+  "parts": [
+   {"t": "The service offer", "b": [
+    {"p": "<b>I give shop owners their evenings back.</b> I look after your inbox, your calendar and your customer replies, so that you can make and sell."},
+    {"table": [["What I do", "What you get"], ["Inbox, every working day", "You open your email to at most five things that need you"], ["Calendar and reminders", "No missed supplier calls, and time to make clothes"], ["Customer replies", "Order questions answered the same day"]]},
+    {"why": "It starts with the client's problem, and every task has a result beside it. A list of tasks alone would leave Grace to work out why she needs it."}]},
+   {"t": "The inbox system", "b": [
+    {"p": "Five labels: <b>Grace decides</b>, <b>I reply</b>, <b>Waiting</b>, <b>Money</b> and <b>Read later</b>."},
+    {"table": [["Email", "Label", "What happens"], ["‘Where is my order?’", "I reply", "Check the order sheet, then send the update message"], ["Supplier: fabric price goes up next month", "Grace decides", "Two-line summary, with the old and new price"], ["Invoice from the delivery company", "Money", "Check it against the sheet, then list it for Friday"], ["‘Can you sew 40 uniforms?’", "Grace decides", "Ask for sizes and date first, then pass it on"], ["Newsletter", "Read later", "Out of the inbox"]]},
+    {"why": "Grace sees only what needs her. The assistant never agrees a price or a big order alone, and the labels make that rule easy to keep."}]},
+   {"t": "The calendar", "b": [
+    {"table": [["Day", "Morning", "Afternoon"], ["Monday", "Plan the week together, 9:00 to 9:30", "Sewing time, no calls"], ["Tuesday", "Supplier call, 10:00", "Customer fittings, 2:00 to 4:00"], ["Wednesday", "Sewing time, no calls", "Sewing time, no calls"], ["Thursday", "Photos of new stock, 10:00", "Customer fittings, 2:00 to 4:00"], ["Friday", "Payments and invoices, 10:00", "Weekly report by 3:00"]]},
+    {"ul": ["30 minutes free after every call.", "Fittings on two days only.", "A reminder the day before, and one an hour before."]},
+    {"why": "The sewing time is booked like a meeting. If it is left blank, other people fill it."}]},
+   {"t": "The message kit", "b": [
+    {"chat": [["Confirm a task", "Got it. I will book the photographer for Thursday at 10:00 and send you the confirmation by 4 PM today.", 1], ["Report a delay", "Grace, the blue fabric will arrive on Friday, two days late. Three orders are affected. I have written to those customers with the new date. Do you want to offer them free delivery? I need your answer by noon.", 1], ["Reply to a customer", "Hello Ruth, thank you for your patience. Your dress leaves our shop on Friday and should reach you on Monday. I will send you the tracking number when it goes out.", 1]]},
+    {"why": "The delay message gives the problem, who it affects, what is already done and the one decision Grace must make. She can answer it in one word."}]},
+   {"t": "The task board", "b": [
+    {"table": [["To do", "Doing", "Waiting for Grace", "Done"], ["Order labels, Wednesday", "Compare delivery companies", "Approve the price list", "Book the photographer"], ["Update size chart, Thursday", "Reply to 6 customers", "Uniform order: yes or no?", "List Friday's payments"]]},
+    {"why": "Waiting for Grace has its own column, so nobody asks why a task has stopped."}]},
+   {"t": "The research", "b": [
+    {"p": "<b>The question:</b> which delivery option should the shop use inside Lagos? The prices are practice numbers."},
+    {"table": [["Option", "Price per parcel", "Time", "Watch out for"], ["Rider A", "₦2,500", "Same day", "No tracking"], ["Company B", "₦3,200", "Next day", "Closed on Sundays"], ["Company C", "₦4,000", "Same day", "Ten parcels or more"]]},
+    {"p": "<b>My suggestion:</b> Company B. It has tracking, and ‘Where is my order?’ is the question customers ask most. Use Rider A for urgent parcels only."},
+    {"why": "The table is short, the suggestion comes with a reason, and the reason comes from Grace's own inbox."}]},
+   {"t": "The SOP", "b": [
+    {"p": "<b>How to answer ‘Where is my order?’</b> It takes about 3 minutes. Use it every time."},
+    {"ol": ["Open the order sheet and search for the customer's name.", "Read the Status column.", "If it says Sent, copy the tracking number into the ‘Sent’ message.", "If it says Making, copy the date into the ‘Not yet sent’ message.", "If the date has passed, do not reply yet. Put it in Grace decides and tell her.", "Write today's date in the Last reply column."]},
+    {"why": "Step 5 covers the day things go wrong. Most SOPs leave it out, and that is when a new person gets stuck."}]},
+   {"t": "The pitch and the first week", "b": [
+    {"page": "<p>Hello Grace,</p><p>I saw three customers under your last post asking when their orders will arrive. That usually means the owner is sewing and has nobody to answer.</p><p>I help shop owners with customer replies, inbox and calendar. I can set up a same-day reply system for your order questions in one week.</p><p>May I show you how it looks? It takes ten minutes.</p>"},
+    {"h": "What I ask for in week one"},
+    {"ul": ["Access shared through a password manager or the tool's own invite, never a password in a chat.", "Your working hours, and how to reach you when it is urgent.", "What I may answer alone, and what needs you.", "Three past replies you liked, so that I sound like you."]},
+    {"why": "The pitch opens with something true about her shop. It asks for ten minutes, and she can say yes to that today."}]}
+  ]
+ }
+}

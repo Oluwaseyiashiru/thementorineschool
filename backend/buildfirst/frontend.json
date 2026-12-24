@@ -1,0 +1,55 @@
+{
+ "course": "Front-End Web Developer", "slug": "frontend-developer",
+ "thing": "finished job board", "weeks": 16,
+ "lead": "You start with the end. The finished job board lets people search, filter, open a job and save it for later. Use it first and draw a map of its parts. Then build each part yourself, join them, and finish with a site that opens from your own link.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished job board",
+ "need": "A phone is enough for module 0. Use a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the site you will build. The companies and jobs are made up for practice. This copy is made with plain JavaScript, and you will build yours with React in module 7.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished job board</a>. Type <b>html</b> in the search box. What changed, and what stayed the same?",
+  "Tick Remote only. Then search for a word that finds nothing. Read what the page tells you.",
+  "Open a job, save it, then close the page and open it again. Is it still saved? Where do you think it was kept?",
+  "Press Pretend the internet failed. A good site has something to say even then.",
+  "Draw your parts map on paper: the page, the style, the data, the search, the filter, the details, the saved list, the messages. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You used the finished job board and drew a map of its parts", "change": "Find a search word that leaves exactly two jobs.", "read": [0]},
+  {"t": "Your first page in an hour", "done": "A page with your name, a photo and a list opens in your browser", "change": "Add a second section with its own heading.", "read": [1]},
+  {"t": "One job card", "done": "One card with a title, company, place and button looks good on a phone and on a laptop", "change": "Make the card dark without touching the HTML.", "read": [1, 2]},
+  {"join": 1, "t": "The still job board", "done": "Six cards, a heading and a search box sit on one page. Nothing moves yet", "change": "Make it one column on a phone and two on a laptop.", "read": [2]},
+  {"t": "Think in data", "done": "Your jobs live in a JavaScript list, and one function returns only the remote ones", "change": "Write a second function that finds a word in the title.", "read": [3]},
+  {"t": "The page that listens", "done": "Cards are drawn from the list, and the page changes while you type", "change": "Show how many jobs were found.", "read": [4]},
+  {"t": "Real data", "done": "Jobs arrive from a file or an API, with a loading message and an error message", "change": "Break the address on purpose. Does the page explain what happened?", "read": [5]},
+  {"join": 2, "t": "The working job board", "done": "Search, filter, saved jobs and messages work together in plain JavaScript", "change": "Add a button that clears the search and the filter at once.", "read": [3, 4, 5]},
+  {"t": "The professional setup", "done": "Your project runs with Vite, and its history is on GitHub", "change": "Undo your last change with Git, then bring it back.", "read": [6]},
+  {"t": "The React version", "done": "The same job board made from components, with its own page for each job and for saved jobs", "change": "Add one more filter, by tag.", "read": [7]},
+  {"t": "The wider world", "done": "Your board reads jobs from a server that you started yourself", "change": "Add a job through a form and see it appear on the list.", "read": [8]},
+  {"join": 3, "t": "The live site", "done": "Your job board opens from a public link, works with a keyboard and scores 90 or more in Lighthouse", "change": "Ask someone to use it on their phone while you watch and say nothing. Fix the first thing that confuses them.", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second site with the same parts, about something you care about", "change": "Show it in three minutes, then explain one line of code that anyone points at.", "read": [9], "ideas": "Recipes, houses to rent, church events, books, or football players. They all need a list, a search, a page for each item and a saved list."}
+ ],
+ "pace": [[0, 1], [2], [3], [4], [4], [5], [6], [7], [8], [9], [9], [9], [10], [11], [12], [12]],
+ "kit": {
+  "title": "The job board",
+  "brief": "Search it, filter it, open a job and save it. Everything here works on your phone or laptop.",
+  "parts": [
+   {"t": "The page", "b": [
+    {"p": "One heading, one search form, one list. Each job is an <b>article</b> with its own heading, so a screen reader can jump from job to job."},
+    {"why": "The HTML makes sense before any style is added. That also helps search engines and people who use a keyboard."}]},
+   {"t": "The style", "b": [
+    {"p": "The cards sit in a CSS grid: one column on a phone, two when there is room. Buttons are at least 44 pixels tall, because thumbs are not mouse pointers."}]},
+   {"t": "The data", "b": [
+    {"p": "Every job is one object with the same fields: title, company, place, remote, tags and the full text. The cards are drawn from the list, and nobody types a card by hand."},
+    {"why": "To add a job, you add one object. The page, the search and the filter all pick it up."}]},
+   {"t": "Search and filter", "b": [
+    {"p": "The page remembers two things: the words you typed and the tick box. Each time one changes, it goes through the full list again and keeps the jobs that match both."},
+    {"why": "It always starts from the full list. If it filtered the last result, deleting a letter would not bring jobs back."}]},
+   {"t": "The job page", "b": [
+    {"p": "Each job has its own address. Copy the address while a job is open, paste it in a new tab, and the same job opens."}]},
+   {"t": "Saved jobs", "b": [
+    {"p": "The page keeps the saved names in <b>localStorage</b>, a small notebook inside your browser. It stays there when you close the page. It does not follow you to another phone."}]},
+   {"t": "When things go wrong", "b": [
+    {"table": [["What happened", "What the page says"], ["Still loading", "Loading jobs…"], ["Nothing matches", "No jobs match your search, with a button that clears it"], ["The internet failed", "We could not load the jobs, with a button to try again"], ["Nothing saved yet", "You have not saved a job yet"]]},
+    {"why": "Beginners build the happy path only. These four messages make it feel like a real product."}]}
+  ]
+ }
+}

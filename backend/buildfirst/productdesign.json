@@ -1,0 +1,58 @@
+{
+ "course": "Product Designer (UI/UX)", "slug": "product-designer",
+ "thing": "finished money app", "weeks": 10,
+ "lead": "You start with the end. NaijaPay is a practice app for people who are afraid of sending money to the wrong person. Use the finished prototype and read the case study behind it. Then make each part yourself, join them, and finish with a case study that shows how you think.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished app",
+ "need": "A phone is enough for modules 0 to 4. Use a laptop for the Figma modules, 5 to 8. Figma has a free plan.",
+ "tourIntro": "This is the app and the case study you will build. The app, the people and the test results are made up for practice, and no real money moves.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished app</a>. Send ₦5,000 to Amara. Count your taps.",
+  "Do it again and stop at the check screen. What is the biggest thing on it? Why?",
+  "Try to send ₦900,000, which is more than the balance. Read what the app says, and where it says it.",
+  "Read the case study under the app. Find the interview line that explains the big name on the check screen.",
+  "Draw your parts map on paper: the problem, the research, the flow, the grey screens, the look, the components, the prototype, the test. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You used the finished app and drew a map of its parts", "change": "Find one thing in the app you would improve. Write down why.", "read": [0]},
+  {"t": "Your first screen today", "done": "You drew the check screen on paper, and a friend could point to what it is for", "change": "Draw it again with half the words.", "read": [3]},
+  {"t": "The problem", "done": "One How Might We sentence names a person, a goal and what stops them", "change": "Write it for an older person who shares a phone.", "read": [1]},
+  {"t": "The research", "done": "Three short interviews, five quotes, one persona and one journey map", "change": "Remove everything in the persona that no interview supports.", "read": [2]},
+  {"t": "The flow and the grey screens", "done": "A flow from Home to Sent, and one grey wireframe for each step", "change": "Remove one step. What did you lose?", "read": [3]},
+  {"join": 1, "t": "The paper test", "done": "Someone sends money by tapping your paper screens, and you write down where they stopped", "change": "Fix the screen where they stopped. Test it again with another person.", "read": [2, 3]},
+  {"t": "The look", "done": "The check screen in Figma with your colours, type sizes and spacing", "change": "Make it work in dark mode.", "read": [4, 5]},
+  {"t": "The components", "done": "Buttons, inputs, person rows and messages are Figma components with variants", "change": "Change the main colour once and watch every screen follow.", "read": [5, 6]},
+  {"join": 2, "t": "All the screens", "done": "Every screen in your flow is made from your components, with error and empty screens too", "change": "Give a name 32 letters long to the person receiving the money. What breaks?", "read": [4, 5, 6]},
+  {"t": "The prototype", "done": "A person can send money in your Figma prototype without help from you", "change": "Remove one animation. Is it better?", "read": [7]},
+  {"t": "The test", "done": "Three to five people try it, and you list the problems from worst to smallest", "change": "Fix the worst one and test that screen again.", "read": [8]},
+  {"join": 3, "t": "The case study", "done": "Problem, research, decisions, prototype and test are told as one story that opens from a link", "change": "Someone has one minute. Which three pictures tell the story alone?", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second case study for a different problem", "change": "Present it in five minutes and answer every ‘why?’", "read": [9], "ideas": "Booking a clinic visit, giving in church, ordering lunch, or renting a room. Start from someone who has the problem, and ask before you quote them."}
+ ],
+ "pace": [[0, 1, 2], [3], [4], [5], [6], [7], [8], [9], [10], [11, 12]],
+ "kit": {
+  "title": "NaijaPay",
+  "brief": "Use the app first, then read how it came to look this way. No real money moves. Any four numbers work as the PIN.",
+  "parts": [
+   {"t": "The problem", "b": [
+    {"page": "<p><b>How might we</b> make sending money feel as safe as handing cash to family, for a busy trader who is afraid of sending it to the wrong person?</p>"},
+    {"why": "It names a person, a goal and a fear. It does not name a screen or a button, so many answers are still possible."}]},
+   {"t": "The research", "b": [
+    {"p": "Three practice interviews, 15 minutes each."},
+    {"table": [["Who", "What they said", "What it told us"], ["Amara, 34, trader", "‘I read the number three times. My hand still shakes.’", "A number does not make her feel sure"], ["Tunde, 27, rider", "‘If it says pending, I call the person.’", "People need a clear ending"], ["Mrs Cole, 58, retired teacher", "‘My daughter does it for me. I am afraid of it.’", "One question on each screen"]]},
+    {"why": "Each row ends with something the design must do. A quote that changes nothing does not need to be here."}]},
+   {"t": "The flow", "b": [
+    {"ol": ["Home: see the balance and tap Send money.", "Who: choose a person from the last few.", "How much: type the amount.", "Check: read the name, the amount and the fee.", "PIN: four numbers.", "Sent: the name, the amount and what happens next."]},
+    {"p": "The check screen comes before the PIN. After the PIN, it would be too late to feel safe."}]},
+   {"t": "The look", "b": [
+    {"table": [["Choice", "Reason"], ["The name is the biggest thing on the check screen", "The fear is the wrong person, more than the wrong amount"], ["The first letter sits in a circle beside each name", "It is quicker to recognise a person than a number"], ["One filled button on each screen", "Nobody has to wonder what comes next"], ["Errors sit under the box they are about", "The eye is already there"]]}]},
+   {"t": "The components", "b": [
+    {"table": [["Component", "Versions", "Use it when"], ["Button", "Main, quiet, off", "Main: once on each screen"], ["Person row", "Normal, chosen", "Anywhere you choose who"], ["Money box", "Empty, filled, error", "Anywhere you type an amount"], ["Message", "Good, problem", "After something has happened"]]},
+    {"why": "Four components make all six screens. A developer builds each one once."}]},
+   {"t": "The test", "b": [
+    {"table": [["What we saw", "People", "What we changed"], ["Did not notice the name before the PIN", "3 of 5", "Made the name bigger and put the circle above it"], ["Asked if the money had gone", "2 of 5", "Sent screen now says ‘Amara has it now’"], ["Looked for the fee", "1 of 5", "Put the fee under the amount"]]},
+    {"p": "In the second round, all five people read the name aloud before they went on. These are practice results."},
+    {"why": "The worst problem was fixed first and tested again. This is the part that shows a hiring manager how you work."}]},
+   {"t": "What I would do next", "b": [
+    {"ul": ["Test with people who share one phone.", "Design what happens when the network fails after the PIN.", "Ask whether a photo helps more than a letter in a circle."]}]}
+  ]
+ }
+}

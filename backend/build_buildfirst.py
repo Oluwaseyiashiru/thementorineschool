@@ -1,6 +1,7 @@
 """python3 backend/build_buildfirst.py     Writes the Build First page of every course in backend/buildfirst/<folder>.json
 to training/<folder>/buildfirst.html, and puts a card linking to it on training/<folder>/index.html.
-The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
+A course with a "kit" also gets its finished sample, training/<folder>/sample-kit.html, with backend/buildfirst/<folder>.demo.html
+at the top when that file exists. The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
 import glob, json, os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = f'{R}/training'
 base = open(f'{T}/fullstack/buildfirst.html').read(); head = base[:base.index('<main')]
@@ -8,8 +9,8 @@ ico = lambda n: f'<span class="bf-ico" aria-hidden="true"><svg><use href="#i-{n}
 
 def page(folder, c):
     M = c['modules']; n = sum('join' not in m for m in M); joins = len(M) - n; name = c['course']
-    # Every module must be in the pace once and in order, and every lesson link must open a real page.
-    assert [i for w in c['pace'] for i in w] == list(range(len(M))) and len(c['pace']) == c['weeks'], folder
+    # Every module must be in the pace, in order (a long one may repeat in the next week), and every lesson link must open a real page.
+    assert list(dict.fromkeys(i for w in c['pace'] for i in w)) == list(range(len(M))) and len(c['pace']) == c['weeks'], folder
     for p in [f'part{r}.html' for m in M for r in m['read']] + [c['sample']]: assert os.path.exists(f'{T}/{folder}/{p}'), (folder, p)
     num = 0; mods = []; label = []
     for i, m in enumerate(M):
@@ -68,8 +69,59 @@ def page(folder, c):
 </html>
 '''
 
+def block(b):
+    (k, v), = b.items()
+    if k in ('p', 'h'): return f'<{"h4" if k == "h" else "p"}>{v}</{"h4" if k == "h" else "p"}>'
+    if k in ('ul', 'ol'): return f'<{k}>' + ''.join(f'<li>{x}</li>' for x in v) + f'</{k}>'
+    if k == 'chat': return '<div class="k-chat">' + ''.join(f'<p{" class=me" if me else ""}><b>{who}</b>{text}</p>' for who, text, me in v) + '</div>'
+    if k == 'page': return f'<div class="k-page">{v}</div>'
+    if k == 'why': return f'<details><summary>Why it works</summary><p>{v}</p></details>'
+    assert k == 'table', k; H, *rows = v; assert all(len(r) == len(H) for r in rows), rows
+    # On a phone each row becomes a small card, so every cell carries its column name.
+    return '<table class="k-t"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in H) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td data-l="{h}">{x}</td>' for h, x in zip(H, r)) + '</tr>' for r in rows) + '</tbody></table>'
+
+KIT_CSS = '''<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\\2212"}
+</style>'''
+
+def kit(folder, c):
+    K = c['kit']; h = head[:head.index('</head>')]; name = c['course']; d = f'{R}/backend/buildfirst/{folder}.demo.html'
+    h = re.sub(r'<title>.*?</title>', f'<title>{K["title"]}: the finished project · The Mentorine School</title>', h)
+    h = re.sub(r'(<meta name="description" content=")[^"]*', rf'\g<1>{K["title"]}: the finished practice project for {name}.', h)
+    jump = ''.join(f'<li><a class="bf-chip" href="#p{i}">{i}. {p["t"]}</a></li>' for i, p in enumerate(K['parts'], 1))
+    parts = ''.join(f'<section class="bf-card k-part" id="p{i}"><div class="bf-step-label">Part {i} of {len(K["parts"])}</div><h3>{p["t"]}</h3>{"".join(map(block, p["b"]))}</section>' for i, p in enumerate(K['parts'], 1))
+    demo = open(d).read() if os.path.exists(d) else ''
+    return h + KIT_CSS + f'''
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>{K['title']}</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">{K['brief']}</p>
+{demo}
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem">{jump}</ul>
+  {parts}
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={{course:"{c['slug']}",home:"../../"}};</script>
+<script src="../../assets/gate.js"></script>
+</body>
+</html>
+'''
+
 for f in sorted(glob.glob(f'{R}/backend/buildfirst/*.json')):
-    folder = os.path.basename(f)[:-5]; c = json.load(open(f)); open(f'{T}/{folder}/buildfirst.html', 'w').write(page(folder, c))
+    folder = os.path.basename(f)[:-5]; c = json.load(open(f))
+    if 'kit' in c: open(f'{T}/{folder}/sample-kit.html', 'w').write(kit(folder, c))
+    open(f'{T}/{folder}/buildfirst.html', 'w').write(page(folder, c))
     p = f'{T}/{folder}/index.html'; s = re.sub(r'<!--BF-->.*?<!--/BF-->\n', '', open(p).read(), flags=re.S); at = '    <div class="stat-strip"'
     assert s.count(at) == 1, p
     card = f'''<!--BF--><a class="part-card" href="./buildfirst.html" style="display:block;margin:0 0 1.6rem;border-color:var(--accent)"><div class="pc-kicker">BUILD FIRST</div><h3>See the {c['thing']}, then build it yourself</h3><p>A guided path through these lessons. Use the finished project on day one, then make it one part at a time.</p></a><!--/BF-->\n'''

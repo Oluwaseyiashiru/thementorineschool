@@ -1,0 +1,48 @@
+  <style>
+  .jb{padding:1.2rem;margin-bottom:1.6rem;max-width:none}.jb-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-bottom:.8rem}
+  .jb input[type=search]{flex:1 1 220px;min-width:0;min-height:48px;padding:0 1rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:400 1rem 'DM Sans',sans-serif}
+  .jb label{display:flex;gap:.5rem;align-items:center;min-height:44px;color:var(--ink);font-size:.95rem}.jb input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+  .jb-list{display:grid;gap:.8rem}@media(min-width:760px){.jb-list{grid-template-columns:1fr 1fr}}
+  .jb-job{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:var(--paper)}.jb-job p{margin:.2rem 0 .6rem!important}.jb-tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:.15rem .6rem;margin:0 .3rem .4rem 0;color:var(--ink-soft)}.jb-tag.r{border-color:var(--accent);color:var(--bf-link)}
+  .jb button{min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .93rem 'DM Sans',sans-serif;cursor:pointer}.jb button[aria-pressed=true]{background:var(--bf-green-wash);border-color:var(--accent)}
+  .jb-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.jb-acts a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;margin-right:.6rem}
+  </style>
+  <section class="bf-card jb" aria-label="The job board">
+    <div class="jb-bar"><h2 style="flex:1 1 auto;font-size:1.5rem">Remote-friendly jobs</h2><a class="bf-link-arrow" href="#/">All jobs</a><a class="bf-link-arrow" href="#/saved"><span>Saved (<span id="jbN">0</span>)</span></a></div>
+    <div class="jb-bar" id="jbForm"><input type="search" id="jbQ" aria-label="Search jobs" placeholder="Search jobs, skills or places"><label><input type="checkbox" id="jbR"> Remote only</label></div>
+    <div id="jb" aria-live="polite"></div>
+    <p style="margin-top:1rem"><button id="jbFail">Pretend the internet failed</button></p>
+  </section>
+  <script>
+  (function(){
+  var JOBS=[
+   ["Front-End Developer","Kola Labs","Lagos",1,["React","CSS"],"You will build the screens our customers use every day. You will work with one designer and two back-end developers.","Two projects we can open. Comfortable with React. Kind in code reviews."],
+   ["Junior Web Developer","Blue Door Studio","Ibadan",0,["HTML","JavaScript"],"You will turn finished designs into web pages for small businesses, and keep them working.","HTML, CSS and JavaScript. One live page. Ready to learn."],
+   ["UI Designer","Palm Pay Tools","Anywhere",1,["Figma","Design"],"You will design forms, tables and empty screens for a payments product.","A portfolio with two case studies. Good at asking why."],
+   ["Support Engineer","Northstar Cloud","Accra",1,["Support","JavaScript"],"You will help customers find out why something broke, and write clear reports for our developers.","Patient writing. Able to read an error message without fear."],
+   ["Email Developer","Letterbox","Anywhere",1,["HTML","CSS"],"You will build emails that look right on old phones and new ones.","Careful HTML. Likes testing."],
+   ["Web Content Editor","City Library Project","Abuja",0,["Writing","HTML"],"You will edit pages, fix links and make long texts easy to read.","Clear English. Basic HTML."]
+  ].map(function(j){return{id:j[0].toLowerCase().replace(/[^a-z]+/g,"-"),t:j[0],c:j[1],p:j[2],r:!!j[3],tags:j[4],about:j[5],need:j[6]}});
+  var $=function(i){return document.getElementById(i)},box=$("jb"),KEY="ms_sample_jobs",fail=false,ready=false;
+  var saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  function el(t,o,kids){var e=document.createElement(t);for(var k in o||{})k==="text"?e.textContent=o[k]:k==="on"?e.onclick=o[k]:e.setAttribute(k,o[k]);(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+  function say(text,btn,fn){box.appendChild(el("p",{text:text}));if(btn){box.appendChild(el("button",{text:btn,on:fn})).style.marginTop=".7rem"}}
+  function saveBtn(j){var b=el("button",{});function p(){var s=saved.indexOf(j.id)>=0;b.textContent=s?"Saved":"Save job";b.setAttribute("aria-pressed",s)}
+    b.onclick=function(){var i=saved.indexOf(j.id);i<0?saved.push(j.id):saved.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}p();$("jbN").textContent=saved.length;if(location.hash==="#/saved")draw()};p();return b}
+  function tags(j){return el("div",{},(j.r?[el("span",{"class":"jb-tag r",text:"Remote"})]:[]).concat(j.tags.map(function(t){return el("span",{"class":"jb-tag",text:t})})))}
+  function list(L){box.appendChild(el("div",{"class":"jb-list"},L.map(function(j){return el("article",{"class":"jb-job"},[el("h3",{text:j.t}),el("p",{text:j.c+", "+j.p}),tags(j),el("div",{"class":"jb-acts"},[el("a",{href:"#/job/"+j.id,text:"See the job","aria-label":"See the job: "+j.t}),saveBtn(j)])])})))}
+  function draw(){
+    var h=location.hash,one=h.indexOf("#/job/")===0,sv=h==="#/saved";box.textContent="";$("jbN").textContent=saved.length;$("jbForm").hidden=one||sv;$("jbForm").style.display=one||sv?"none":"";
+    if(fail)return say("We could not load the jobs. Check your internet and try again.","Try again",function(){fail=false;load()});
+    if(!ready)return say("Loading jobs…");
+    if(one){var j=JOBS.filter(function(x){return x.id===h.slice(6)})[0];if(!j)return say("That job is not here any more.","See all jobs",function(){location.hash="#/"});
+      return [el("h3",{text:j.t}),el("p",{text:j.c+", "+j.p}),tags(j),el("p",{text:j.about}),el("p",{text:"What they ask for: "+j.need}),el("div",{"class":"jb-acts"},[saveBtn(j),el("a",{href:"#/",text:"Back to all jobs"})])].forEach(function(e){e.style.marginTop=".7rem";box.appendChild(e)})}
+    if(sv){var S=JOBS.filter(function(x){return saved.indexOf(x.id)>=0});return S.length?list(S):say("You have not saved a job yet.","See all jobs",function(){location.hash="#/"})}
+    var q=$("jbQ").value.trim().toLowerCase(),L=JOBS.filter(function(x){return(!$("jbR").checked||x.r)&&(x.t+" "+x.c+" "+x.p+" "+x.tags.join(" ")).toLowerCase().indexOf(q)>=0});
+    if(!L.length)return say("No jobs match your search.","Clear the search",function(){$("jbQ").value="";$("jbR").checked=false;draw()});
+    var n=el("p",{text:L.length+(L.length===1?" job found":" jobs found")});n.style.marginBottom=".7rem";box.appendChild(n);list(L)}
+  function load(){ready=false;draw();setTimeout(function(){ready=true;draw()},500)}
+  $("jbQ").oninput=draw;$("jbR").onchange=draw;$("jbFail").onclick=function(){fail=true;draw()};
+  addEventListener("hashchange",function(){if(!location.hash||location.hash.indexOf("#/")===0)draw()});load();
+  })();
+  </script>

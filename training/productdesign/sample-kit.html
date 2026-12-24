@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaijaPay: the finished project · The Mentorine School</title>
+<meta name="description" content="NaijaPay: the finished practice project for Product Designer (UI/UX).">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>NaijaPay</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Use the app first, then read how it came to look this way. No real money moves. Any four numbers work as the PIN.</p>
+  <style>
+  .np{width:min(100%,360px);min-height:560px;margin:0 auto 1.8rem;border:8px solid var(--ink);border-radius:34px;background:var(--paper);padding:1.4rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+  .bf .np p{margin:0}.np h2{font-size:1.5rem!important}.np button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 1rem 'DM Sans',sans-serif;cursor:pointer;padding:.5rem 1rem}
+  .np .main{background:var(--bf-link);border-color:var(--bf-link);color:#fff;margin-top:auto}html[data-theme=night] .np .main{color:#0F1A13}.np .main[disabled]{opacity:.45;cursor:default}
+  .np .who{display:flex;align-items:center;gap:.8rem;text-align:left;width:100%}.np .who small{display:block;color:var(--ink-soft);font-weight:400}
+  .np .av{width:42px;height:42px;border-radius:50%;background:var(--navy-wash);color:var(--navy);display:grid;place-items:center;font:500 1.1rem 'Fraunces',serif;flex:none}.np .big{width:84px;height:84px;font-size:2.2rem;margin:.6rem auto 0}
+  .np .nm{font:500 2rem/1.15 'Fraunces',serif;color:var(--ink);text-align:center}.np .bal{font:500 2rem 'DM Sans',sans-serif;color:var(--ink)}
+  .np input{width:100%;min-height:60px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 1.6rem 'DM Sans',sans-serif;padding:0 1rem}.np input[aria-invalid=true]{border-color:#C0392B}
+  .bf .np .err{color:#B3261E;font-size:.93rem;min-height:1.4em}html[data-theme=night] .np .err{color:#FF9B90}.np .back{align-self:flex-start;border:0;background:none;padding:0;color:var(--bf-link);min-height:44px}.np .row{display:flex;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:.7rem;color:var(--ink)}
+  </style>
+  <section class="np" id="np" aria-label="NaijaPay practice app" aria-live="polite"></section>
+  <script>
+  (function(){
+  var box=document.getElementById("np"),bal=84500,fee=10,who=null,amt=0,P=[["Amara Obi","Last sent on Friday"],["Tunde Bello","Last sent on Monday"],["Mrs Cole","New"]],n=function(x){return "₦"+x.toLocaleString("en-NG")};
+  function el(t,o,to){var e=document.createElement(t);for(var k in o||{})k==="text"?e.textContent=o[k]:k==="on"?e.onclick=o[k]:e.setAttribute(k,o[k]);(to||box).appendChild(e);return e}
+  function start(back){box.textContent="";if(back)el("button",{"class":"back",text:"← Back",on:back})}
+  function focus(e){e.focus({preventScroll:true})}
+  function home(){start();el("p",{text:"Your balance"});el("p",{"class":"bal",text:n(bal)});el("p",{text:"Practice app. No real money moves."});focusable(el("button",{"class":"main",text:"Send money",on:people}))}
+  var first=true;function focusable(e){if(!first)focus(e);first=false}
+  function people(){start(home);el("h2",{text:"Who are you sending to?"});P.forEach(function(p,i){var b=el("button",{"class":"who",on:function(){who=p;amt=0;money()}});el("span",{"class":"av","aria-hidden":"true",text:p[0].replace("Mrs ","")[0]},b);var s=el("span",{},b);s.textContent=p[0];el("small",{text:p[1]},s);if(!i)focus(b)})}
+  function money(){start(people);el("h2",{text:"How much for "+who[0]+"?"});var i=el("input",{inputmode:"numeric","aria-label":"Amount in naira",placeholder:"₦0","aria-describedby":"npE"}),e=el("p",{"class":"err",id:"npE"});el("p",{text:"You have "+n(bal)+"."});
+    var b=el("button",{"class":"main",text:"Next",on:check});if(amt)i.value=n(amt);function v(){amt=+i.value.replace(/\D/g,"").slice(0,9);i.value=amt?n(amt):"";var bad=amt+fee>bal;e.textContent=bad?"You can send up to "+n(bal-fee)+" today, after the "+n(fee)+" fee.":"";i.setAttribute("aria-invalid",bad);b.disabled=!amt||bad}i.oninput=v;v();i.onkeydown=function(k){if(k.key==="Enter"&&!b.disabled)check()};focus(i)}
+  function check(){start(money);el("p",{text:"Check the person",style:"text-align:center"});el("span",{"class":"av big","aria-hidden":"true",text:who[0].replace("Mrs ","")[0]});el("p",{"class":"nm",text:who[0]});var a=el("div",{"class":"row"});el("span",{text:"They get"},a);el("b",{text:n(amt)},a);a=el("div",{"class":"row"});el("span",{text:"Fee"},a);el("b",{text:n(fee)},a);focus(el("button",{"class":"main",text:"Yes, this is "+who[0],on:pin}));el("button",{text:"No, change the person",on:people})}
+  function pin(){start(check);el("h2",{text:"Your PIN"});el("p",{text:"Any four numbers work in this practice app."});var i=el("input",{type:"password",inputmode:"numeric",maxlength:4,autocomplete:"off","aria-label":"Four-number PIN"}),b=el("button",{"class":"main",text:"Send "+n(amt),on:done});b.disabled=true;i.oninput=function(){i.value=i.value.replace(/\D/g,"");b.disabled=i.value.length<4};focus(i)}
+  function done(){bal-=amt+fee;start();el("span",{"class":"av big","aria-hidden":"true",text:"✓"});el("p",{"class":"nm",text:"Sent"});el("p",{text:who[0]+" has it now: "+n(amt)+".",style:"text-align:center"});focus(el("button",{"class":"main",text:"Done",on:home}));el("button",{text:"Send to someone else",on:people})}
+  home();
+  })();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The problem</a></li><li><a class="bf-chip" href="#p2">2. The research</a></li><li><a class="bf-chip" href="#p3">3. The flow</a></li><li><a class="bf-chip" href="#p4">4. The look</a></li><li><a class="bf-chip" href="#p5">5. The components</a></li><li><a class="bf-chip" href="#p6">6. The test</a></li><li><a class="bf-chip" href="#p7">7. What I would do next</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 7</div><h3>The problem</h3><div class="k-page"><p><b>How might we</b> make sending money feel as safe as handing cash to family, for a busy trader who is afraid of sending it to the wrong person?</p></div><details><summary>Why it works</summary><p>It names a person, a goal and a fear. It does not name a screen or a button, so many answers are still possible.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 7</div><h3>The research</h3><p>Three practice interviews, 15 minutes each.</p><table class="k-t"><thead><tr><th scope="col">Who</th><th scope="col">What they said</th><th scope="col">What it told us</th></tr></thead><tbody><tr><td data-l="Who">Amara, 34, trader</td><td data-l="What they said">‘I read the number three times. My hand still shakes.’</td><td data-l="What it told us">A number does not make her feel sure</td></tr><tr><td data-l="Who">Tunde, 27, rider</td><td data-l="What they said">‘If it says pending, I call the person.’</td><td data-l="What it told us">People need a clear ending</td></tr><tr><td data-l="Who">Mrs Cole, 58, retired teacher</td><td data-l="What they said">‘My daughter does it for me. I am afraid of it.’</td><td data-l="What it told us">One question on each screen</td></tr></tbody></table><details><summary>Why it works</summary><p>Each row ends with something the design must do. A quote that changes nothing does not need to be here.</p></details></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 7</div><h3>The flow</h3><ol><li>Home: see the balance and tap Send money.</li><li>Who: choose a person from the last few.</li><li>How much: type the amount.</li><li>Check: read the name, the amount and the fee.</li><li>PIN: four numbers.</li><li>Sent: the name, the amount and what happens next.</li></ol><p>The check screen comes before the PIN. After the PIN, it would be too late to feel safe.</p></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 7</div><h3>The look</h3><table class="k-t"><thead><tr><th scope="col">Choice</th><th scope="col">Reason</th></tr></thead><tbody><tr><td data-l="Choice">The name is the biggest thing on the check screen</td><td data-l="Reason">The fear is the wrong person, more than the wrong amount</td></tr><tr><td data-l="Choice">The first letter sits in a circle beside each name</td><td data-l="Reason">It is quicker to recognise a person than a number</td></tr><tr><td data-l="Choice">One filled button on each screen</td><td data-l="Reason">Nobody has to wonder what comes next</td></tr><tr><td data-l="Choice">Errors sit under the box they are about</td><td data-l="Reason">The eye is already there</td></tr></tbody></table></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 7</div><h3>The components</h3><table class="k-t"><thead><tr><th scope="col">Component</th><th scope="col">Versions</th><th scope="col">Use it when</th></tr></thead><tbody><tr><td data-l="Component">Button</td><td data-l="Versions">Main, quiet, off</td><td data-l="Use it when">Main: once on each screen</td></tr><tr><td data-l="Component">Person row</td><td data-l="Versions">Normal, chosen</td><td data-l="Use it when">Anywhere you choose who</td></tr><tr><td data-l="Component">Money box</td><td data-l="Versions">Empty, filled, error</td><td data-l="Use it when">Anywhere you type an amount</td></tr><tr><td data-l="Component">Message</td><td data-l="Versions">Good, problem</td><td data-l="Use it when">After something has happened</td></tr></tbody></table><details><summary>Why it works</summary><p>Four components make all six screens. A developer builds each one once.</p></details></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 7</div><h3>The test</h3><table class="k-t"><thead><tr><th scope="col">What we saw</th><th scope="col">People</th><th scope="col">What we changed</th></tr></thead><tbody><tr><td data-l="What we saw">Did not notice the name before the PIN</td><td data-l="People">3 of 5</td><td data-l="What we changed">Made the name bigger and put the circle above it</td></tr><tr><td data-l="What we saw">Asked if the money had gone</td><td data-l="People">2 of 5</td><td data-l="What we changed">Sent screen now says ‘Amara has it now’</td></tr><tr><td data-l="What we saw">Looked for the fee</td><td data-l="People">1 of 5</td><td data-l="What we changed">Put the fee under the amount</td></tr></tbody></table><p>In the second round, all five people read the name aloud before they went on. These are practice results.</p><details><summary>Why it works</summary><p>The worst problem was fixed first and tested again. This is the part that shows a hiring manager how you work.</p></details></section><section class="bf-card k-part" id="p7"><div class="bf-step-label">Part 7 of 7</div><h3>What I would do next</h3><ul><li>Test with people who share one phone.</li><li>Design what happens when the network fails after the PIN.</li><li>Ask whether a photo helps more than a letter in a circle.</li></ul></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"product-designer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The job board: the finished project · The Mentorine School</title>
+<meta name="description" content="The job board: the finished practice project for Front-End Web Developer.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The job board</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Search it, filter it, open a job and save it. Everything here works on your phone or laptop.</p>
+  <style>
+  .jb{padding:1.2rem;margin-bottom:1.6rem;max-width:none}.jb-bar{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-bottom:.8rem}
+  .jb input[type=search]{flex:1 1 220px;min-width:0;min-height:48px;padding:0 1rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:400 1rem 'DM Sans',sans-serif}
+  .jb label{display:flex;gap:.5rem;align-items:center;min-height:44px;color:var(--ink);font-size:.95rem}.jb input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+  .jb-list{display:grid;gap:.8rem}@media(min-width:760px){.jb-list{grid-template-columns:1fr 1fr}}
+  .jb-job{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:var(--paper)}.jb-job p{margin:.2rem 0 .6rem!important}.jb-tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:.15rem .6rem;margin:0 .3rem .4rem 0;color:var(--ink-soft)}.jb-tag.r{border-color:var(--accent);color:var(--bf-link)}
+  .jb button{min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .93rem 'DM Sans',sans-serif;cursor:pointer}.jb button[aria-pressed=true]{background:var(--bf-green-wash);border-color:var(--accent)}
+  .jb-acts{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.jb-acts a{min-height:44px;display:inline-flex;align-items:center;font-weight:500;margin-right:.6rem}
+  </style>
+  <section class="bf-card jb" aria-label="The job board">
+    <div class="jb-bar"><h2 style="flex:1 1 auto;font-size:1.5rem">Remote-friendly jobs</h2><a class="bf-link-arrow" href="#/">All jobs</a><a class="bf-link-arrow" href="#/saved"><span>Saved (<span id="jbN">0</span>)</span></a></div>
+    <div class="jb-bar" id="jbForm"><input type="search" id="jbQ" aria-label="Search jobs" placeholder="Search jobs, skills or places"><label><input type="checkbox" id="jbR"> Remote only</label></div>
+    <div id="jb" aria-live="polite"></div>
+    <p style="margin-top:1rem"><button id="jbFail">Pretend the internet failed</button></p>
+  </section>
+  <script>
+  (function(){
+  var JOBS=[
+   ["Front-End Developer","Kola Labs","Lagos",1,["React","CSS"],"You will build the screens our customers use every day. You will work with one designer and two back-end developers.","Two projects we can open. Comfortable with React. Kind in code reviews."],
+   ["Junior Web Developer","Blue Door Studio","Ibadan",0,["HTML","JavaScript"],"You will turn finished designs into web pages for small businesses, and keep them working.","HTML, CSS and JavaScript. One live page. Ready to learn."],
+   ["UI Designer","Palm Pay Tools","Anywhere",1,["Figma","Design"],"You will design forms, tables and empty screens for a payments product.","A portfolio with two case studies. Good at asking why."],
+   ["Support Engineer","Northstar Cloud","Accra",1,["Support","JavaScript"],"You will help customers find out why something broke, and write clear reports for our developers.","Patient writing. Able to read an error message without fear."],
+   ["Email Developer","Letterbox","Anywhere",1,["HTML","CSS"],"You will build emails that look right on old phones and new ones.","Careful HTML. Likes testing."],
+   ["Web Content Editor","City Library Project","Abuja",0,["Writing","HTML"],"You will edit pages, fix links and make long texts easy to read.","Clear English. Basic HTML."]
+  ].map(function(j){return{id:j[0].toLowerCase().replace(/[^a-z]+/g,"-"),t:j[0],c:j[1],p:j[2],r:!!j[3],tags:j[4],about:j[5],need:j[6]}});
+  var $=function(i){return document.getElementById(i)},box=$("jb"),KEY="ms_sample_jobs",fail=false,ready=false;
+  var saved=[];try{saved=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+  function el(t,o,kids){var e=document.createElement(t);for(var k in o||{})k==="text"?e.textContent=o[k]:k==="on"?e.onclick=o[k]:e.setAttribute(k,o[k]);(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+  function say(text,btn,fn){box.appendChild(el("p",{text:text}));if(btn){box.appendChild(el("button",{text:btn,on:fn})).style.marginTop=".7rem"}}
+  function saveBtn(j){var b=el("button",{});function p(){var s=saved.indexOf(j.id)>=0;b.textContent=s?"Saved":"Save job";b.setAttribute("aria-pressed",s)}
+    b.onclick=function(){var i=saved.indexOf(j.id);i<0?saved.push(j.id):saved.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}p();$("jbN").textContent=saved.length;if(location.hash==="#/saved")draw()};p();return b}
+  function tags(j){return el("div",{},(j.r?[el("span",{"class":"jb-tag r",text:"Remote"})]:[]).concat(j.tags.map(function(t){return el("span",{"class":"jb-tag",text:t})})))}
+  function list(L){box.appendChild(el("div",{"class":"jb-list"},L.map(function(j){return el("article",{"class":"jb-job"},[el("h3",{text:j.t}),el("p",{text:j.c+", "+j.p}),tags(j),el("div",{"class":"jb-acts"},[el("a",{href:"#/job/"+j.id,text:"See the job","aria-label":"See the job: "+j.t}),saveBtn(j)])])})))}
+  function draw(){
+    var h=location.hash,one=h.indexOf("#/job/")===0,sv=h==="#/saved";box.textContent="";$("jbN").textContent=saved.length;$("jbForm").hidden=one||sv;$("jbForm").style.display=one||sv?"none":"";
+    if(fail)return say("We could not load the jobs. Check your internet and try again.","Try again",function(){fail=false;load()});
+    if(!ready)return say("Loading jobs…");
+    if(one){var j=JOBS.filter(function(x){return x.id===h.slice(6)})[0];if(!j)return say("That job is not here any more.","See all jobs",function(){location.hash="#/"});
+      return [el("h3",{text:j.t}),el("p",{text:j.c+", "+j.p}),tags(j),el("p",{text:j.about}),el("p",{text:"What they ask for: "+j.need}),el("div",{"class":"jb-acts"},[saveBtn(j),el("a",{href:"#/",text:"Back to all jobs"})])].forEach(function(e){e.style.marginTop=".7rem";box.appendChild(e)})}
+    if(sv){var S=JOBS.filter(function(x){return saved.indexOf(x.id)>=0});return S.length?list(S):say("You have not saved a job yet.","See all jobs",function(){location.hash="#/"})}
+    var q=$("jbQ").value.trim().toLowerCase(),L=JOBS.filter(function(x){return(!$("jbR").checked||x.r)&&(x.t+" "+x.c+" "+x.p+" "+x.tags.join(" ")).toLowerCase().indexOf(q)>=0});
+    if(!L.length)return say("No jobs match your search.","Clear the search",function(){$("jbQ").value="";$("jbR").checked=false;draw()});
+    var n=el("p",{text:L.length+(L.length===1?" job found":" jobs found")});n.style.marginBottom=".7rem";box.appendChild(n);list(L)}
+  function load(){ready=false;draw();setTimeout(function(){ready=true;draw()},500)}
+  $("jbQ").oninput=draw;$("jbR").onchange=draw;$("jbFail").onclick=function(){fail=true;draw()};
+  addEventListener("hashchange",function(){if(!location.hash||location.hash.indexOf("#/")===0)draw()});load();
+  })();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The page</a></li><li><a class="bf-chip" href="#p2">2. The style</a></li><li><a class="bf-chip" href="#p3">3. The data</a></li><li><a class="bf-chip" href="#p4">4. Search and filter</a></li><li><a class="bf-chip" href="#p5">5. The job page</a></li><li><a class="bf-chip" href="#p6">6. Saved jobs</a></li><li><a class="bf-chip" href="#p7">7. When things go wrong</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 7</div><h3>The page</h3><p>One heading, one search form, one list. Each job is an <b>article</b> with its own heading, so a screen reader can jump from job to job.</p><details><summary>Why it works</summary><p>The HTML makes sense before any style is added. That also helps search engines and people who use a keyboard.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 7</div><h3>The style</h3><p>The cards sit in a CSS grid: one column on a phone, two when there is room. Buttons are at least 44 pixels tall, because thumbs are not mouse pointers.</p></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 7</div><h3>The data</h3><p>Every job is one object with the same fields: title, company, place, remote, tags and the full text. The cards are drawn from the list, and nobody types a card by hand.</p><details><summary>Why it works</summary><p>To add a job, you add one object. The page, the search and the filter all pick it up.</p></details></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 7</div><h3>Search and filter</h3><p>The page remembers two things: the words you typed and the tick box. Each time one changes, it goes through the full list again and keeps the jobs that match both.</p><details><summary>Why it works</summary><p>It always starts from the full list. If it filtered the last result, deleting a letter would not bring jobs back.</p></details></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 7</div><h3>The job page</h3><p>Each job has its own address. Copy the address while a job is open, paste it in a new tab, and the same job opens.</p></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 7</div><h3>Saved jobs</h3><p>The page keeps the saved names in <b>localStorage</b>, a small notebook inside your browser. It stays there when you close the page. It does not follow you to another phone.</p></section><section class="bf-card k-part" id="p7"><div class="bf-step-label">Part 7 of 7</div><h3>When things go wrong</h3><table class="k-t"><thead><tr><th scope="col">What happened</th><th scope="col">What the page says</th></tr></thead><tbody><tr><td data-l="What happened">Still loading</td><td data-l="What the page says">Loading jobs…</td></tr><tr><td data-l="What happened">Nothing matches</td><td data-l="What the page says">No jobs match your search, with a button that clears it</td></tr><tr><td data-l="What happened">The internet failed</td><td data-l="What the page says">We could not load the jobs, with a button to try again</td></tr><tr><td data-l="What happened">Nothing saved yet</td><td data-l="What the page says">You have not saved a job yet</td></tr></tbody></table><details><summary>Why it works</summary><p>Beginners build the happy path only. These four messages make it feel like a real product.</p></details></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"frontend-developer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+</body>
+</html>

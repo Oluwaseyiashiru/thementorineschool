@@ -1,0 +1,74 @@
+{
+ "course": "Social Media Manager", "slug": "social-media-manager",
+ "thing": "finished social playbook", "weeks": 7,
+ "lead": "You start with the end. Mama Tee's Kitchen sells good food to people who never see its posts. Open the finished playbook that runs its pages, from the plan to the monthly report. Then make each part yourself, join them, and finish with a playbook for a brand you choose.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished playbook",
+ "need": "A phone is enough for this whole path. A laptop makes the calendar and the report easier. Every tool in this path has a free version.",
+ "tourIntro": "This is the kind of playbook you will build. The kitchen, its posts and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished playbook</a>. Read only the plan. What does the kitchen want people to do?",
+  "Read the three posts. For each one, say which goal in the plan it serves.",
+  "Look at the two-week calendar. Which days are quiet, and which posts could you make in one afternoon?",
+  "Read the complaint. Write your own reply before you look at the one in the playbook.",
+  "Draw your parts map on paper: the plan, the voice, the posts, the calendar, the replies, the growth, the campaign, the report. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You read the finished playbook and drew a map of its eight parts", "change": "Choose one post and rewrite its first line.", "read": [0]},
+  {"t": "Your first post today", "done": "One finished post for a real or made-up brand: a picture, a first line, a caption and one thing to do", "change": "Make the same idea work as a story.", "read": [3]},
+  {"t": "The plan", "done": "One page with a goal, the people you want to reach and three topics you will post about", "change": "Change the goal from more followers to more orders. What else must change?", "read": [1]},
+  {"t": "The voice", "done": "Three words for how the brand sounds, with a line it would say and a line it would never say", "change": "Write one caption in the voice of a bank, then put it back in your brand's voice.", "read": [2]},
+  {"t": "The posts", "done": "Six posts in at least three formats that all look and sound like one brand", "change": "Turn your best post into a short video script.", "read": [3]},
+  {"join": 1, "t": "A page that makes sense", "done": "Put the bio and six posts side by side. A stranger can say what the brand sells and who it is for", "change": "Remove the weakest post and replace it.", "read": [2, 3]},
+  {"t": "The calendar", "done": "Two weeks planned in a sheet with date, format, topic, caption and status", "change": "There is no light for two days. Move the work so that nothing is late.", "read": [4]},
+  {"t": "The replies", "done": "Saved replies for a price question, a compliment, a complaint and a rude comment", "change": "Make each reply sound less like a robot.", "read": [5]},
+  {"t": "The growth plan", "done": "Three ways to reach new people, each tied to the goal, with what you will do each week", "change": "Remove the way that costs money.", "read": [6]},
+  {"join": 2, "t": "Two weeks, live", "done": "You run the calendar on a real page for two weeks, reply every day and write down the numbers", "change": "Post your best format again with a new first line, and compare the two.", "read": [4, 5, 6]},
+  {"t": "The campaign", "done": "One campaign with a goal, a start, a middle, an end and at least four posts", "change": "Cut it from ten days to five.", "read": [7]},
+  {"t": "The report", "done": "One page that says what happened, why you think it happened and what you will do next", "change": "Explain it to someone who does not use social media.", "read": [8]},
+  {"join": 3, "t": "The playbook", "done": "All eight parts are in one document or page that opens from a link", "change": "Give it to a friend. Can they run the page for a week with it?", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second playbook for a different kind of brand", "change": "Present it in three minutes without notes.", "read": [9], "ideas": "A church youth group, a hair salon, a school, a football team, or your own page. Get permission before you post for anyone."}
+ ],
+ "pace": [[0, 1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12], [13]],
+ "kit": {
+  "title": "The social playbook",
+  "brief": "Mama Tee's Kitchen cooks lunch for offices in one part of Lagos. The food is good and the page is quiet. This playbook runs its social media from the plan to the report.",
+  "parts": [
+   {"t": "The plan", "b": [
+    {"table": [["Question", "Answer"], ["What do we want?", "20 new lunch orders a week from our own area"], ["Who are we talking to?", "Office workers, 24 to 40, who are tired of the same lunch"], ["What do we post about?", "Today's food. How we cook it. Lunch at work."], ["Where?", "Instagram first, then WhatsApp Status"], ["What do people do next?", "Send LUNCH on WhatsApp"]]},
+    {"why": "The goal is orders. That one choice decides everything else: the area, the topics and the one word people send."}]},
+   {"t": "The voice", "b": [
+    {"p": "<b>Warm, quick, a little cheeky.</b> She sounds like the auntie who will not let you skip lunch."},
+    {"table": [["We say", "We never say"], ["Your 12:30 meeting can wait. The rice cannot.", "We offer quality meals at affordable prices."], ["Finished! Come earlier tomorrow, please.", "Kindly note that the item is out of stock."]]},
+    {"p": "<b>Bio:</b> Hot lunch for offices around here. Cooked this morning. Send LUNCH on WhatsApp before 11."},
+    {"why": "Any food business could write the lines on the right. Nobody else could write the ones on the left."}]},
+   {"t": "The posts", "b": [
+    {"h": "Short video, 12 seconds"},
+    {"page": "<p><b>First line on screen:</b> Is this what you call lunch?</p><p><b>Shots:</b> a sad biscuit on a desk. The pot opens. Steam. The plate lands on the same desk.</p><p><b>Caption:</b> Leave that biscuit. Send LUNCH before 11 and eat properly today.</p>"},
+    {"h": "Carousel, 4 pictures"},
+    {"page": "<p><b>1.</b> 5:40 AM. Everybody is sleeping.<br><b>2.</b> We are at the market, arguing about tomatoes.<br><b>3.</b> 9:00 AM. The pot is singing.<br><b>4.</b> 12:15 PM. It is on your desk. Send LUNCH.</p>"},
+    {"h": "Status post"},
+    {"page": "<p>12 plates of ofada left. When it finishes, it finishes.</p>"},
+    {"why": "Each post has one idea and one next step. The third works only if it is true, so the kitchen counts the plates before it posts."}]},
+   {"t": "The calendar", "b": [
+    {"table": [["Day", "Format", "Topic", "Made on"], ["Mon, week 1", "Status", "This week's menu", "Sunday"], ["Tue, week 1", "Short video", "Lunch at work", "Sunday"], ["Thu, week 1", "Carousel", "How we cook it", "Sunday"], ["Fri, week 1", "Status", "Plates left today", "Same day"], ["Mon, week 2", "Status", "This week's menu", "Sunday"], ["Wed, week 2", "Short video", "How we cook it", "Sunday"], ["Fri, week 2", "Picture", "A customer's desk, with permission", "Same day"]]},
+    {"why": "Most of the work happens on Sunday. A kitchen cannot stop at noon to edit a video."}]},
+   {"t": "The replies", "b": [
+    {"chat": [["Customer", "How much?", 0], ["Mama Tee's", "Today's plate is ₦3,500 with delivery around here. Rice or ofada?", 1], ["Customer", "I ordered at 11 and it came at 2. My break was over. Very bad.", 0], ["Mama Tee's", "You are right, and I am sorry. Your lunch should have come by 1. I have sent you a message so that we can put this right today.", 1]]},
+    {"p": "Reply within one hour between 8 AM and 4 PM. Take phone numbers and money questions to private messages."},
+    {"why": "The price reply ends with an easy question, so the chat keeps going. The complaint reply agrees with the fact, says sorry once and moves to a private message."}]},
+   {"t": "The growth plan", "b": [
+    {"table": [["What we do", "Each week", "Why it helps the goal"], ["Tag the area on every post", "Every post", "People nearby can order"], ["Comment on offices and shops close to us", "10 useful comments", "The right people see our name"], ["Ask happy customers for a desk picture", "2 pictures", "New customers trust other customers"]]},
+    {"p": "We do not buy followers. They do not eat lunch."}]},
+   {"t": "The campaign", "b": [
+    {"p": "<b>No Biscuit Week.</b> Five days. Goal: 40 first-time orders."},
+    {"table": [["Day", "Post"], ["Before", "Show us your worst desk lunch. We will reply to every one."], ["Monday", "Video: the biscuit funeral"], ["Wednesday", "The best entries, and what we cooked for the winner"], ["Friday", "Last day. First order comes with a free drink."], ["After", "Thank you, with the real number of plates"]]},
+    {"why": "It has a beginning, a middle and an end, and people can join in before they buy."}]},
+   {"t": "The report", "b": [
+    {"table": [["Number", "Last month", "This month"], ["People who sent LUNCH", "31", "74"], ["Orders from those messages", "18", "49"], ["People reached", "2,900", "6,100"], ["Followers", "410", "468"]]},
+    {"p": "<b>What happened:</b> orders from messages went from 18 to 49."},
+    {"p": "<b>Why we think so:</b> 41 of the 74 people wrote during No Biscuit Week."},
+    {"p": "<b>Next month:</b> one more campaign, and two cooking videos a week. We will stop the quote pictures. They brought no messages."},
+    {"why": "Orders come first because orders were the goal. The followers grew by only 58, and the report says so plainly. These are practice numbers."}]}
+  ]
+ }
+}

@@ -25,13 +25,13 @@ window.BF = (function () {
       groupLabel: "Full Stack Web Development", project: "training/fullstack/buildfirst.html" },
     { label: "Frontend Basics", slug: "frontend-developer", tag: "FRON", folder: "frontend",
       name: "Front-End Web Developer", group: "https://chat.whatsapp.com/JpUjDjVoZJVFYNC37251WL?s=cl&p=a&iam=2",
-      groupLabel: "Front End Basis (How to Code)", project: "" },
+      groupLabel: "Front End Basis (How to Code)", project: "training/frontend/buildfirst.html" },
     { label: "Data Analysis", slug: "data-analyst", tag: "DATA", folder: "dataanalyst",
       name: "Data Analyst", group: "https://chat.whatsapp.com/LqA2oWJjdqCKjHSK457JF3?s=cl&p=a&iam=2",
       groupLabel: "Data Analyst", project: "training/dataanalyst/buildfirst.html" },
     { label: "UI/UX Design", slug: "product-designer", tag: "PROD", folder: "productdesign",
       name: "Product Designer (UI/UX)", group: "https://chat.whatsapp.com/FLoTt2sCDAP5aTpswz1PnI?s=cl&p=a&iam=2",
-      groupLabel: "UI/UX Design", project: "" }
+      groupLabel: "UI/UX Design", project: "training/productdesign/buildfirst.html" }
   ];
   var CODE_RE = /^MS-(FULL|FRON|DATA|PROD)-60-BF[A-Z0-9]{2}-[A-Z0-9]{4}$/;
 
