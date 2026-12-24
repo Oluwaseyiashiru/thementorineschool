@@ -1,0 +1,374 @@
+{
+ "course": "SDET",
+ "slug": "sdet",
+ "thing": "finished test suite",
+ "weeks": 10,
+ "lead": "You start with the end. A made-up shop has 59 small robots that check it on every change. Open the finished suite, put a bug in the shop, and see which robot catches it. Then draw a map of its parts, and build a suite of your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished test suite",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the kind of suite you will build. The shop, the bugs and the times are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Run the suite with no bug. How long did it take?",
+  "Put in each bug. Which layer caught it, and how fast?",
+  "One bug is caught by nobody. What test would you write?",
+  "Read the table of cases. Why is ₦19,999 there?",
+  "Draw your parts map on paper: plan, small tests, API tests, browser tests, speed, robot, strategy. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You put bugs into the finished shop, and drew a map of the suite",
+   "change": "Invent a bug that would pass every test.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first test in an hour",
+   "done": "One small function and one test that fails when you break it",
+   "change": "Break it in a way that the test does not see.",
+   "read": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "The thing to test",
+   "done": "A small cart program with rules, limits and errors",
+   "change": "Add a coupon.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The table of cases",
+   "done": "Every rule has a normal case, an edge, and a wrong one, on paper first",
+   "change": "Remove two cases that prove the same thing.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The small tests",
+   "done": "Each rule of the cart is tested, and you proved that the tests can fail",
+   "change": "Swap a ‘more than’ for ‘at least’. Who notices?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A cart you trust",
+   "done": "Program, table and tests agree, line by line",
+   "change": "A friend changes one line in secret. Find it in a minute.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The test that comes first",
+   "done": "One feature is written test first, and your Git history shows it",
+   "change": "Explain a line that has no test.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The API tests",
+   "done": "Good requests, bad requests and missing fields are all checked",
+   "change": "The server returns a new field. Should a test fail?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The browser test",
+   "done": "One robot buys something from start to finish, like a person",
+   "change": "The button changes colour. Does the test still pass?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "Three layers",
+   "done": "Small, API and browser tests run together from one command",
+   "change": "It takes too long. What do you move down a layer?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The gate",
+   "done": "Every push runs the suite, and a red one cannot join",
+   "change": "One test fails now and then. What do you do today?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The crowd",
+   "done": "A speed test with a target, and one test that keeps an old security hole closed",
+   "change": "Double the crowd. What breaks first?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The test project",
+   "done": "Plan, suite, gate, speed report and strategy open from one link",
+   "change": "Explain in two minutes what you chose not to test.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second suite for an app that somebody else wrote",
+   "change": "Test a lift, a kettle or a door aloud, for five minutes.",
+   "read": [
+    9
+   ],
+   "ideas": "A friend's website, an open practice API, a calculator, or something you built in another course. Ask before you test what is not yours."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "59 small robots",
+  "brief": "The shop gives 10% off when an order reaches ₦20,000. It sounds simple. It has been broken four times, and customers noticed two of them. This suite notices first.",
+  "parts": [
+   {
+    "t": "Put in a bug",
+    "b": [
+     {
+      "run": [
+       "Run the suite",
+       [
+        [
+         "No bug",
+         "unit      42 passed    0.8 s\napi       14 passed    6 s\nbrowser    3 passed    41 s\n\n59 passed. The change can join."
+        ],
+        [
+         "‘More than’ instead of ‘at least’",
+         "unit      41 passed, 1 FAILED\n          total=20000: expected 18000, was 20000\n\nStopped after 0.8 s."
+        ],
+        [
+         "The server forgets the discount",
+         "unit      42 passed\napi       13 passed, 1 FAILED\n          POST /orders: expected total 18000, was 20000\n\nStopped after 6.8 s."
+        ],
+        [
+         "The Pay button is hidden on small phones",
+         "unit      42 passed\napi       14 passed\nbrowser    2 passed, 1 FAILED\n          could not tap 'Pay' at width 360\n\nStopped after 48 s."
+        ],
+        [
+         "A spelling mistake on the home page",
+         "unit      42 passed\napi       14 passed\nbrowser    3 passed\n\n59 passed. Nobody noticed."
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "The small tests are fast, so they run first. The last bug reached the customers, and we accept that. A person reads the page before each release."
+     }
+    ]
+   },
+   {
+    "t": "The table of cases",
+    "b": [
+     {
+      "table": [
+       [
+        "Order total",
+        "Expected to pay",
+        "Why this case"
+       ],
+       [
+        "₦5,000",
+        "₦5,000",
+        "Normal, no discount"
+       ],
+       [
+        "₦19,999",
+        "₦19,999",
+        "Just below the line"
+       ],
+       [
+        "₦20,000",
+        "₦18,000",
+        "Exactly on the line"
+       ],
+       [
+        "₦20,001",
+        "₦18,000.90",
+        "Just above"
+       ],
+       [
+        "₦0",
+        "Refused",
+        "An empty cart"
+       ],
+       [
+        "−₦500",
+        "Refused",
+        "Must never happen"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "You have time for only three tests. Which ones?",
+       [
+        "₦5,000, ₦6,000 and ₦7,000",
+        "₦19,999, ₦20,000 and an empty cart",
+        "₦20,001, ₦30,000 and ₦40,000"
+       ],
+       1,
+       "Bugs live at the edges. Three ordinary amounts all ask the same question."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "One small test",
+    "b": [
+     {
+      "code": "@pytest.mark.parametrize(\"total, pays\", [\n    (5000, 5000),\n    (19999, 19999),\n    (20000, 18000),\n])\ndef test_discount(total, pays):\n    assert price_to_pay(total) == pays"
+     },
+     {
+      "p": "One test, three cases. When it fails, the message names the case."
+     }
+    ]
+   },
+   {
+    "t": "The robot shopper",
+    "b": [
+     {
+      "ol": [
+       "Opens the shop on a phone-sized screen.",
+       "Finds ‘Shirt’.",
+       "Adds it to the cart and pays in practice mode.",
+       "Reads ‘Thank you’."
+      ]
+     },
+     {
+      "try": [
+       "The test looks for the third blue button. Next week the design changes.",
+       [
+        "Update the test each week",
+        "Look for the button by its name, ‘Pay’",
+        "Delete the test"
+       ],
+       1,
+       "People find a button by its words, so the test should too. It fails when a person would fail, and stays calm when only the colour changes."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The test that lies",
+    "b": [
+     {
+      "try": [
+       "One test fails about once a day, for no clear reason. People run it again until it is green.",
+       [
+        "That is fine",
+        "Take the reason seriously today, and repair the test or remove it",
+        "Run every test three times"
+       ],
+       1,
+       "A test that is ignored teaches people to ignore all of them. Most of the time it is waiting for something by guessing a number of seconds."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The crowd",
+    "b": [
+     {
+      "table": [
+       [
+        "People at once",
+        "Slowest normal answer",
+        "Target 500 ms"
+       ],
+       [
+        "10",
+        "120 ms",
+        "Pass"
+       ],
+       [
+        "50",
+        "180 ms",
+        "Pass"
+       ],
+       [
+        "200",
+        "900 ms",
+        "Fail"
+       ]
+      ]
+     },
+     {
+      "p": "‘Slowest normal answer’ means that 95 of 100 people waited less than this. The shop has at most 60 people at once, so it is safe today. Before the December sale it must be repaired."
+     }
+    ]
+   },
+   {
+    "t": "What we do not test",
+    "b": [
+     {
+      "ul": [
+       "Colours and spelling. A person looks at them.",
+       "The payment company's own page. They test it.",
+       "Old phones that fewer than 1 in 100 customers use."
+      ]
+     },
+     {
+      "why": "This list is the hardest page to write, and the most honest. Nobody can test everything, and a team should know what it has left open."
+     }
+    ]
+   }
+  ]
+ }
+}

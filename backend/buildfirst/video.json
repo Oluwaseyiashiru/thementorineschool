@@ -1,0 +1,364 @@
+{
+ "course": "Video Editor",
+ "slug": "video-editor",
+ "thing": "finished edit",
+ "weeks": 8,
+ "lead": "You start with the end. The Night Baker is a made-up 20-second reel cut from 94 seconds of ordinary footage. Play the rough cut and the final cut side by side, and find out what the editor threw away. Then draw a map of its parts, and cut a story of your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished edit",
+ "need": "A phone is enough for the first six modules. CapCut is free on a phone, and DaVinci Resolve is free on a laptop.",
+ "tourIntro": "This is the kind of edit you will make. The baker and the footage are made up, so the pictures here are drawings.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Play the rough cut. When did you want to stop watching?",
+  "Play the final cut. What is the first thing you see, and why was it moved?",
+  "Count the shots in the final cut. How long is the longest one?",
+  "Turn the sound off on any reel you like. Do you still understand it?",
+  "Draw your parts map on paper: footage, story, cut, sound, colour, words, export. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You compared the two cuts, and drew a map of the parts",
+   "change": "Choose one shot from the final cut and defend it.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first cut in an hour",
+   "done": "Ten short clips from your phone became 20 seconds that tell one small story",
+   "change": "Remove three seconds without losing the story.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The workflow",
+   "done": "Your footage is sorted, named and backed up, and you have watched all of it",
+   "change": "Find any shot in ten seconds.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The cut",
+   "done": "The same clips, cut again so the rhythm speeds up and then rests",
+   "change": "Let the sound of the next shot begin before its picture.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The sound",
+   "done": "Clean voices, music that steps back, and three sound effects",
+   "change": "Close your eyes. Is it still a story?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A story that holds",
+   "done": "Cut and sound together keep a friend watching until the end",
+   "change": "Ask where they got bored. Cut there.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The colour",
+   "done": "Every shot looks like the same day, and then it gets one mood",
+   "change": "Make it feel like early morning.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The words",
+   "done": "Captions that can be read without sound, one title, and one name on screen",
+   "change": "Check every caption on a small phone.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The reel",
+   "done": "A tall film of 20 to 30 seconds, with a reason to stay in the first three",
+   "change": "Make a second opening. Test both.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The finished reel",
+   "done": "Colour, words and cut work together, and it is posted or sent to a real person",
+   "change": "Read the comments. What did people repeat?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The longer story",
+   "done": "A two-minute interview, tight and clear, with pictures that cover the cuts",
+   "change": "Tell the same story in 60 seconds.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The delivery",
+   "done": "Files with the right size, name and quality, watched to the end before you send them",
+   "change": "A client wants it square. Do it without cutting off a head.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The reel of reels",
+   "done": "Your best work in 45 seconds, and a page with the story behind each piece",
+   "change": "Take out the weakest one.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second piece in a mood you have not tried",
+   "change": "Explain any cut that a friend points at.",
+   "read": [
+    9
+   ],
+   "ideas": "A tailor finishing a dress, a football match in your street, a choir before the service, or your mother's best recipe."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Night Baker",
+  "brief": "One baker, one night, 94 seconds of footage from a phone. The client wanted people to know that the bread is made while they sleep. Everything here is drawn, so you can look at the editing.",
+  "parts": [
+   {
+    "t": "The story in one line",
+    "b": [
+     {
+      "p": "<b>While you sleep, someone is making your breakfast.</b>"
+     },
+     {
+      "why": "The line was written before the first cut. A shot that does not serve it is removed, even when it is beautiful."
+     }
+    ]
+   },
+   {
+    "t": "The cut",
+    "b": [
+     {
+      "table": [
+       [
+        "Shot",
+        "Rough cut",
+        "Final cut"
+       ],
+       [
+        "Street at night",
+        "18 s",
+        "2 s"
+       ],
+       [
+        "Baker arrives",
+        "22 s",
+        "1 s"
+       ],
+       [
+        "Mixing",
+        "26 s",
+        "4 s"
+       ],
+       [
+        "Oven opens",
+        "12 s",
+        "5 s"
+       ],
+       [
+        "Bread on the shelf",
+        "10 s",
+        "5 s"
+       ],
+       [
+        "Baker smiles",
+        "6 s",
+        "3 s"
+       ],
+       [
+        "<b>Total</b>",
+        "<b>94 s</b>",
+        "<b>20 s</b>"
+       ]
+      ]
+     },
+     {
+      "p": "The final cut opens with the oven, because light in a dark room makes people stop."
+     },
+     {
+      "try": [
+       "You have a lovely slow shot of the street. It does not help the story.",
+       [
+        "Keep it, because it was hard to film",
+        "Keep two seconds, only to say ‘it is night’",
+        "Use it as the opening"
+       ],
+       1,
+       "Two seconds say everything it has to say. How hard a shot was to film is not the viewer's problem."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The sound",
+    "b": [
+     {
+      "table": [
+       [
+        "Sound",
+        "Where",
+        "Why"
+       ],
+       [
+        "Oven door",
+        "First frame",
+        "It wakes the viewer up"
+       ],
+       [
+        "Dough on the table",
+        "On the beat",
+        "It makes the music feel like work"
+       ],
+       [
+        "Quiet, half a second",
+        "Before the smile",
+        "So that people look at the face"
+       ],
+       [
+        "Voice",
+        "Second 6 to 14",
+        "The music drops while the baker speaks"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The colour",
+    "b": [
+     {
+      "p": "First every shot was made to match: the same white, the same brightness. Then one mood was added, with warm light and blue shadows."
+     },
+     {
+      "try": [
+       "Two shots of the same room look orange and green.",
+       [
+        "Put one filter over everything",
+        "Correct each shot until the white apron is white in both",
+        "Make them black and white"
+       ],
+       1,
+       "A filter over two different mistakes gives two different results. Correct first, then add the mood."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The words",
+    "b": [
+     {
+      "ul": [
+       "At most two lines at a time.",
+       "Out of the bottom 400 pixels, where the buttons are.",
+       "White on a dark band, so they can be read over bread and over fire.",
+       "The baker's name appears once, for three seconds."
+      ]
+     },
+     {
+      "why": "Many people watch without sound. For them, the captions are the voice."
+     }
+    ]
+   },
+   {
+    "t": "The delivery",
+    "b": [
+     {
+      "table": [
+       [
+        "For",
+        "File",
+        "Size"
+       ],
+       [
+        "Reels and TikTok",
+        "night-baker_9x16_v3.mp4",
+        "1080 × 1920"
+       ],
+       [
+        "YouTube",
+        "night-baker_16x9_v3.mp4",
+        "1920 × 1080"
+       ],
+       [
+        "Client",
+        "The project, the music licence and the captions",
+        "One folder"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The client says: ‘Can you make it pop?’",
+       [
+        "Add five effects",
+        "Ask: ‘Which second feels flat to you?’",
+        "Say it already pops"
+       ],
+       1,
+       "A feeling becomes a time on the clock, and a time on the clock can be fixed."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

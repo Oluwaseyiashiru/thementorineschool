@@ -2,7 +2,7 @@
 to training/<folder>/buildfirst.html, and puts a card linking to it on training/<folder>/index.html.
 A course with a "kit" also gets its finished sample, training/<folder>/sample-kit.html, with backend/buildfirst/<folder>.demo.html
 at the top when that file exists. The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
-import glob, json, os, re
+import glob, json, os, re, html
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = f'{R}/training'
 base = open(f'{T}/fullstack/buildfirst.html').read(); head = base[:base.index('<main')]
 ico = lambda n: f'<span class="bf-ico" aria-hidden="true"><svg><use href="#i-{n}"/></svg></span>'
@@ -79,6 +79,9 @@ def block(b):
     if k == 'try':  # a choice to tap: question, answers, index of the best one, what to say about it
         q, opts, ok, say = v; assert 0 <= ok < len(opts), q
         return f'<div class="k-try" data-ok="{ok}"><span class="bf-step-label">What would you do?</span><h4>{q}</h4><div>' + ''.join(f'<button type="button" aria-pressed="false">{o}</button>' for o in opts) + f'</div><p role="status" data-say="{say}"></p></div>'
+    if k == 'code': return f'<pre class="k-code" tabindex="0">{html.escape(v)}</pre>'
+    if k == 'run':  # buttons that each show a prepared result: title, [[button, result], ...]
+        return f'<div class="k-run"><h4>{v[0]}</h4><div>' + ''.join(f'<button type="button" aria-pressed="false" data-out="{html.escape(o)}">{l}</button>' for l, o in v[1]) + '</div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div>'
     assert k == 'table', k; H, *rows = v; assert all(len(r) == len(H) for r in rows), rows
     # On a phone each row becomes a small card, so every cell carries its column name.
     return '<table class="k-t"><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in H) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td data-l="{h}">{x}</td>' for h, x in zip(H, r)) + '</tr>' for r in rows) + '</tbody></table>'
@@ -93,10 +96,14 @@ KIT_CSS = '''<style>
 .k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\\2212"}
 .k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
 .k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
 </style>'''
 KIT_JS = '''<script>
 document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
 B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
 </script>'''
 
 def kit(folder, c):
@@ -123,7 +130,7 @@ def kit(folder, c):
 <script>MS.initTheme();</script>
 <script>window.MS_GATE={{course:"{c['slug']}",home:"../../"}};</script>
 <script src="../../assets/gate.js"></script>
-{KIT_JS if any('try' in b for p in K['parts'] for b in p['b']) else ''}
+{KIT_JS if any('try' in b or 'run' in b for p in K['parts'] for b in p['b']) else ''}
 </body>
 </html>
 '''

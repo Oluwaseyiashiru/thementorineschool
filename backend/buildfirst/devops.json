@@ -1,0 +1,339 @@
+{
+ "course": "DevOps Engineer",
+ "slug": "devops-engineer",
+ "thing": "finished delivery line",
+ "weeks": 12,
+ "lead": "You start with the end. A developer changes one line, and twelve minutes later customers are using it, or it has been stopped. Open the finished line, push a good change and then a bad one, and watch where each one goes. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished delivery line",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the kind of delivery line you will build. The app, the times and the messages are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Push the good change. How many checks did it pass?",
+  "Push the broken change. Did any customer see it?",
+  "Push the sneaky change. It passed every test. What caught it?",
+  "Read the plan for a bad night. Could you follow it half asleep?",
+  "Draw your parts map on paper: code, review, tests, box, server, dashboard, alert, way back. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You pushed three changes and drew a map of the line",
+   "change": "Where would you add one more check?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first script in an hour",
+   "done": "One command tells you how your computer is feeling: space, memory and recent errors",
+   "change": "Make it say only what is wrong.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The shared history",
+   "done": "A change travels through a branch and a review before it joins the main code",
+   "change": "Make two changes to the same line. Settle the argument.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The box",
+   "done": "Your app runs from one command on a computer that has never seen it",
+   "change": "Make the box half its size.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The checks",
+   "done": "Every push is tested by a machine, and a broken one is refused",
+   "change": "Break a test. Read the message as if you were new.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "join": 1,
+   "t": "From push to box",
+   "done": "A push goes through tests and comes out as a box, without your hands",
+   "change": "How long does it take? Save one minute.",
+   "read": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The family of boxes",
+   "done": "App and database start together, and the data is there after a restart",
+   "change": "Stop the database while the app is running.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The server as code",
+   "done": "A file builds the place where the app runs, and the same file removes it",
+   "change": "Change one thing. Read the plan first.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The dashboard",
+   "done": "You can see how many people use the app and how many get errors, and one alert rings",
+   "change": "Make it ring on purpose.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The line that watches itself",
+   "done": "A change goes live, and you see its effect on the dashboard",
+   "change": "Explain one bump in the chart.",
+   "read": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "The way back",
+   "done": "The last good version is live again in less than five minutes",
+   "change": "Do it while a friend times you.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "The bad night",
+   "done": "A one-page plan for when things break, practised once",
+   "change": "Hand it to somebody else. Where did they stop?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The delivery line",
+   "done": "Repository, line, dashboard and plan open from one README",
+   "change": "Push a change while someone watches. Talk them through it.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second line for an app in a different language",
+   "change": "A friend breaks something in secret. Find it.",
+   "read": [
+    9
+   ],
+   "ideas": "A church website, a small game, a friend's portfolio, or the project you built in another course."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Twelve minutes",
+  "brief": "A made-up food app used to go live on Friday nights, by hand, with prayers. This line does it many times a week, in the daytime, and nobody holds their breath.",
+  "parts": [
+   {
+    "t": "Push a change",
+    "b": [
+     {
+      "run": [
+       "Choose a change",
+       [
+        [
+         "A good change",
+         "review      1 person said yes\ntests       46 passed\nscan        no known holes\nbox         shipit:v42 built\n1 server    errors 0.1%   ok\nall servers errors 0.1%   ok\n\nLive in 12 minutes."
+        ],
+        [
+         "A broken change",
+         "review      1 person said yes\ntests       45 passed, 1 FAILED\n            total should be 5000, was 50000\n\nStopped after 3 minutes. No customer saw it."
+        ],
+        [
+         "A sneaky change",
+         "review      1 person said yes\ntests       46 passed\nscan        no known holes\nbox         shipit:v44 built\n1 server    errors 6.8%   TOO HIGH\n\nWent back to v43 by itself.\nA few people saw an error for 2 minutes."
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "No single check catches everything. The sneaky change only failed with real people, so real people got it on one server first."
+     }
+    ]
+   },
+   {
+    "t": "The box",
+    "b": [
+     {
+      "code": "FROM node:22-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nCMD [\"node\", \"server.js\"]"
+     },
+     {
+      "p": "The list of packages is copied before the code. When only the code changes, the slow step is skipped."
+     },
+     {
+      "try": [
+       "It works on your laptop, and not on the server.",
+       [
+        "Send your laptop to the office",
+        "Run the same box in both places",
+        "Install things on the server until it works"
+       ],
+       1,
+       "The box carries everything the app needs. If it works in one place, there is far less left to be different in the other."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The secrets",
+    "b": [
+     {
+      "try": [
+       "You find the database password in the code, saved last month.",
+       [
+        "Delete the line and say nothing",
+        "Change the password first, then move it to a safe place, then remove the line",
+        "Make the repository private"
+       ],
+       1,
+       "The old version stays in the history, so the password has to be treated as known. Changing it is the only real repair."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The dashboard",
+    "b": [
+     {
+      "table": [
+       [
+        "We watch",
+        "Normal",
+        "We ring someone when"
+       ],
+       [
+        "Errors",
+        "0.1%",
+        "More than 2% for 5 minutes"
+       ],
+       [
+        "Slow pages",
+        "300 ms",
+        "More than 1 second for 10 minutes"
+       ],
+       [
+        "Orders each minute",
+        "20 to 60",
+        "0 for 5 minutes in the daytime"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Our promise:</b> the app works 99.5% of the time. In 30 days that leaves 3 hours and 36 minutes for things to go wrong."
+     },
+     {
+      "why": "Nobody is called because a processor is busy. We ring only when a customer can feel it."
+     }
+    ]
+   },
+   {
+    "t": "The bad night",
+    "b": [
+     {
+      "ol": [
+       "Say ‘I have it’ in the group.",
+       "Look at the dashboard. When did it start?",
+       "Did something go live just before? Go back to the version before it.",
+       "Check that the errors are gone.",
+       "Tell people, in one plain sentence.",
+       "Look for the reason tomorrow, with everyone awake."
+      ]
+     },
+     {
+      "try": [
+       "The app is down. You are almost sure you can repair the code in ten minutes.",
+       [
+        "Repair it now",
+        "Go back to the last good version, then repair it calmly",
+        "Restart everything"
+       ],
+       1,
+       "Going back takes two minutes and has been practised. ‘Ten minutes’ at 2 AM can become two hours."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "After the bad night",
+    "b": [
+     {
+      "p": "We write down what happened, what helped and what we will change. We never write who did it."
+     },
+     {
+      "table": [
+       [
+        "We found",
+        "We changed"
+       ],
+       [
+        "The test data had only small orders",
+        "Added one order with 200 items"
+       ],
+       [
+        "The alert went to a person on holiday",
+        "The list is checked each Monday"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

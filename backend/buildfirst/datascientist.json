@@ -1,0 +1,382 @@
+{
+ "course": "Data Scientist",
+ "slug": "data-scientist",
+ "thing": "finished customer rescue model",
+ "weeks": 16,
+ "lead": "You start with the end. A made-up phone company loses one customer in ten, and it can only call some of them. Move the slider in the finished project, watch the money change, and find the best place to stop. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished model",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Python, Jupyter and Google Colab are free.",
+ "tourIntro": "This is the kind of project you will build. The company, the customers and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Move the slider from one end to the other. Where is the money highest?",
+  "Now look only at how many leavers are found. Why is the best place somewhere else?",
+  "Read the three findings. Which one could be a coincidence?",
+  "Find the column that was removed because it was cheating.",
+  "Draw your parts map on paper: question, data, cleaning, charts, test, model, cut-off, report, service. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You found the best cut-off, and drew a map of the project",
+   "change": "A call now costs ₦2,000. Which way should the slider move?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first decision machine in an hour",
+   "done": "A few lines of Python say yes or no to a made-up customer, and explain why",
+   "change": "Add a rule. Who is treated differently now?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The table",
+   "done": "Six questions about 500 customers answered with pandas, each in one line",
+   "change": "Which plan loses the most people?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The cleaning",
+   "done": "A dirty table is clean, and every decision is written down",
+   "change": "Remove the strange rows. Does your answer change?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The first look",
+   "done": "Three findings, each with a chart and one sentence",
+   "change": "Show one to a friend. What did they understand?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A question and clean data",
+   "done": "Question, table and findings fit in one notebook that runs from top to bottom",
+   "change": "Restart it and run it again. Same result?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The doubt",
+   "done": "Three claims, each with its group sizes and the chance that it is only luck",
+   "change": "Take a tenth of the data. Which claim survives?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The charts",
+   "done": "Five charts tell one story without you in the room",
+   "change": "Remove one. Is the story still whole?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The first model",
+   "done": "A simple model beats ‘nobody ever leaves’, and you can say by how much",
+   "change": "It is right 90% of the time. Why is that not impressive?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The model that earns",
+   "done": "Findings, model and cut-off lead to one decision with a price on it",
+   "change": "The boss can afford half the calls. Who gets one?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The better model",
+   "done": "Two models compared fairly on the same splits, with a page that lists their weak points",
+   "change": "Find the column that knows the future.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The service",
+   "done": "Another program can send a customer and get a chance back",
+   "change": "Send it nonsense. Does it refuse?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The customer rescue project",
+   "done": "Notebook, model, service and a one-page report open from one link",
+   "change": "Explain it to somebody who hates numbers, in three minutes.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second project with a new question and public data",
+   "change": "A friend asks ‘how do you know?’ five times.",
+   "read": [
+    9
+   ],
+   "ideas": "Which students need help early, which patients miss appointments, which houses sell fast, or which matches bring a crowd."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Who should we call?",
+  "brief": "1,000 customers. About 100 of them will leave next month. A call costs ₦500, and it keeps one leaver in four. A customer who leaves costs ₦40,000. Who should we call?",
+  "parts": [
+   {
+    "t": "The answer first",
+    "b": [
+     {
+      "ul": [
+       "Call the 300 customers with the highest chance. Do it every Monday.",
+       "This should keep about 21 customers a month and be worth about ₦700,000 after the cost of the calls.",
+       "The weak point: ‘one in four’ is a guess. We measure it in the first month."
+      ]
+     },
+     {
+      "why": "The number, the action and the doubt are all on the first page. A manager can say yes or no without opening the notebook."
+     }
+    ]
+   },
+   {
+    "t": "The findings",
+    "b": [
+     {
+      "table": [
+       [
+        "Finding",
+        "How sure are we?"
+       ],
+       [
+        "People who called support three times or more left twice as often: 18% against 9%",
+        "111 and 889 customers. Very unlikely to be luck"
+       ],
+       [
+        "New customers leave more than old ones",
+        "The same in each plan"
+       ],
+       [
+        "Customers in one small town leave less",
+        "Only 14 people. It may be luck. We do not use it"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Support calls and leaving go together. Should we stop answering the phone?",
+       [
+        "Yes",
+        "No. The calls are a sign of a problem, and probably not the reason they leave",
+        "Only at weekends"
+       ],
+       1,
+       "People call because something is broken. The broken thing drives them away, and the call is where you can hear it."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The cleaning",
+    "b": [
+     {
+      "table": [
+       [
+        "Problem",
+        "Rows",
+        "What we did"
+       ],
+       [
+        "Same customer twice",
+        "12",
+        "Kept the newest"
+       ],
+       [
+        "No monthly spend",
+        "31",
+        "Used the middle value of their plan, and marked them"
+       ],
+       [
+        "Spend below zero",
+        "3",
+        "These were refunds. Checked, then corrected"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The model",
+    "b": [
+     {
+      "table": [
+       [
+        "Model",
+        "Leavers found, out of 100",
+        "Customers called"
+       ],
+       [
+        "‘Nobody leaves’",
+        "0",
+        "0"
+       ],
+       [
+        "Simple rule: 3 or more support calls",
+        "20",
+        "111"
+       ],
+       [
+        "Our model, cut-off 0.3",
+        "85",
+        "300"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The first model is right for 900 customers in 1,000. Is it good?",
+       [
+        "Yes, 90% is excellent",
+        "No, it finds none of the people we are looking for",
+        "It needs more data"
+       ],
+       1,
+       "When something is rare, you can be right almost always by never looking for it. Ask how many it finds."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The cheat",
+    "b": [
+     {
+      "p": "One early model was almost perfect. It used the column ‘final bill sent’."
+     },
+     {
+      "try": [
+       "What was wrong?",
+       [
+        "Nothing, use it",
+        "That column is filled in only after a customer has left",
+        "The column had a spelling mistake"
+       ],
+       1,
+       "The model was reading the future. On the real Monday the column is empty, and the model knows nothing. When a result looks too good, look for this."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The service",
+    "b": [
+     {
+      "code": "POST /predict\n{ \"plan\": \"basic\", \"months\": 3, \"support_calls\": 4, \"spend\": 2500 }\n\n200 OK\n{ \"chance_of_leaving\": 0.41, \"call\": true }"
+     },
+     {
+      "p": "Every Monday at 6 it reads the customer list and writes 300 names. The support team never sees the model. They see a list, with a reason beside each name."
+     }
+    ]
+   },
+   {
+    "t": "The model card",
+    "b": [
+     {
+      "table": [
+       [
+        "Question",
+        "Answer"
+       ],
+       [
+        "What is it for?",
+        "Choosing who gets a friendly call"
+       ],
+       [
+        "What is it not for?",
+        "Prices, or refusing anyone a service"
+       ],
+       [
+        "Where is it weak?",
+        "Customers in their first month"
+       ],
+       [
+        "When do we train it again?",
+        "Every three months, or when it finds fewer than 70 in 100"
+       ]
+      ]
+     },
+     {
+      "why": "‘What is it not for’ protects people. A list made for kindness could be used to punish, so the card says no in advance."
+     }
+    ]
+   }
+  ]
+ }
+}

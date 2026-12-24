@@ -1,0 +1,375 @@
+{
+ "course": "Back-End Developer",
+ "slug": "backend-developer",
+ "thing": "finished shop API",
+ "weeks": 16,
+ "lead": "You start with the end. Every shop app has a part that nobody sees: it checks who you are, counts the stock and takes the order. Open the finished one, send it requests with a tap, and watch it say yes and no. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished shop API",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the kind of server you will build. The shop, the prices and the answers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send all six requests. Which ones were refused, and with what number?",
+  "Find the request that was refused although the person was signed in. Why?",
+  "Look at the order. Who worked out the total, the phone or the server?",
+  "Read what happens when the payment message arrives twice.",
+  "Draw your parts map on paper: address, check, login, database, order, payment, tests, live server. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You sent requests to the finished API and drew a map of its parts",
+   "change": "Write the request that you think would delete a product.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first server in an hour",
+   "done": "A tiny server on your laptop answers ‘hello’, and you can explain what 200 means",
+   "change": "Ask it for an address that does not exist.",
+   "read": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "The language",
+   "done": "You can turn a list of orders into a total with a function you wrote",
+   "change": "Leave out the cancelled orders.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The notes that stay",
+   "done": "A small program saves notes to a file, and they are there after a restart",
+   "change": "Delete a note that does not exist. What should it say?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The addresses",
+   "done": "A products API that can list, add, change and remove, tested in Postman",
+   "change": "Send a price of minus five. Does it refuse politely?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A server with a memory",
+   "done": "The products live in a database, and nothing is lost when the server restarts",
+   "change": "Find all products under ₦10,000 with one query.",
+   "read": [
+    4,
+    5
+   ]
+  },
+  {
+   "t": "The other kind of database",
+   "done": "The same catalogue in MongoDB, and one paragraph on when you would choose it",
+   "change": "Add a field to only one product. What happens?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The login",
+   "done": "People can register and sign in, and their passwords cannot be read even by you",
+   "change": "Change one letter in the token. What does the server say?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The ownership",
+   "done": "Everyone sees only their own orders, and only an admin can change a price",
+   "change": "Try to read another person's order by guessing its number.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The working shop",
+   "done": "Sign in, fill a cart and place an order, and the stock goes down",
+   "change": "Two people buy the last one at the same moment.",
+   "read": [
+    5,
+    7
+   ]
+  },
+  {
+   "t": "The payment",
+   "done": "A practice payment is checked by your server before the order becomes ‘paid’",
+   "change": "Send the same payment message twice.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "The proof",
+   "done": "Tests, a health address and a README that lists every request",
+   "change": "Break one rule on purpose. Which test catches it?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The live API",
+   "done": "The shop answers from a public address, and somebody else places an order",
+   "change": "Read the log of their visit. What did they do first?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second API with the same parts, for something that is not a shop",
+   "change": "Explain any line that a friend points at.",
+   "read": [
+    9
+   ],
+   "ideas": "Hotel rooms, church offerings, a library, or tickets for a bus. They all have people, things, a booking and a payment."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The shop API",
+  "brief": "This is the part of a shop that nobody sees. Every button in the app sends a question here, and the answer comes back with a number that says how it went.",
+  "parts": [
+   {
+    "t": "Talk to it",
+    "b": [
+     {
+      "run": [
+       "Send a request",
+       [
+        [
+         "See products",
+         "GET /products?maxPrice=10000\n\n200 OK\n[ { \"id\": 1, \"name\": \"Shirt\", \"price\": 8000, \"stock\": 14 },\n  { \"id\": 4, \"name\": \"Cap\",   \"price\": 3500, \"stock\": 0 } ]"
+        ],
+        [
+         "Order without login",
+         "POST /orders\n\n401 Unauthorized\n{ \"error\": \"Please sign in first.\" }"
+        ],
+        [
+         "Sign in",
+         "POST /auth/login\n{ \"email\": \"ada@example.com\", \"password\": \"********\" }\n\n200 OK\n{ \"token\": \"eyJhbGciOi...\" }"
+        ],
+        [
+         "Order, signed in",
+         "POST /orders        (with token)\n{ \"items\": [ { \"id\": 1, \"qty\": 2 }, { \"id\": 3, \"qty\": 1 } ] }\n\n201 Created\n{ \"order\": 57, \"total\": 28000, \"status\": \"waiting for payment\" }"
+        ],
+        [
+         "Order a cap",
+         "POST /orders        (with token)\n{ \"items\": [ { \"id\": 4, \"qty\": 1 } ] }\n\n409 Conflict\n{ \"error\": \"Cap is sold out.\" }"
+        ],
+        [
+         "Change a price",
+         "PUT /products/1     (with token)\n{ \"price\": 1 }\n\n403 Forbidden\n{ \"error\": \"Only an admin can do this.\" }"
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "401 means ‘I do not know who you are’. 403 means ‘I know you, and you may not do this’. The app can show the right message for each one."
+     }
+    ]
+   },
+   {
+    "t": "The addresses",
+    "b": [
+     {
+      "table": [
+       [
+        "Request",
+        "What it does",
+        "Who may"
+       ],
+       [
+        "GET /products",
+        "List and filter",
+        "Everyone"
+       ],
+       [
+        "POST /products",
+        "Add one",
+        "Admin"
+       ],
+       [
+        "POST /auth/login",
+        "Sign in",
+        "Everyone"
+       ],
+       [
+        "POST /orders",
+        "Place an order",
+        "Signed in"
+       ],
+       [
+        "GET /orders/:id",
+        "See one order",
+        "Its owner"
+       ],
+       [
+        "GET /health",
+        "‘I am alive’",
+        "Everyone"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The database",
+    "b": [
+     {
+      "code": "users        id, email, password_hash, is_admin\nproducts     id, name, price, stock\norders       id, user_id -> users, total, status\norder_items  order_id -> orders, product_id -> products, qty, price"
+     },
+     {
+      "try": [
+       "Why does order_items keep its own price?",
+       [
+        "To make the table bigger",
+        "Because the price of the product may change next week, and an old order must stay the same",
+        "By mistake"
+       ],
+       1,
+       "A receipt is history. If it read the price from the product, every price change would rewrite old receipts."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The order",
+    "b": [
+     {
+      "ol": [
+       "Read the price and stock from the database.",
+       "Work out the total on the server: 2 × ₦8,000 + ₦12,000 = ₦28,000.",
+       "Lower the stock and save the order together. If one fails, both are undone."
+      ]
+     },
+     {
+      "try": [
+       "The phone sends its own total: ₦100. What does the server do?",
+       [
+        "Accepts it",
+        "Ignores it, and works out the total again",
+        "Asks the customer if it is right"
+       ],
+       1,
+       "Anyone can change what a phone sends. The server trusts only what it can check for itself."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The payment",
+    "b": [
+     {
+      "p": "The customer pays on the payment company's page. The company then sends our server a message, and we ask the company directly: ‘Is this true, and how much?’ Only then does the order become paid."
+     },
+     {
+      "try": [
+       "The same payment message arrives twice.",
+       [
+        "Send two parcels",
+        "See that order 57 is already paid, answer 200, and do nothing more",
+        "Answer with an error"
+       ],
+       1,
+       "Payment companies repeat a message until they hear yes. The second one must be harmless."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The proof",
+    "b": [
+     {
+      "table": [
+       [
+        "Test",
+        "Result"
+       ],
+       [
+        "An order without login gives 401",
+        "Pass"
+       ],
+       [
+        "Nobody can read another person's order",
+        "Pass"
+       ],
+       [
+        "The last item cannot be sold twice",
+        "Pass"
+       ],
+       [
+        "A repeated payment changes nothing",
+        "Pass"
+       ]
+      ]
+     },
+     {
+      "why": "Each test is a promise that was easy to break by accident. They run every time the code changes."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+  <section class="k-demo" aria-label="A 3D cup you can turn">
+  <canvas id="cup" width="800" height="600" tabindex="0" role="img" aria-label="A 3D cup. Drag it, or use the arrow keys, to turn it." style="touch-action:pan-y;cursor:grab"></canvas>
+  <div class="bar" id="cupB"></div>
+  <p><label>Move the light <input id="cupL" type="range" min="-180" max="180" value="-50" style="width:100%;min-height:44px;accent-color:var(--accent)"></label></p>
+  <p id="cupP" role="status"></p>
+  </section>
+  <script>
+  (function(){var cv=document.getElementById("cup"),x=cv.getContext("2d"),N=48,ry=.5,rx=.32,mode=2,L=document.getElementById("cupL"),
+  O=[[0,-1],[.35,-1],[.52,-1],[.6,-.97],[.64,-.9],[.67,-.75],[.7,-.55],[.73,-.35],[.76,-.1],[.79,.15],[.82,.4],[.85,.65],[.87,.82],[.88,.92],[.875,.97],[.85,1],[.82,.98],[.8,.92],[.78,.7],[.74,.35],[.69,0],[.63,-.4],[.56,-.72],[.4,-.86],[0,-.88]];
+  function P(i,j){var a=j/N*Math.PI*2,r=O[i][0];return [r*Math.cos(a),O[i][1],r*Math.sin(a)]}
+  function rot(p){var c=Math.cos(ry),s=Math.sin(ry),X=p[0]*c+p[2]*s,Z=-p[0]*s+p[2]*c,d=Math.cos(rx),e=Math.sin(rx);return [X,p[1]*d-Z*e,p[1]*e+Z*d]}
+  function nrm(v){var l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]}
+  function draw(){var g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,"#CFC6BA");g.addColorStop(1,"#8F8376");x.fillStyle=g;x.fillRect(0,0,800,600);
+  var a=L.value*Math.PI/180,li=nrm([Math.sin(a),-.12,Math.cos(a)]),hv=nrm([li[0],li[1],li[2]+1]),F=[],R=[];
+  if(mode){x.fillStyle="rgba(40,28,20,.28)";x.beginPath();x.ellipse(400-li[0]*70,478,175,46,0,0,7);x.fill()}
+  for(var i=0;i<O.length;i++){R[i]=[];for(var j=0;j<=N;j++)R[i][j]=rot(P(i,j))}
+  for(i=0;i<O.length-1;i++)for(j=0;j<N;j++){var q=[R[i][j],R[i+1][j],R[i+1][j+1],R[i][j+1]],u=q[2].map(function(v,k){return v-q[0][k]}),w=q[3].map(function(v,k){return v-q[1][k]}),n=nrm([u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]);if(mode&&n[2]<=0)continue;F.push([q,n,(q[0][2]+q[2][2])/2])}
+  F.sort(function(p,q){return p[2]-q[2]});
+  F.forEach(function(f){x.beginPath();f[0].forEach(function(p,k){var s=228*4/(4-p[2]);x[k?"lineTo":"moveTo"](400+p[0]*s,300-p[1]*s)});x.closePath();
+  if(!mode){x.strokeStyle="rgba(20,60,40,.45)";x.lineWidth=1;x.stroke();return}
+  var n=f[1],d=Math.max(0,n[0]*li[0]+n[1]*li[1]+n[2]*li[2]),s=mode===2?Math.pow(Math.max(0,n[0]*hv[0]+n[1]*hv[1]+n[2]*hv[2]),20)*190:0,b=.3+.75*d;x.fillStyle=x.strokeStyle="rgb("+[176,92,56].map(function(c){return Math.min(255,Math.round(c*b+s))})+")";x.lineWidth=1;x.fill();x.stroke()})}
+  ["Mesh","Clay","Glazed"].forEach(function(t,i){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){mode=i;[].forEach.call(document.getElementById("cupB").children,function(y){y.setAttribute("aria-pressed",y===b)});document.getElementById("cupP").textContent=["Only lines and points. This is all a 3D object is. Drag it.","A rough surface. Light spreads out softly.","The same shape and colour, with a smooth surface. The bright spot is what makes it look shiny."][i];draw()};document.getElementById("cupB").appendChild(b);if(i===2)b.click()});
+  var o;cv.onpointerdown=function(e){o=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=function(e){if(!o)return;ry+=(e.clientX-o[0])*.01;rx=Math.max(-.3,Math.min(1.2,rx+(e.clientY-o[1])*.008));o=[e.clientX,e.clientY];draw()};cv.onpointerup=cv.onpointercancel=function(){o=null};
+  cv.onkeydown=function(e){var k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();ry+=k[0];rx=Math.max(-.3,Math.min(1.2,rx+k[1]));draw()};L.oninput=draw})();
+  </script>

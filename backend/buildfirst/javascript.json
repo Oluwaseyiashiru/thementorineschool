@@ -1,0 +1,313 @@
+{
+ "course": "JavaScript Developer",
+ "slug": "javascript-developer",
+ "thing": "finished job board with its own server",
+ "weeks": 16,
+ "lead": "You start with the end. On this job board you can post a job, filter the list and delete a post, and a window shows every message that passes between the page and the server. Open it, press everything, and watch the messages. Then draw a map of its parts, and build both sides yourself.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished job board",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the kind of app you will build. The companies and jobs are made up, and in this copy the server is pretended inside the page.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Post a job. Read the message that was sent. Which word says ‘make something new’?",
+  "Try to post a job with a salary of zero. Who refused it?",
+  "Filter by Remote. Was a new message sent?",
+  "Delete a job. What did the server answer?",
+  "Draw your parts map on paper: page, style, list, form, messages, server, database, live address. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used both sides of the finished app and drew a map of its parts",
+   "change": "Write the message that would change a salary.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first page in an hour",
+   "done": "A page about you opens in your browser, with a photo, a list and a link",
+   "change": "Add a form with two boxes.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The look",
+   "done": "Your page works on a phone and on a laptop, and keeps its shape",
+   "change": "Change its whole mood with five lines of CSS.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The thinking",
+   "done": "A program in the terminal keeps a list of expenses and adds them up",
+   "change": "Show only what was spent on food.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The page that answers",
+   "done": "A quiz shows one question at a time and keeps the score",
+   "change": "Stop people from answering twice.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A small complete app",
+   "done": "Page, style and logic work together, and a friend plays your quiz on a phone",
+   "change": "Mix up the order of the questions.",
+   "read": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The outside world",
+   "done": "Your page asks a free weather service about any city, and copes when the internet is slow",
+   "change": "Type a city that does not exist.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The server",
+   "done": "Your own server gives the page a list of jobs",
+   "change": "Add an address that returns only the numbers.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The database",
+   "done": "Jobs are still there after the server restarts",
+   "change": "Find the three best paid with one query.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The whole job board",
+   "done": "Post, list, filter and delete work from the page to the database and back",
+   "change": "Turn the server off. What does the page say?",
+   "read": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "The second language",
+   "done": "One page reads from your JavaScript server and from a small one in another language",
+   "change": "Which parts of the page had to change?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "The careful work",
+   "done": "The code is on GitHub, the server checks every field, and a README explains how to start it",
+   "change": "Undo a change with Git, then bring it back.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The live app",
+   "done": "The job board opens from a public address, and someone else posts a job",
+   "change": "Watch them without speaking. Repair the first thing that confuses them.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second app with the same parts, about something you care about",
+   "change": "Take a small request from a friend and add it in 20 minutes.",
+   "read": [
+    9
+   ],
+   "ideas": "Lost and found, football fixtures, prayer requests, or second-hand books. They all need a list, a form and a server."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The job board, both sides",
+  "brief": "On the left hand is a page. On the right hand is a server. They only know each other through short messages, and here you can read them.",
+  "parts": [
+   {
+    "t": "The messages",
+    "b": [
+     {
+      "table": [
+       [
+        "Message",
+        "Meaning",
+        "Good answer"
+       ],
+       [
+        "GET",
+        "Give me",
+        "200, and the data"
+       ],
+       [
+        "POST",
+        "Make a new one",
+        "201, and the new thing"
+       ],
+       [
+        "PUT",
+        "Change this one",
+        "200, and the changed thing"
+       ],
+       [
+        "DELETE",
+        "Remove this one",
+        "204, and nothing else"
+       ]
+      ]
+     },
+     {
+      "why": "Four words cover almost everything an app does. Once you know them, you can guess the messages of an app you have never seen."
+     }
+    ]
+   },
+   {
+    "t": "The page",
+    "b": [
+     {
+      "code": "const res = await fetch(\"/api/jobs\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify(job)\n});\nif (!res.ok) return showMessage((await res.json()).error);\njobs.push(await res.json());\ndraw();"
+     },
+     {
+      "try": [
+       "Why does the page wait for the answer before it shows the new job?",
+       [
+        "To look slower",
+        "Because the server may refuse it, and gives the job its number",
+        "It does not matter"
+       ],
+       1,
+       "If the page showed it first and the server said no, people would see a job that does not exist."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The server",
+    "b": [
+     {
+      "code": "app.post(\"/api/jobs\", (req, res) => {\n  const { title, salary } = req.body;\n  if (!title?.trim()) return res.status(400).json({ error: \"The job needs a title.\" });\n  if (!(salary > 0)) return res.status(400).json({ error: \"The salary must be more than zero.\" });\n  res.status(201).json(db.addJob(title.trim(), salary));\n});"
+     },
+     {
+      "try": [
+       "The page already checks the salary. Why check it again here?",
+       [
+        "It is a habit",
+        "Because anyone can send a message without using the page",
+        "To slow down robots"
+       ],
+       1,
+       "The check in the page helps honest people. The check on the server protects the data."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The database",
+    "b": [
+     {
+      "code": "INSERT INTO jobs (title, salary, type) VALUES (?, ?, ?);"
+     },
+     {
+      "p": "The question marks keep the visitor's words separate from the command. Whatever someone types is stored as text and never obeyed."
+     }
+    ]
+   },
+   {
+    "t": "When things go wrong",
+    "b": [
+     {
+      "table": [
+       [
+        "What happened",
+        "What the person reads"
+       ],
+       [
+        "The server is asleep",
+        "We cannot reach the jobs right now. Try again."
+       ],
+       [
+        "Nothing matches",
+        "No jobs here yet. Clear the filter?"
+       ],
+       [
+        "A field is wrong",
+        "The salary must be more than zero."
+       ]
+      ]
+     },
+     {
+      "why": "Each message says what happened, and what to do next. Nobody has to read the word ‘undefined’."
+     }
+    ]
+   }
+  ]
+ }
+}

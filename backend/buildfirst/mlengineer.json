@@ -1,0 +1,406 @@
+{
+ "course": "ML Engineer",
+ "slug": "ml-engineer",
+ "thing": "finished fraud watch system",
+ "weeks": 16,
+ "lead": "You start with the end. A made-up payment app handles 10,000 payments a day, and about 100 of them are theft. Send the finished system some payments, see what it says, then watch what happens when the world changes. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished system",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Python and Google Colab are free.",
+ "tourIntro": "This is the kind of system you will build. The app, the payments and the numbers are made up for practice. A real system would also need lawyers and a security team.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send all five payments. Which answer surprised you?",
+  "Look at the three cut-offs. Why did the team not choose the one that saves the most?",
+  "Watch October. What changed, the thieves or the model?",
+  "Find the plan for going back. How long does it take?",
+  "Draw your parts map on paper: data, features, model, cut-off, service, record, watch, way back. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You tested the finished system, and drew a map of its parts",
+   "change": "Invent a payment that would fool it.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first judge in an hour",
+   "done": "A few rules in Python give a made-up payment a score, and say why",
+   "change": "Add an honest customer who gets blocked. Repair the rule.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The table",
+   "done": "Six questions about the payments, each answered in one line",
+   "change": "At which hour does theft happen most?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The first model",
+   "done": "A simple model beats ‘everything is fine’, measured by what it finds",
+   "change": "Explain precision with a fishing net.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The cut-off in naira",
+   "done": "A half page says where to draw the line, and what each choice costs",
+   "change": "The team halves. Move the line.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A model with a reason",
+   "done": "Data, model and cut-off lead to one decision that you can defend",
+   "change": "A manager says ‘block them all’. Answer.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The contest",
+   "done": "Three models compared on the same five splits, with their ups and downs",
+   "change": "Which one would you choose if they were equal?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The clean pipe",
+   "done": "Raw payment in, answer out, with no step done by hand",
+   "change": "Find a feature that knows the future. Remove it.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The service",
+   "done": "A program answers in less than a tenth of a second, and refuses nonsense",
+   "change": "Send it hour 99.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The working system",
+   "done": "Pipe, model and service run on another computer from three commands",
+   "change": "A friend runs it. You may not help.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The watch",
+   "done": "Every answer is recorded, and a weekly check compares this week with the training data",
+   "change": "Change the data in secret. Does it notice?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The choice of tools",
+   "done": "One page says where a deep network or a language model would help, and where it would not",
+   "change": "Defend the simple model.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The fraud watch project",
+   "done": "Pipe, service, watch and a one-page report open from one link",
+   "change": "What does it cost, what does it save, and who does it hurt?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second system for a different rare event",
+   "change": "Explain the whole road of one payment, without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "Broken machines, fake reviews, spam messages, or students who may drop out. Think about who is hurt by a wrong answer."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Fraud watch",
+  "brief": "Each payment is checked while the customer waits. Most go through. A few wait for a person to look. No machine here takes anybody's money or closes an account by itself.",
+  "parts": [
+   {
+    "t": "Send it a payment",
+    "b": [
+     {
+      "run": [
+       "Choose a payment",
+       [
+        [
+         "Lunch",
+         "{ \"amount\": 3500, \"hour\": 13, \"account_days\": 420, \"new_device\": false }\n\nscore 0.01   ALLOW\nanswered in 38 ms"
+        ],
+        [
+         "Big, but normal",
+         "{ \"amount\": 250000, \"hour\": 11, \"account_days\": 900, \"new_device\": false }\n\nscore 0.18   ALLOW\nThis person pays this rent every month."
+        ],
+        [
+         "Night, new phone",
+         "{ \"amount\": 180000, \"hour\": 3, \"account_days\": 6, \"new_device\": true }\n\nscore 0.93   ASK A PERSON\nreasons: new device, 3 AM, new account"
+        ],
+        [
+         "In between",
+         "{ \"amount\": 90000, \"hour\": 23, \"account_days\": 40, \"new_device\": true }\n\nscore 0.56   ASK A PERSON\nreasons: new device, late"
+        ],
+        [
+         "Nonsense",
+         "{ \"amount\": -500, \"hour\": 99 }\n\n422\namount must be more than 0\nhour must be 0 to 23"
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "The answer comes with reasons. The person who looks at it can disagree, and the customer can be told something better than ‘the computer said no’."
+     }
+    ]
+   },
+   {
+    "t": "Where we draw the line",
+    "b": [
+     {
+      "p": "Each day: 10,000 payments, about 100 thefts. A theft costs ₦80,000. A person's look costs ₦300."
+     },
+     {
+      "table": [
+       [
+        "Cut-off",
+        "Thefts found",
+        "People must look at",
+        "Saved each day, after costs"
+       ],
+       [
+        "0.2",
+        "92",
+        "900",
+        "₦7,090,000"
+       ],
+       [
+        "<b>0.5</b>",
+        "<b>84</b>",
+        "<b>300</b>",
+        "<b>₦6,630,000</b>"
+       ],
+       [
+        "0.8",
+        "60",
+        "80",
+        "₦4,776,000"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "0.2 saves the most. The team can look at 400 payments a day. What do you do?",
+       [
+        "Choose 0.2 anyway",
+        "Choose 0.5 now, and show the owner what a bigger team would save",
+        "Choose 0.8, to be safe"
+       ],
+       1,
+       "With 900 on the pile, 500 would never be opened, and honest people would wait for days. The table also gives the owner a good reason to hire."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The clean pipe",
+    "b": [
+     {
+      "code": "model = Pipeline([\n    ('prepare', ColumnTransformer([\n        ('numbers', StandardScaler(), ['amount', 'hour', 'account_days']),\n        ('kinds', OneHotEncoder(handle_unknown='ignore'), ['merchant'])])),\n    ('judge', HistGradientBoostingClassifier(random_state=7))])"
+     },
+     {
+      "p": "Preparing and judging are saved as one file. The service cannot prepare a payment in a different way from the training."
+     },
+     {
+      "try": [
+       "A new column makes the model nearly perfect: ‘account closed by bank’.",
+       [
+        "Keep it",
+        "Remove it. It is filled in after the theft is discovered",
+        "Use it only at night"
+       ],
+       1,
+       "At the moment of payment that column is always empty. The model would look brilliant in the notebook and be blind in real life."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The contest",
+    "b": [
+     {
+      "table": [
+       [
+        "Model",
+        "Thefts found, in 100",
+        "Up and down"
+       ],
+       [
+        "Simple line",
+        "71",
+        "± 5"
+       ],
+       [
+        "Forest",
+        "82",
+        "± 3"
+       ],
+       [
+        "Boosting",
+        "84",
+        "± 3"
+       ]
+      ]
+     },
+     {
+      "why": "Forest and boosting are so close that we cannot say which is better. We chose boosting because its file is smaller and it answers faster."
+     }
+    ]
+   },
+   {
+    "t": "The watch",
+    "b": [
+     {
+      "run": [
+       "Look at a month",
+       [
+        [
+         "August",
+         "found 84 in 100    night payments 4%     all normal"
+        ],
+        [
+         "September",
+         "found 83 in 100    night payments 4%     all normal"
+        ],
+        [
+         "October",
+         "found 61 in 100    night payments 15%    ALERT\n\nA new night market opened in the app.\nHonest people now pay at 2 AM."
+        ],
+        [
+         "November",
+         "found 82 in 100    trained again with October's data"
+        ]
+       ]
+      ]
+     },
+     {
+      "try": [
+       "October's alert rings. What is the first step?",
+       [
+        "Train again at once",
+        "Look at what changed, and why",
+        "Turn off the alert"
+       ],
+       1,
+       "Training again on data you do not understand can teach the model the wrong lesson. Here the reason was good news: a new market."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The way back",
+    "b": [
+     {
+      "ol": [
+       "Keep the last three models, with their dates.",
+       "Send the old and the new one the same payments for a week. Only the old one decides.",
+       "If the new one is worse, change one line. The old one is back in a minute."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Who can it hurt?",
+    "b": [
+     {
+      "p": "About 216 honest people wait each day because of us. That number is in the report, beside the money."
+     },
+     {
+      "ul": [
+       "They wait 20 minutes at most.",
+       "They get a clear message.",
+       "A person decides, and they can complain to a person.",
+       "We check each month if one group of people waits more often than others."
+      ]
+     },
+     {
+      "why": "300 looks minus 84 thefts is 216 honest customers. A system that hides this number will never get better at it."
+     }
+    ]
+   }
+  ]
+ }
+}

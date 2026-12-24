@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorLink: the finished project · The Mentorine School</title>
+<meta name="description" content="MentorLink: the finished practice project for Software Development (Full).">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>MentorLink</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">People join, choose a course and keep going. It is small enough for one person to build in this course, and it has every part that a big product has.</p>
+  <style>.ml .it{border-top:1px solid var(--line-soft);padding:.8rem 0;color:var(--ink)}.ml .rw{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.ml small{display:block;color:var(--ink-soft)}.ml .pb{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden;margin-top:.7rem}.ml .pb i{display:block;height:100%;background:var(--accent);transition:width .35s}@media(prefers-reduced-motion:reduce){.ml .pb i{transition:none}}</style>
+  <section class="k-demo ml" aria-label="MentorLink practice platform">
+  <h2 style="font-size:1.4rem;margin-bottom:.8rem">Welcome back, Ruth</h2><div id="mlL"></div>
+  <p style="font-size:.85rem">What happens behind the page</p><pre class="k-code" id="mlM" role="status" tabindex="0">Join a course and watch this window.</pre>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},C=[["First steps in Python","Beginner",4],["Pages with React","Intermediate",6],["Work with data","Beginner",5]],E={};
+  function el(g,o,to){var e=document.createElement(g);for(var k in o)k==="on"?e.onclick=o[k]:e[k]=o[k];to.appendChild(e);return e}
+  function say(a,b,c){$("mlM").textContent="page      "+a+"\nserver    "+b+"\ndatabase  "+c}
+  function draw(focus){$("mlL").textContent="";C.forEach(function(c,i){var d=el("div",{className:"it"},$("mlL")),r=el("div",{className:"rw"},d),w=el("div",{textContent:c[0]},r),n=E[i],x=n!==undefined;el("small",{textContent:x?n+" of "+c[2]+" lessons"+(n===c[2]?". Finished!":""):c[1]+", "+c[2]+" lessons"},w);var b=el("div",{className:"rw"},r);
+  if(!x||n<c[2])el("button",{type:"button",id:"ml"+i,textContent:x?"Finish lesson "+(n+1):"Join",ariaLabel:(x?"Finish lesson "+(n+1)+" of ":"Join ")+c[0],on:function(){if(!x){E[i]=0;say("POST /api/enrolments { course: "+(i+1)+" }","201 Created","+1 row in enrolments, 0 lessons done")}else{E[i]=n+1;say("PUT /api/courses/"+(i+1)+"/progress","200 OK { done: "+(n+1)+", of: "+c[2]+" }","completed_lessons: "+n+" → "+(n+1))}draw(i)}},b);
+  if(x)el("button",{type:"button",textContent:"Join again",ariaLabel:"Join "+c[0]+" again",on:function(){say("POST /api/enrolments { course: "+(i+1)+" }","409 Conflict: you are already in this course","nothing changed. The pair (user, course) must be unique")}},b);
+  if(x){var p=el("div",{className:"pb"},d);el("i",{},p).style.width=n/c[2]*100+"%"}});if(focus!==undefined&&$("ml"+focus))$("ml"+focus).focus({preventScroll:true})}
+  draw()})();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The parts</a></li><li><a class="bf-chip" href="#p2">2. The tables</a></li><li><a class="bf-chip" href="#p3">3. One tap, all the way</a></li><li><a class="bf-chip" href="#p4">4. The login</a></li><li><a class="bf-chip" href="#p5">5. The proof</a></li><li><a class="bf-chip" href="#p6">6. Two languages, one product</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>The parts</h3><table class="k-t"><thead><tr><th scope="col">Part</th><th scope="col">Made with</th><th scope="col">Where you learn it</th></tr></thead><tbody><tr><td data-l="Part">Face</td><td data-l="Made with">HTML, CSS, JavaScript or React</td><td data-l="Where you learn it">Parts 2, 5 and 6</td></tr><tr><td data-l="Part">Server</td><td data-l="Made with">Node.js and Express</td><td data-l="Where you learn it">Part 8</td></tr><tr><td data-l="Part">Memory</td><td data-l="Made with">SQLite</td><td data-l="Where you learn it">Part 9</td></tr><tr><td data-l="Part">Login</td><td data-l="Made with">Scrambled passwords and sessions</td><td data-l="Where you learn it">Part 13</td></tr><tr><td data-l="Part">Proof</td><td data-l="Made with">Tests that run on every push</td><td data-l="Where you learn it">Parts 10 and 11</td></tr><tr><td data-l="Part">Live address</td><td data-l="Made with">A server on the internet</td><td data-l="Where you learn it">Part 11</td></tr></tbody></table></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The tables</h3><pre class="k-code" tabindex="0">users        id, name, email (unique), password_hash
+courses      id, title, level, lessons
+enrolments   id, user_id -&gt; users, course_id -&gt; courses,
+             completed_lessons,  UNIQUE (user_id, course_id)</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>Someone taps ‘Join’ twice, very fast. What stops two enrolments?</h4><div><button type="button" aria-pressed="false">The button goes grey</button><button type="button" aria-pressed="false">The database refuses the same person and course twice</button><button type="button" aria-pressed="false">Nothing</button></div><p role="status" data-say="The grey button helps, and it can be too slow. The rule in the database holds even when two messages arrive at the same moment."></p></div><details><summary>Why it works</summary><p>Progress belongs to a person in a course, so it lives in the table that joins them. It would fit in neither of the others.</p></details></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>One tap, all the way</h3><ol><li>You tap ‘Finish lesson’.</li><li>The page sends: finish one lesson in course 2.</li><li>The server asks: who are you, and did you join course 2?</li><li>The database adds one, and never more than the course has.</li><li>The server answers with the new number.</li><li>The page moves the bar.</li></ol><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The page could move the bar at once, before the server answers. Is that good?</h4><div><button type="button" aria-pressed="false">Never</button><button type="button" aria-pressed="false">Yes, if it goes back and says so when the server refuses</button><button type="button" aria-pressed="false">Always, nobody will notice</button></div><p role="status" data-say="It feels faster, and most of the time the server agrees. What matters is being honest the one time that it does not."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The login</h3><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>How do you store a password?</h4><div><button type="button" aria-pressed="false">As it is, in a safe table</button><button type="button" aria-pressed="false">Scrambled, so that nobody can read it, not even you</button><button type="button" aria-pressed="false">In the browser</button></div><p role="status" data-say="When the person signs in, you scramble what they typed and compare the two. If the table is stolen, the passwords are not simply lying there."></p></div><p>When someone gets it wrong, the page says ‘Email or password is not right’. It does not say which one, so nobody can use it to find out who has an account.</p></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The proof</h3><table class="k-t"><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><td data-l="Test">You cannot join twice</td><td data-l="Result">Pass</td></tr><tr><td data-l="Test">Progress never goes above 100%</td><td data-l="Result">Pass</td></tr><tr><td data-l="Test">You cannot see another person's progress</td><td data-l="Result">Pass</td></tr><tr><td data-l="Test">Signed out means signed out</td><td data-l="Result">Pass</td></tr></tbody></table></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>Two languages, one product</h3><p>The page and the server speak JavaScript. A small Python program reads the enrolments each night and writes one line for the owner:</p><pre class="k-code" tabindex="0">23 people learned today. 4 have been away for 7 days.</pre><details><summary>Why it works</summary><p>They never share code. They share a table and an agreed shape for the data, and that is how big companies join hundreds of programs.</p></details></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"software-development-full",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

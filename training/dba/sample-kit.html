@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The shop's memory: the finished project · The Mentorine School</title>
+<meta name="description" content="The shop's memory: the finished practice project for Database Administrator.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The shop's memory</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Everything this shop knows is here: who bought what, when, and what is left. This is how it is kept clean, quick and safe.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Ask it something</a></li><li><a class="bf-chip" href="#p2">2. Try to break it</a></li><li><a class="bf-chip" href="#p3">3. The money</a></li><li><a class="bf-chip" href="#p4">4. The speed</a></li><li><a class="bf-chip" href="#p5">5. The doors</a></li><li><a class="bf-chip" href="#p6">6. The rescue</a></li><li><a class="bf-chip" href="#p7">7. The health</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 7</div><h3>Ask it something</h3><div class="k-run"><h4>Choose a question</h4><div><button type="button" aria-pressed="false" data-out="SELECT p.name, SUM(i.qty) AS sold, SUM(i.qty * i.price) AS money
+FROM order_items i JOIN products p ON p.id = i.product_id
+GROUP BY p.name ORDER BY money DESC;
+
+Shirt   120    960,000
+Shoes    45    810,000
+Bag      60    720,000">What did we sell?</button><button type="button" aria-pressed="false" data-out="SELECT SUM(qty * price) FROM order_items;
+
+2,490,000">How much in all?</button><button type="button" aria-pressed="false" data-out="SELECT c.name FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+
+Peter
+Ruth">Who never bought?</button><button type="button" aria-pressed="false" data-out="SELECT name, stock FROM products WHERE stock &lt; 5;
+
+Bag     3">What is running out?</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div><details><summary>Why it works</summary><p>Shirts sold most, and shoes made nearly as much money with far fewer sales. One table answers both questions.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 7</div><h3>Try to break it</h3><div class="k-run"><h4>Do something wrong</h4><div><button type="button" aria-pressed="false" data-out="INSERT INTO order_items (order_id, product_id, qty, price) VALUES (9, 999, 1, 100);
+
+ERROR: product 999 does not exist">Sell a ghost</button><button type="button" aria-pressed="false" data-out="... qty = -2
+
+ERROR: qty must be more than 0">Sell minus two</button><button type="button" aria-pressed="false" data-out="INSERT INTO customers (name, email) VALUES (&#x27;Ada&#x27;, &#x27;ada@example.com&#x27;);
+
+ERROR: this email is already used">Same email twice</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div><p>The messages are shortened here. The rules live in the database, so every app that touches it has to obey them.</p></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 7</div><h3>The money</h3><pre class="k-code" tabindex="0">BEGIN;
+UPDATE accounts SET balance = balance - 5000 WHERE id = 1;
+UPDATE accounts SET balance = balance + 5000 WHERE id = 2;
+COMMIT;</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The power fails between the two updates.</h4><div><button type="button" aria-pressed="false">₦5,000 has disappeared</button><button type="button" aria-pressed="false">Nothing has changed. The first step is undone</button><button type="button" aria-pressed="false">Account 2 got the money twice</button></div><p role="status" data-say="Everything between BEGIN and COMMIT happens together or not at all. That promise is why banks use databases like this one."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 7</div><h3>The speed</h3><table class="k-t"><thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td data-l="">How it looks</td><td data-l="Before">Reads all 1,000,000 rows</td><td data-l="After">Goes straight to 40 rows</td></tr><tr><td data-l="">Time</td><td data-l="Before">412 ms</td><td data-l="After">3 ms</td></tr></tbody></table><pre class="k-code" tabindex="0">CREATE INDEX idx_orders_customer ON orders (customer_id);</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>So we should index every column.</h4><div><button type="button" aria-pressed="false">Yes, faster is better</button><button type="button" aria-pressed="false">No, each index makes saving slower and takes space</button><button type="button" aria-pressed="false">Only on Mondays</button></div><p role="status" data-say="An index is like the one at the back of a book. It helps you find things, and someone has to update it each time a page changes."></p></div></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 7</div><h3>The doors</h3><table class="k-t"><thead><tr><th scope="col">Role</th><th scope="col">Read</th><th scope="col">Add and change</th><th scope="col">Delete a table</th></tr></thead><tbody><tr><td data-l="Role">shop_app</td><td data-l="Read">Yes</td><td data-l="Add and change">Yes</td><td data-l="Delete a table">No</td></tr><tr><td data-l="Role">reporter</td><td data-l="Read">Yes</td><td data-l="Add and change">No</td><td data-l="Delete a table">No</td></tr><tr><td data-l="Role">owner</td><td data-l="Read">Yes</td><td data-l="Add and change">Yes</td><td data-l="Delete a table">Yes, and used by nobody each day</td></tr></tbody></table></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 7</div><h3>The rescue</h3><ol><li>Say that the shop is paused.</li><li>Make a new empty database. Do not touch the broken one.</li><li>Load last night's backup.</li><li>Count the orders, and compare with the number in the backup log.</li><li>Point the shop to the new one. Then say so.</li></ol><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The backup ran every night for a year. Nobody has ever tried to restore one.</h4><div><button type="button" aria-pressed="false">We are safe</button><button type="button" aria-pressed="false">We have files, and we do not yet know if they work</button><button type="button" aria-pressed="false">We need more backups</button></div><p role="status" data-say="A backup is proved by a restore. We practise on the first Monday of each month, and the last one took 18 minutes."></p></div><details><summary>Why it works</summary><p>With one backup each night, the shop could lose up to a day of orders. The owner knows this number and agreed to it.</p></details></section><section class="bf-card k-part" id="p7"><div class="bf-step-label">Part 7 of 7</div><h3>The health</h3><table class="k-t"><thead><tr><th scope="col">Look at</th><th scope="col">How often</th><th scope="col">Worry when</th></tr></thead><tbody><tr><td data-l="Look at">Free disk</td><td data-l="How often">Each day</td><td data-l="Worry when">Less than 20%</td></tr><tr><td data-l="Look at">Slowest questions</td><td data-l="How often">Each week</td><td data-l="Worry when">Over 1 second</td></tr><tr><td data-l="Look at">Last good backup</td><td data-l="How often">Each day</td><td data-l="Worry when">Older than 26 hours</td></tr><tr><td data-l="Look at">Failed logins</td><td data-l="How often">Each day</td><td data-l="Worry when">More than 20</td></tr></tbody></table></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"database-admin",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

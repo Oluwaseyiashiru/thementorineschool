@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus market: the finished project · The Mentorine School</title>
+<meta name="description" content="Campus market: the finished practice project for Mobile App Developer.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>Campus market</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Students sell books, fans and shoes to each other. Most of them are on slow internet, on small phones, between two classes. Every screen here was made for that moment.</p>
+  <style>
+  .cm{width:min(100%,350px);height:600px;margin:0 auto 1.8rem;border:8px solid var(--ink);border-radius:34px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
+  .cm header{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line-soft)}.cm header strong{font:500 1.2rem 'Fraunces',serif}.cm main{flex:1;overflow:auto;padding:.8rem 1rem;display:block}.bf .cm p{margin:0 0 .6rem}
+  .cm button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer;padding:.3rem .8rem}.cm button[aria-pressed=true]{border:2px solid var(--accent)}.cm .it{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--line-soft)}.cm small{display:block;color:var(--ink-soft)}.cm .sk{height:52px;border-radius:10px;background:var(--line-soft);margin:.6rem 0}
+  .cm nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-soft);position:static;background:none}.cm nav button{border:0;border-radius:0;min-height:54px;background:none}.cm nav button[aria-pressed=true]{border:0;color:var(--bf-link);box-shadow:inset 0 3px var(--accent)}.cm .nt{background:var(--bf-green-wash);padding:.6rem .8rem;border-radius:10px}.cm label{display:block;font-size:.88rem;margin-bottom:.7rem}.cm input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 1rem 'DM Sans',sans-serif;padding:0 .8rem}.bf .cm .er{color:#B3261E;font-size:.9rem}html[data-theme=night] .bf .cm .er{color:#FF9B90}
+  </style>
+  <section class="cm" aria-label="Campus market practice app"><header><strong>Campus market</strong><button type="button" id="cmA" aria-pressed="false">Airplane mode</button></header><main id="cmM" aria-live="polite"></main><nav id="cmN" aria-label="App tabs"></nav></section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},off=false,tab="Shop",t,cart=[],I=[["Desk fan",12000],["Chemistry book",4500],["White shoes, size 42",15000],["Rice cooker",18000]],n=function(x){return "₦"+x.toLocaleString("en-NG")};
+  function el(g,o,to){var e=document.createElement(g);for(var k in o)k==="on"?e.onclick=o[k]:e[k]=o[k];(to||$("cmM")).appendChild(e);return e}
+  function row(i,label,fn){var r=el("div",{className:"it"}),d=el("div",{textContent:i[0]},r);el("small",{textContent:n(i[1])},d);el("button",{type:"button",textContent:label,ariaLabel:label+" "+i[0],on:fn},r)}
+  function shop(load){clearTimeout(t);var m=$("cmM");m.textContent="";if(load&&!off){for(var k=0;k<4;k++)el("div",{className:"sk"});t=setTimeout(shop,700);return}
+  if(off)el("p",{className:"nt",textContent:"No internet. These are the items from before."});I.forEach(function(i){row(i,"Add",function(){cart.push(i);tabs()})});el("button",{type:"button",textContent:"Load again",on:function(){shop(true)}}).style.marginTop=".8rem"}
+  function sell(){$("cmM").textContent="";var a=el("input",{maxLength:30},el("label",{textContent:"What are you selling?"})),p=el("input",{inputMode:"numeric",maxLength:8},el("label",{textContent:"Price in naira"})),e=el("p",{className:"er",role:"alert"});el("button",{type:"button",textContent:"Put it in the shop",on:function(){var v=+p.value.replace(/[,\s₦]/g,"");e.textContent=!a.value.trim()?"Give it a name first.":!(v>0)?"Add a price, in numbers.":off?"No internet. What you typed is still here. Try again when you are back.":"";if(e.textContent)return;I.unshift([a.value.trim(),v]);go("Shop")}})}
+  function basket(){$("cmM").textContent="";if(!cart.length){el("p",{textContent:"Your cart is empty. Find something in the shop."});return}cart.forEach(function(i,k){row(i,"Remove",function(){cart.splice(k,1);basket();tabs()})});el("p",{textContent:"Total: "+n(cart.reduce(function(a,i){return a+i[1]},0))}).style.margin="1rem 0";el("button",{type:"button",textContent:"Pay, for practice",on:function(){if(off){el("p",{className:"er",textContent:"No internet, so nothing was paid. Your cart is safe."});return}cart=[];tabs();$("cmM").textContent="";el("p",{className:"nt",textContent:"Done. The seller has been told. No real money moved."})}})}
+  function tabs(){$("cmN").textContent="";["Shop","Sell","Cart"].forEach(function(x){el("button",{type:"button",textContent:x==="Cart"&&cart.length?"Cart "+cart.length:x,on:function(){go(x)}},$("cmN")).setAttribute("aria-pressed",x===tab)})}
+  function go(x){clearTimeout(t);tab=x;tabs();x==="Shop"?shop(true):x==="Sell"?sell():basket()}
+  $("cmA").onclick=function(){off=!off;this.setAttribute("aria-pressed",off);if(tab==="Shop")shop(!off)};go("Shop")})();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The screens</a></li><li><a class="bf-chip" href="#p2">2. The four moods of a list</a></li><li><a class="bf-chip" href="#p3">3. The code of one card</a></li><li><a class="bf-chip" href="#p4">4. The questions an app asks</a></li><li><a class="bf-chip" href="#p5">5. The account</a></li><li><a class="bf-chip" href="#p6">6. On a real phone</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>The screens</h3><table class="k-t"><thead><tr><th scope="col">Screen</th><th scope="col">The one thing it is for</th></tr></thead><tbody><tr><td data-l="Screen">Shop</td><td data-l="The one thing it is for">Find something in ten seconds</td></tr><tr><td data-l="Screen">Item</td><td data-l="The one thing it is for">Decide</td></tr><tr><td data-l="Screen">Sell</td><td data-l="The one thing it is for">Put something up in under a minute</td></tr><tr><td data-l="Screen">Cart</td><td data-l="The one thing it is for">Check and pay</td></tr><tr><td data-l="Screen">Profile</td><td data-l="The one thing it is for">My items, and sign out</td></tr></tbody></table><details><summary>Why it works</summary><p>Each screen has one job. When a screen has two, people stop to think, and many of them leave.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The four moods of a list</h3><table class="k-t"><thead><tr><th scope="col">Mood</th><th scope="col">What people see</th></tr></thead><tbody><tr><td data-l="Mood">Loading</td><td data-l="What people see">Grey shapes where the items will be</td></tr><tr><td data-l="Mood">Here it is</td><td data-l="What people see">The items</td></tr><tr><td data-l="Mood">Empty</td><td data-l="What people see">‘Nothing here yet. Sell the first one?’</td></tr><tr><td data-l="Mood">Failed</td><td data-l="What people see">‘No internet. These are the items from 10 minutes ago.’</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The internet is gone and the list was loaded ten minutes ago.</h4><div><button type="button" aria-pressed="false">Show an error</button><button type="button" aria-pressed="false">Show the old list, and say that it is old</button><button type="button" aria-pressed="false">Show a spinning circle until it returns</button></div><p role="status" data-say="An old list is still useful. The note keeps it honest, because something may have been sold since."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The code of one card</h3><pre class="k-code" tabindex="0">function ItemCard({ item, onAdd }) {
+  return (
+    &lt;View style={styles.card}&gt;
+      &lt;Text style={styles.name}&gt;{item.name}&lt;/Text&gt;
+      &lt;Text&gt;₦{item.price.toLocaleString()}&lt;/Text&gt;
+      &lt;Pressable onPress={() =&gt; onAdd(item)} style={styles.button}&gt;
+        &lt;Text&gt;Add to cart&lt;/Text&gt;
+      &lt;/Pressable&gt;
+    &lt;/View&gt;
+  );
+}</pre><p>One card, used for every item. When the button changes, it changes everywhere.</p></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The questions an app asks</h3><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>When should the app ask to use the camera?</h4><div><button type="button" aria-pressed="false">When it opens for the first time</button><button type="button" aria-pressed="false">When the person taps ‘Add a photo’</button><button type="button" aria-pressed="false">Never</button></div><p role="status" data-say="At that moment the reason is obvious. When an app asks at the start, people do not know why, and many say no for ever."></p></div><p>If the answer is no, the seller can still post without a photo.</p></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The account</h3><p>The phone keeps a key after you sign in. It is stored in the phone's own safe, and never beside the ordinary settings.</p><div class="k-try" data-ok="2"><span class="bf-step-label">What would you do?</span><h4>Where do you check that only the seller can change a price?</h4><div><button type="button" aria-pressed="false">In the app, by hiding the button</button><button type="button" aria-pressed="false">On the server</button><button type="button" aria-pressed="false">In both places, and the server has the last word</button></div><p role="status" data-say="Hiding the button is polite. The server is what stops a person who sends the message without your app."></p></div></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>On a real phone</h3><ul><li>Buttons are at least 44 points tall.</li><li>Text grows when the phone's text size is set to large.</li><li>The whole app works with one hand.</li><li>It opens in under two seconds on a cheap phone.</li></ul><p>Three students tried it. Two of them looked for ‘Sell’ at the top. It moved to the middle of the bottom bar that same day.</p></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"mobile-developer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

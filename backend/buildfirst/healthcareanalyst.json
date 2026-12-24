@@ -1,0 +1,405 @@
+{
+ "course": "Healthcare Analyst",
+ "slug": "healthcare-analyst",
+ "thing": "finished hospital report",
+ "weeks": 10,
+ "lead": "You start with the end. At a made-up hospital, Ward A looks worse than Ward B, and somebody wants to blame Ward A. Open the finished report, look at the same numbers a second way, and watch the story turn around. Then draw a map of its parts, and make your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished report",
+ "need": "A phone is enough for modules 0 to 2. You need a laptop with Google Sheets or Excel for the rest. Use only made-up or public data.",
+ "tourIntro": "This is the kind of report you will build. The hospital, the wards and every number are made up for practice. Nobody in it is a real patient.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Look at the first table. Which ward would you blame?",
+  "Tap the age groups. What happened to your answer?",
+  "Read the finding about phone calls. Does it say that calls prevent returns?",
+  "Work out the cost of the calls yourself. Would you pay it?",
+  "Draw your parts map on paper: question, data, privacy, cleaning, comparison, cost, dashboard, decision. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You read the finished report, and drew a map of its parts",
+   "change": "Explain Ward A to someone in two sentences.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first health question in an hour",
+   "done": "A small public table answered one question, with one honest sentence",
+   "change": "Add what the table cannot tell you.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The role",
+   "done": "You can say who asks this analyst for help, and what they decide with the answer",
+   "change": "Name one question that data should not answer alone.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The hospital",
+   "done": "One drawing follows a patient from the door to going home, and shows who pays",
+   "change": "Mark where the longest wait usually is.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The data and the privacy",
+   "done": "A page lists your sources, and what you removed so that nobody can be recognised",
+   "change": "One person in a small village has a rare illness. What do you do?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A question worth asking",
+   "done": "Question, place and data fit on one page, and privacy is settled first",
+   "change": "Make the question narrower.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The clean table",
+   "done": "Missing and strange values are found, and each decision is written down",
+   "change": "Someone is 212 years old. Keep, repair or remove?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The outcome",
+   "done": "Two groups are compared fairly, and you checked who is in each group",
+   "change": "Split by age. Does the story survive?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The operation",
+   "done": "One finding about time, beds or money, with the numbers behind it",
+   "change": "Show it per patient, then in total. Which is fairer?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The first findings",
+   "done": "Three findings, each with a number, a limit and a next step",
+   "change": "Remove the words ‘caused’ and ‘because of’. What can you still say?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The quality page",
+   "done": "Four measures with a definition and a target",
+   "change": "Two hospitals define ‘return’ differently. What happens to the comparison?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The report",
+   "done": "One dashboard and one page that a busy nurse can read standing up",
+   "change": "Put the decision in the first line.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The hospital report",
+   "done": "Question, method, findings, dashboard and limits open from one link",
+   "change": "The director has three minutes. Which table do you show?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second report on a different health question, with public data",
+   "change": "Defend one number against a friend who does not believe it.",
+   "read": [
+    9
+   ],
+   "ideas": "Vaccination by state, clinic waiting times, malaria through the seasons, or missed appointments. Public or made-up data only."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Who comes back?",
+  "brief": "St Anne is a made-up hospital. Last quarter 500 patients went home, and 64 were back within 30 days. The director asked one question: is Ward A sending people home too early?",
+  "parts": [
+   {
+    "t": "The answer first",
+    "b": [
+     {
+      "ul": [
+       "<b>Ward A is not worse.</b> It looks after more old people, and old people come back more often everywhere.",
+       "<b>Patients who got a phone call came back less often:</b> 8% against 20%.",
+       "<b>What we suggest:</b> call every patient within two days, for three months, and measure again."
+      ]
+     },
+     {
+      "why": "The decision comes first. A director who stops reading after three lines still has what they need."
+     }
+    ]
+   },
+   {
+    "t": "The comparison",
+    "b": [
+     {
+      "run": [
+       "Look at it two ways",
+       [
+        [
+         "All patients",
+         "            went home   came back   rate\nWard A         200          30       15.0%\nWard B         300          34       11.3%\n\nWard A looks worse."
+        ],
+        [
+         "Aged 65 and over",
+         "            went home   came back   rate\nWard A         150          27       18%\nWard B         100          20       20%\n\nWard A is a little better."
+        ],
+        [
+         "Under 65",
+         "            went home   came back   rate\nWard A          50           3        6%\nWard B         200          14        7%\n\nWard A is a little better again."
+        ]
+       ]
+      ]
+     },
+     {
+      "try": [
+       "How can Ward A be better in both groups, and worse in total?",
+       [
+        "Somebody typed a number wrong",
+        "Three in four of its patients are old, against one in three in Ward B",
+        "It is only luck"
+       ],
+       1,
+       "Old patients come back more often, and Ward A has many more of them. Its total is pulled up by who it treats. This is why we adjust for risk."
+      ]
+     },
+     {
+      "why": "The gaps inside each age group are small, so we say ‘not worse’. We do not say ‘better’."
+     }
+    ]
+   },
+   {
+    "t": "The phone calls",
+    "b": [
+     {
+      "table": [
+       [
+        "",
+        "Went home",
+        "Came back",
+        "Rate"
+       ],
+       [
+        "Got a call",
+        "300",
+        "24",
+        "8%"
+       ],
+       [
+        "No call",
+        "200",
+        "40",
+        "20%"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Can we write that calls prevent returns?",
+       [
+        "Yes, 8% is much lower than 20%",
+        "No. Healthier patients may be easier to reach by phone, so we should test it",
+        "No, because the numbers are too small to mention"
+       ],
+       1,
+       "The two groups may be different in ways we did not measure. The data gives a good reason to try it, and a trial gives the proof."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The money",
+    "b": [
+     {
+      "p": "One return costs about ₦180,000. Last quarter 64 returns cost ₦11,520,000."
+     },
+     {
+      "p": "Calling the 200 patients who were missed would cost ₦500 each, which is ₦100,000."
+     },
+     {
+      "why": "If the calls stop only one patient from coming back, they have paid for themselves. That is why the suggestion is safe, even though the proof is not complete."
+     }
+    ]
+   },
+   {
+    "t": "The data and the privacy",
+    "b": [
+     {
+      "table": [
+       [
+        "We removed",
+        "We kept instead"
+       ],
+       [
+        "Names and phone numbers",
+        "A random number"
+       ],
+       [
+        "Date of birth",
+        "An age group"
+       ],
+       [
+        "Home address",
+        "Nothing. We did not need it"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A doctor asks for the list of patients who came back, by email.",
+       [
+        "Send it, they are a doctor",
+        "Send it with the names in small letters",
+        "Ask what it is for, and use the hospital's own secure system if they are allowed to see it"
+       ],
+       2,
+       "Being a doctor is not enough. The person must need it for the patient's care, and email is the wrong road."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The clean table",
+    "b": [
+     {
+      "table": [
+       [
+        "Problem",
+        "How many",
+        "What we did"
+       ],
+       [
+        "Same patient twice",
+        "7",
+        "Kept the last record"
+       ],
+       [
+        "Age missing",
+        "4",
+        "Found it in the admission book"
+       ],
+       [
+        "Age 212",
+        "1",
+        "A typing mistake for 21, checked with the ward"
+       ],
+       [
+        "Went home before arriving",
+        "2",
+        "Dates were swapped. Corrected with the ward"
+       ]
+      ]
+     },
+     {
+      "p": "After cleaning there were 500 patients."
+     }
+    ]
+   },
+   {
+    "t": "The quality page",
+    "b": [
+     {
+      "table": [
+       [
+        "Measure",
+        "Now",
+        "Target",
+        "How we count it"
+       ],
+       [
+        "Back within 30 days",
+        "12.8%",
+        "10%",
+        "Any return, for any reason"
+       ],
+       [
+        "Called within 2 days",
+        "60%",
+        "95%",
+        "We spoke to the patient or their family"
+       ],
+       [
+        "Went home before noon",
+        "38%",
+        "50%",
+        "Time on the discharge form"
+       ],
+       [
+        "Would recommend us",
+        "81%",
+        "85%",
+        "Answered 9 or 10"
+       ]
+      ]
+     },
+     {
+      "why": "The last column prevents arguments. Two people who count in different ways will never agree on the number."
+     }
+    ]
+   }
+  ]
+ }
+}

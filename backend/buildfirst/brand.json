@@ -1,0 +1,395 @@
+{
+ "course": "Brand Designer",
+ "slug": "brand-designer",
+ "thing": "finished brand identity",
+ "weeks": 8,
+ "lead": "You start with the end. Kettle Lane is a made-up tea company with a name, a voice, a logo and a book of rules that keep it recognisable everywhere. Open the finished brand, switch it from paper to night to one colour, and draw a map of its parts. Then build a brand of your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished brand",
+ "need": "A phone and paper are enough for modules 0 to 4. A laptop helps from the logo onwards. Figma has a free version.",
+ "tourIntro": "This is the kind of identity you will build. The company and its people are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Switch the logo between its four versions. What never changes?",
+  "Read the personality. Then read the voice. Can you hear the same person?",
+  "Cover the logo with your thumb and look at the packet. Would you still know the brand?",
+  "Answer the What would you do? questions. Which rule helped you decide?",
+  "Draw your parts map on paper: strategy, name, voice, logo, colour, type, pictures, packaging, rules. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You explored the finished brand and drew a map of its parts",
+   "change": "Find the one line of strategy that explains the logo.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first brand in an hour",
+   "done": "A name, one promise and three words of personality for something near you",
+   "change": "Swap one word for its opposite. What would change on the sign?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Three brands under the lens",
+   "done": "You explained how three real brands stay recognisable, and one of them is local",
+   "change": "Remove the logo from each. What is still theirs?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The strategy",
+   "done": "One page says who it is for, what it promises, how it behaves and who else is out there",
+   "change": "Say it in one sentence to someone who will buy it.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The name and the voice",
+   "done": "A name with a reason, one tagline, and a voice with do and don't examples",
+   "change": "Write a sorry message in that voice.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The brand on paper",
+   "done": "Strategy, name and voice agree, before anything is drawn",
+   "change": "Give the page to a friend. Which three words do they remember?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The logo",
+   "done": "Twenty sketches became one logo that still works at 16 pixels and in one colour",
+   "change": "Make it smaller until it breaks. Fix that size.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The colours and the type",
+   "done": "A small palette with a job for each colour, and two fonts with clear sizes",
+   "change": "Check your text colours for contrast. Repair one that fails.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The visual language",
+   "done": "A picture style and one shape or pattern that belongs only to this brand",
+   "change": "Show the pattern alone. Does it still feel like the brand?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The kit of parts",
+   "done": "Logo, colour, type and pictures sit on one sheet and look like one family",
+   "change": "Take one thing away. Is it stronger?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The brand in the world",
+   "done": "Packaging, a card, a sign and three posts, all from the same kit",
+   "change": "Someone asks for a T-shirt. Make it in ten minutes.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The brand book",
+   "done": "A short PDF that lets a stranger use the brand without calling you",
+   "change": "Give it to a friend and ask for one poster. What did they get wrong?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The case study",
+   "done": "The story from problem to finished brand opens from a link, with your sketches in it",
+   "change": "The client has two minutes. Which three pictures do you show?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second identity with a personality far from the first",
+   "change": "Explain every choice with a reason from the strategy, without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "A school, a barber, a water company, a podcast or a church choir. Choose one that should feel nothing like your first."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Kettle Lane",
+  "brief": "Tea grown on cool hills, sold to people who drink it at the end of a long day. The owners had good tea and a plain white packet. This is the brand that gave it a face.",
+  "parts": [
+   {
+    "t": "The strategy",
+    "b": [
+     {
+      "table": [
+       [
+        "Question",
+        "Answer"
+       ],
+       [
+        "Who is it for?",
+        "People who work late and want ten quiet minutes"
+       ],
+       [
+        "What do we promise?",
+        "A slower evening"
+       ],
+       [
+        "How do we behave?",
+        "Warm, unhurried, a little funny"
+       ],
+       [
+        "Who else is there?",
+        "Cheap tea bags, and foreign tins that cost too much"
+       ],
+       [
+        "What makes us different?",
+        "Every packet names the hill it came from"
+       ]
+      ]
+     },
+     {
+      "why": "Everything below comes from this table. When two ideas fight, the one that feels unhurried wins."
+     }
+    ]
+   },
+   {
+    "t": "The name and the voice",
+    "b": [
+     {
+      "p": "<b>The name:</b> a kettle is where the tea starts, and a lane is a road nobody rushes down."
+     },
+     {
+      "p": "<b>The tagline:</b> Take the slow road home."
+     },
+     {
+      "table": [
+       [
+        "We say",
+        "We never say"
+       ],
+       [
+        "Your water is ready. You can sit down now.",
+        "Boost your evening routine!"
+       ],
+       [
+        "We sent the wrong tea. The right one leaves today, and you can keep both.",
+        "We apologise for any inconvenience caused."
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The shop is closed for a holiday. Which sign is Kettle Lane?",
+       [
+        "CLOSED. NO ENTRY.",
+        "We are out drinking tea. Back on Monday.",
+        "Dear valued customers, kindly be informed that we are closed"
+       ],
+       1,
+       "It is warm, short and a little funny. The first is cold and the last could belong to anyone."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The logo",
+    "b": [
+     {
+      "p": "One line makes the kettle, the steam and the lane. It was the 23rd sketch."
+     },
+     {
+      "ul": [
+       "Keep a space around it as wide as the kettle's lid.",
+       "Smaller than 16 pixels wide, use the symbol alone.",
+       "Never stretch it, tilt it or add a shadow."
+      ]
+     },
+     {
+      "try": [
+       "It has to be stamped on a wooden box in one colour. What do you do?",
+       [
+        "Send the full-colour file and hope",
+        "Use the one-colour version, which was drawn for this",
+        "Print a sticker instead"
+       ],
+       1,
+       "A logo that only works in colour is unfinished. The one-colour version is part of the system."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The colours and the type",
+    "b": [
+     {
+      "table": [
+       [
+        "Colour",
+        "Code",
+        "Its job"
+       ],
+       [
+        "Leaf",
+        "#1F4D3A",
+        "The brand's main colour"
+       ],
+       [
+        "Clay",
+        "#C4562E",
+        "One small thing on each page"
+       ],
+       [
+        "Milk",
+        "#F6EFE2",
+        "Backgrounds"
+       ],
+       [
+        "Night",
+        "#15201B",
+        "Text"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Type:</b> a soft serif for headlines, and a plain sans for everything that must be read quickly."
+     },
+     {
+      "why": "Clay is loud, so it appears once. When everything is loud, nobody hears the one thing that matters."
+     }
+    ]
+   },
+   {
+    "t": "The pictures",
+    "b": [
+     {
+      "p": "Evening light. Hands, steam and wooden tables. Nobody looks at the camera, because we walked in on a quiet moment."
+     },
+     {
+      "p": "<b>The signature:</b> the lane, a single line that wanders across the packet, the card and the sign. On a shelf, the packets join and the line continues."
+     }
+    ]
+   },
+   {
+    "t": "The brand in the world",
+    "b": [
+     {
+      "table": [
+       [
+        "Where",
+        "What we did"
+       ],
+       [
+        "Packet",
+        "The hill's name is the biggest word. The logo is small"
+       ],
+       [
+        "Card",
+        "The lane runs off one edge and comes back on the other side"
+       ],
+       [
+        "Shop sign",
+        "Leaf background, Milk letters, nothing else"
+       ],
+       [
+        "Posts",
+        "One cup, one sentence, lots of space"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The owner asks for a bigger logo on the packet.",
+       [
+        "Make it bigger, they are paying",
+        "Refuse, because you are the designer",
+        "Put both packets on a real shelf and look at them from two metres away"
+       ],
+       2,
+       "The shelf answers the question. People were finding the hill's name first, and that is what makes this tea different."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The brand book",
+    "b": [
+     {
+      "p": "Twelve pages. The first is the strategy, and the last is a list of files with their links."
+     },
+     {
+      "ol": [
+       "Why we exist",
+       "How we speak",
+       "The logo and its space",
+       "Colours with their codes",
+       "Type and sizes",
+       "Pictures and the lane",
+       "Real examples",
+       "Who to ask"
+      ]
+     },
+     {
+      "why": "The book opens with the reasons. Someone who knows the reasons can make a good decision about a thing the book never mentions."
+     }
+    ]
+   }
+  ]
+ }
+}

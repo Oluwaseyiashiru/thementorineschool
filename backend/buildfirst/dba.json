@@ -1,0 +1,391 @@
+{
+ "course": "Database Administrator",
+ "slug": "database-admin",
+ "thing": "finished shop database",
+ "weeks": 8,
+ "lead": "You start with the end. A shop's whole memory sits in five tables. Open the finished database, ask it questions with a tap, try to break its rules, and bring it back from the dead. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished database",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the kind of database you will build. The shop, the people and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Ask all four questions. Which answer would the owner want every morning?",
+  "Try to break it. Which rule stopped you each time?",
+  "Look at the slow question before and after. What changed?",
+  "Read the rescue plan. How much work could the shop lose?",
+  "Draw your parts map on paper: tables, rules, questions, speed, roles, backup, health. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You asked, attacked and rescued the finished database, and drew a map of its parts",
+   "change": "Write a fifth question in plain words.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first table in an hour",
+   "done": "A table with ten customers, and one question that finds those in one city",
+   "change": "Add a rule that refuses an empty name.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The joined tables",
+   "done": "Customers, orders and products know about each other, and a wrong link is refused",
+   "change": "Try to sell a product that does not exist.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The questions",
+   "done": "Ten business questions answered in SQL",
+   "change": "Find the customers who never bought anything.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The clean design",
+   "done": "One messy sheet became four tidy tables, first on paper",
+   "change": "A customer changes their phone number. In how many places do you type it?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A database you can trust",
+   "done": "Tables, links and questions work together with practice data",
+   "change": "Give the owner a one-page summary from your queries.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The money that cannot get lost",
+   "done": "Money moves between two accounts, completely or not at all",
+   "change": "Send more than there is. What is left behind?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The speed",
+   "done": "One slow question became fast, with the times before and after",
+   "change": "Remove the index. Explain what the database does now.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The doors",
+   "done": "Each person can do their job and nothing else, and you tested it",
+   "change": "Sign in as the reporter and try to delete something.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The busy shop",
+   "done": "Rules, speed and doors work while many orders come in",
+   "change": "Two people buy the last item at once.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The rescue",
+   "done": "You destroyed a copy and brought it back, with a clock running",
+   "change": "Do it from your notes only.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The health",
+   "done": "A page with daily and weekly checks, and the number that should worry you",
+   "change": "The disk is 85% full. What do you do today?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The database pack",
+   "done": "Tables, questions, speed test, roles and rescue plan open from one link",
+   "change": "A stranger follows your rescue plan. Say nothing.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second database for something that is not a shop",
+   "change": "Draw the tables for a friend's idea in ten minutes.",
+   "read": [
+    9
+   ],
+   "ideas": "A school's results, a clinic's visits, a church's members, or a football league."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The shop's memory",
+  "brief": "Everything this shop knows is here: who bought what, when, and what is left. This is how it is kept clean, quick and safe.",
+  "parts": [
+   {
+    "t": "Ask it something",
+    "b": [
+     {
+      "run": [
+       "Choose a question",
+       [
+        [
+         "What did we sell?",
+         "SELECT p.name, SUM(i.qty) AS sold, SUM(i.qty * i.price) AS money\nFROM order_items i JOIN products p ON p.id = i.product_id\nGROUP BY p.name ORDER BY money DESC;\n\nShirt   120    960,000\nShoes    45    810,000\nBag      60    720,000"
+        ],
+        [
+         "How much in all?",
+         "SELECT SUM(qty * price) FROM order_items;\n\n2,490,000"
+        ],
+        [
+         "Who never bought?",
+         "SELECT c.name FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;\n\nPeter\nRuth"
+        ],
+        [
+         "What is running out?",
+         "SELECT name, stock FROM products WHERE stock < 5;\n\nBag     3"
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "Shirts sold most, and shoes made nearly as much money with far fewer sales. One table answers both questions."
+     }
+    ]
+   },
+   {
+    "t": "Try to break it",
+    "b": [
+     {
+      "run": [
+       "Do something wrong",
+       [
+        [
+         "Sell a ghost",
+         "INSERT INTO order_items (order_id, product_id, qty, price) VALUES (9, 999, 1, 100);\n\nERROR: product 999 does not exist"
+        ],
+        [
+         "Sell minus two",
+         "... qty = -2\n\nERROR: qty must be more than 0"
+        ],
+        [
+         "Same email twice",
+         "INSERT INTO customers (name, email) VALUES ('Ada', 'ada@example.com');\n\nERROR: this email is already used"
+        ]
+       ]
+      ]
+     },
+     {
+      "p": "The messages are shortened here. The rules live in the database, so every app that touches it has to obey them."
+     }
+    ]
+   },
+   {
+    "t": "The money",
+    "b": [
+     {
+      "code": "BEGIN;\nUPDATE accounts SET balance = balance - 5000 WHERE id = 1;\nUPDATE accounts SET balance = balance + 5000 WHERE id = 2;\nCOMMIT;"
+     },
+     {
+      "try": [
+       "The power fails between the two updates.",
+       [
+        "₦5,000 has disappeared",
+        "Nothing has changed. The first step is undone",
+        "Account 2 got the money twice"
+       ],
+       1,
+       "Everything between BEGIN and COMMIT happens together or not at all. That promise is why banks use databases like this one."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The speed",
+    "b": [
+     {
+      "table": [
+       [
+        "",
+        "Before",
+        "After"
+       ],
+       [
+        "How it looks",
+        "Reads all 1,000,000 rows",
+        "Goes straight to 40 rows"
+       ],
+       [
+        "Time",
+        "412 ms",
+        "3 ms"
+       ]
+      ]
+     },
+     {
+      "code": "CREATE INDEX idx_orders_customer ON orders (customer_id);"
+     },
+     {
+      "try": [
+       "So we should index every column.",
+       [
+        "Yes, faster is better",
+        "No, each index makes saving slower and takes space",
+        "Only on Mondays"
+       ],
+       1,
+       "An index is like the one at the back of a book. It helps you find things, and someone has to update it each time a page changes."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The doors",
+    "b": [
+     {
+      "table": [
+       [
+        "Role",
+        "Read",
+        "Add and change",
+        "Delete a table"
+       ],
+       [
+        "shop_app",
+        "Yes",
+        "Yes",
+        "No"
+       ],
+       [
+        "reporter",
+        "Yes",
+        "No",
+        "No"
+       ],
+       [
+        "owner",
+        "Yes",
+        "Yes",
+        "Yes, and used by nobody each day"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The rescue",
+    "b": [
+     {
+      "ol": [
+       "Say that the shop is paused.",
+       "Make a new empty database. Do not touch the broken one.",
+       "Load last night's backup.",
+       "Count the orders, and compare with the number in the backup log.",
+       "Point the shop to the new one. Then say so."
+      ]
+     },
+     {
+      "try": [
+       "The backup ran every night for a year. Nobody has ever tried to restore one.",
+       [
+        "We are safe",
+        "We have files, and we do not yet know if they work",
+        "We need more backups"
+       ],
+       1,
+       "A backup is proved by a restore. We practise on the first Monday of each month, and the last one took 18 minutes."
+      ]
+     },
+     {
+      "why": "With one backup each night, the shop could lose up to a day of orders. The owner knows this number and agreed to it."
+     }
+    ]
+   },
+   {
+    "t": "The health",
+    "b": [
+     {
+      "table": [
+       [
+        "Look at",
+        "How often",
+        "Worry when"
+       ],
+       [
+        "Free disk",
+        "Each day",
+        "Less than 20%"
+       ],
+       [
+        "Slowest questions",
+        "Each week",
+        "Over 1 second"
+       ],
+       [
+        "Last good backup",
+        "Each day",
+        "Older than 26 hours"
+       ],
+       [
+        "Failed logins",
+        "Each day",
+        "More than 20"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
