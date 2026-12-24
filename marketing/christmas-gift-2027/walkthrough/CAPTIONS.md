@@ -1,6 +1,6 @@
 # Christmas gift walk-through ad: captions for each platform
 
-Video: christmas-gift-walkthrough.mp4 (vertical). Cover: christmas-gift-walkthrough-cover.jpg
+Video: christmas-gift-walkthrough.mp4 (vertical, opens on its cover). Cover: christmas-gift-walkthrough-cover.jpg
 
 Link everywhere: https://thementorineschool.com/YourGiftforChristmas/
 
