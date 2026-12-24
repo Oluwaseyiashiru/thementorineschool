@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The leave desk: the finished project · The Mentorine School</title>
+<meta name="description" content="The leave desk: the finished practice project for Low-Code App Builder.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The leave desk</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Sixty people, one paper form, three signatures. A request took nine days. In the tool, most take less than one.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Ask for leave</a></li><li><a class="bf-chip" href="#p2">2. The data</a></li><li><a class="bf-chip" href="#p3">3. One line of code</a></li><li><a class="bf-chip" href="#p4">4. Three pairs of eyes</a></li><li><a class="bf-chip" href="#p5">5. The dashboard</a></li><li><a class="bf-chip" href="#p6">6. The handover page</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>Ask for leave</h3><div class="k-run"><h4>Tap a request</h4><div><button type="button" aria-pressed="false" data-out="Bola has 14 days left
+Rule: enough days → yes
+Rule: 3 days or fewer, and nobody else away → approve now
+Calendar updated, Bola and her manager told
+
+Time: 4 seconds">2 days, plenty left</button><button type="button" aria-pressed="false" data-out="Bola has 14 days left
+Rule: enough days → yes
+Rule: more than 3 days → ask the manager
+Waiting for Mr Okon. Reminder after 2 days, then to HR">10 days, plenty left</button><button type="button" aria-pressed="false" data-out="Kunle has 1 day left and asked for 5
+Rule: enough days → no
+‘You have 1 day left. You can ask for 1, or ask HR about unpaid leave.’
+
+Nothing was sent to the manager">More days than left</button><button type="button" aria-pressed="false" data-out="Mr Okon is a manager, and he asked for 6 days
+Rule: nobody approves their own request
+Sent to HR">Approve my own</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The data</h3><table class="k-t"><thead><tr><th scope="col">Table</th><th scope="col">Holds</th><th scope="col">Comes from</th></tr></thead><tbody><tr><td data-l="Table">Staff</td><td data-l="Holds">Name, team, manager, days a year</td><td data-l="Comes from">The payroll system, read only</td></tr><tr><td data-l="Table">Request</td><td data-l="Holds">Person, start, end, state</td><td data-l="Comes from">This tool</td></tr><tr><td data-l="Table">Holiday</td><td data-l="Holds">Public holidays</td><td data-l="Comes from">A list that HR keeps</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>Why is ‘Staff’ read only?</h4><div><button type="button" aria-pressed="false">To save space</button><button type="button" aria-pressed="false">Payroll is the true copy, and two true copies will soon disagree</button><button type="button" aria-pressed="false">The tool is not able to write</button></div><p role="status" data-say="Choose one home for each fact. Everyone else may read it, and nobody else may change it."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>One line of code</h3><p>The platform could count days, but it also counted weekends and holidays. One formula solved it:</p><pre class="k-code" tabindex="0">NETWORKDAYS(start, end, holidays)</pre><details><summary>Why it works</summary><p>This is why it is called low-code. Drag and drop did most of the work, and one line did what dragging could not.</p></details></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>Three pairs of eyes</h3><table class="k-t"><thead><tr><th scope="col">Role</th><th scope="col">Sees</th><th scope="col">Can do</th></tr></thead><tbody><tr><td data-l="Role">Staff</td><td data-l="Sees">Their own requests and days left</td><td data-l="Can do">Ask, cancel</td></tr><tr><td data-l="Role">Manager</td><td data-l="Sees">Their team's calendar</td><td data-l="Can do">Approve, refuse with a reason</td></tr><tr><td data-l="Role">HR</td><td data-l="Sees">Everyone</td><td data-l="Can do">Correct a mistake, and it is recorded</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>A manager wants to see why someone is on sick leave. What does the tool show?</h4><div><button type="button" aria-pressed="false">The doctor's note</button><button type="button" aria-pressed="false">Only that the person is away, and until when</button><button type="button" aria-pressed="false">Nothing at all</button></div><p role="status" data-say="The manager must plan the work, and needs the dates. The illness is private, so only HR can see the note."></p></div></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The dashboard</h3><table class="k-t"><thead><tr><th scope="col">Today</th><th scope="col">Number</th></tr></thead><tbody><tr><td data-l="Today">Requests waiting for you</td><td data-l="Number">2</td></tr><tr><td data-l="Today">Waiting more than 2 days</td><td data-l="Number">0</td></tr><tr><td data-l="Today">Away today</td><td data-l="Number">4 of 60</td></tr><tr><td data-l="Today">Teams with fewer than half present next week</td><td data-l="Number">1, Stores</td></tr></tbody></table><details><summary>Why it works</summary><p>Each number answers ‘do I need to do something?’. The total of all leave since January is interesting, and it is not here.</p></details></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>The handover page</h3><ul><li>What it does, in three sentences.</li><li>Where the data lives, and who owns it.</li><li>The five rules, in words.</li><li>What to do when an approval is stuck.</li><li>Who to call, and who decides about changes.</li></ul><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>You leave the company next month. What is the best test of this page?</h4><div><button type="button" aria-pressed="false">Read it again yourself</button><button type="button" aria-pressed="false">Someone else repairs a small problem using only the page</button><button type="button" aria-pressed="false">Make it longer</button></div><p role="status" data-say="You cannot see what is missing, because you already know it. Somebody new will find it in ten minutes."></p></div></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"lowcode-builder",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

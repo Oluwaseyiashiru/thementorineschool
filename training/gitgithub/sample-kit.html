@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The history of a recipe site: the finished project · The Mentorine School</title>
+<meta name="description" content="The history of a recipe site: the finished practice project for Git & GitHub.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The history of a recipe site</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Two friends, Ife and Sam, built a one-page recipe site in a week. The site is small. The history is what you are here to see.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Three places</a></li><li><a class="bf-chip" href="#p2">2. The story</a></li><li><a class="bf-chip" href="#p3">3. The conflict</a></li><li><a class="bf-chip" href="#p4">4. The way back</a></li><li><a class="bf-chip" href="#p5">5. The pull request</a></li><li><a class="bf-chip" href="#p6">6. The robot</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>Three places</h3><div class="k-run"><h4>Tap the commands in order</h4><div><button type="button" aria-pressed="false" data-out="$ git status
+Changed, not waiting:  index.html
+
+FOLDER   new title
+WAITING  empty
+HISTORY  old title">1. Edit a file</button><button type="button" aria-pressed="false" data-out="$ git add index.html
+$ git status
+Ready to save:  index.html
+
+FOLDER   new title
+WAITING  new title
+HISTORY  old title">2. git add</button><button type="button" aria-pressed="false" data-out="$ git commit -m &quot;Name the site after the first recipe&quot;
+1 file changed
+
+FOLDER   new title
+WAITING  empty
+HISTORY  new title">3. git commit</button><button type="button" aria-pressed="false" data-out="$ git push
+main -&gt; main
+
+The same history is now on GitHub.
+If this laptop is lost, the work is not.">4. git push</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The story</h3><pre class="k-code" tabindex="0">9f2c1ab  Undo &quot;Load all pictures at once&quot;, the page was slow
+71be004  Load all pictures at once
+5d0e3c8  Merge pull request 2: add jollof recipe
+c41a99e  Add jollof recipe
+0b7d612  Name the site after the first recipe
+3aa58f0  Start with one empty page</pre><p>The newest is at the top. Start at the bottom and read up.</p><div class="k-try" data-ok="2"><span class="bf-step-label">What would you do?</span><h4>Which message helps you most in six months?</h4><div><button type="button" aria-pressed="false">update</button><button type="button" aria-pressed="false">fixed stuff</button><button type="button" aria-pressed="false">Load pictures only when they are seen, the page was slow</button></div><p role="status" data-say="It says what changed and why. The code already shows how."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The conflict</h3><p>Ife and Sam changed the same line on the same day. Git does not choose, so it shows both:</p><pre class="k-code" tabindex="0">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+&lt;h1&gt;Party jollof&lt;/h1&gt;
+=======
+&lt;h1&gt;Smoky party jollof&lt;/h1&gt;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; sam/title</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>What do you do?</h4><div><button type="button" aria-pressed="false">Delete the file and start again</button><button type="button" aria-pressed="false">Keep the line that you both want, remove the three marks, and commit</button><button type="button" aria-pressed="false">Always keep your own</button></div><p role="status" data-say="A conflict is a question and not a disaster. Ask the other person when you are not sure, because the answer is in their head."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The way back</h3><table class="k-t"><thead><tr><th scope="col">You want to</th><th scope="col">Use</th><th scope="col">Safe after sharing?</th></tr></thead><tbody><tr><td data-l="You want to">Throw away a change that you did not save</td><td data-l="Use">git restore file</td><td data-l="Safe after sharing?">Yes, but the change is gone</td></tr><tr><td data-l="You want to">Undo a commit that others have</td><td data-l="Use">git revert</td><td data-l="Safe after sharing?">Yes, it adds a new commit</td></tr><tr><td data-l="You want to">Remove your last commit, only on your laptop</td><td data-l="Use">git reset</td><td data-l="Safe after sharing?">No</td></tr></tbody></table><details><summary>Why it works</summary><p>Sam used revert on the slow pictures. The mistake and its repair are both in the history, so nobody will try the same idea again next month.</p></details></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The pull request</h3><div class="k-chat"><p><b>Sam</b>I added the jollof recipe. Can you check the amount of pepper?</p><p class=me><b>Ife</b>Three spoons? For four people? Please say how big the spoon is.</p><p><b>Sam</b>Changed to ‘3 teaspoons’. Thank you.</p><p class=me><b>Ife</b>Approved.</p></div><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>A password was pushed to GitHub by mistake. You delete it in the next commit. Is it safe now?</h4><div><button type="button" aria-pressed="false">Yes, it is deleted</button><button type="button" aria-pressed="false">No, it is still in the history. Change the password now</button><button type="button" aria-pressed="false">Only if nobody saw</button></div><p role="status" data-say="History keeps everything, and that includes mistakes. Change the password first, and clean the history afterwards."></p></div></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>The robot</h3><pre class="k-code" tabindex="0">on: push
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./check-links.sh</pre><p>Every push runs this small file. It opens the page and tries every link. Last week it found a recipe that led nowhere.</p></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"git-github",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

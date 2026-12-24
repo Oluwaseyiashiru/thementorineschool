@@ -1,0 +1,361 @@
+{
+ "course": "Low-Code App Builder",
+ "slug": "lowcode-builder",
+ "thing": "finished staff tool",
+ "weeks": 8,
+ "lead": "You start with the end. The staff of a made-up company used to ask for leave on paper, and forms were lost every week. Ask for leave in the finished tool as three different people, and read what it checks. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished tool",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Your lessons list low-code platforms with free plans.",
+ "tourIntro": "This is the kind of tool you will build. The company and its people are made up, and the results were prepared.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Ask for leave in all four ways. Which one went straight through?",
+  "Find the rule that counts the days. Where does it live?",
+  "Look at the tool as staff, as a manager and as HR. What changes?",
+  "Find the one line of code. Why was it needed?",
+  "Draw your parts map on paper: data, screens, rules, approvals, dashboard, connections, access, handover. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the tool as three people and drew a map of its parts",
+   "change": "Which step still needs a human? Should it?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first tool in an hour",
+   "done": "A list from a spreadsheet can be searched and changed on a page that you built",
+   "change": "Add a filter.",
+   "read": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "The paper version",
+   "done": "You followed one form from desk to desk and wrote down where it waits",
+   "change": "Which wait helps nobody?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The data",
+   "done": "Tables with clear joins, and a decision on what stays in the old system",
+   "change": "A person changes department. What must be updated?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The screens",
+   "done": "List, detail and form, with the most common job done in under five taps",
+   "change": "Watch a colleague. Where did their hand stop?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The tool that replaces the paper",
+   "done": "Someone can ask, look and change without any paper",
+   "change": "Give it to the person who loves the paper.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The approval",
+   "done": "A request goes to the right person, and it does not wait for ever",
+   "change": "The manager is on leave too. Now what?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The dashboard",
+   "done": "One page that shows what needs a decision today",
+   "change": "Remove any number that nobody would act on.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The connection",
+   "done": "Your tool talks to email, a calendar or another system",
+   "change": "The other system is asleep. What does yours do?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The process that runs itself",
+   "done": "Approval, dashboard and connections finish one request from start to end",
+   "change": "Send fifty at once.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The access",
+   "done": "Three roles, tested by signing in as each one",
+   "change": "Try to approve your own request.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The handover",
+   "done": "It is live, with one page that lets someone else look after it",
+   "change": "Give them the page and leave the room.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The low-code portfolio",
+   "done": "Three tools, each with its problem, its data plan and the time it saves",
+   "change": "Lead with the one that people still use.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A tool for a real team that said yes, used for one week",
+   "change": "What did they ask you to remove?",
+   "read": [
+    9
+   ],
+   "ideas": "Equipment that people borrow, a school's visitor book, a clinic's stock, or a church's volunteer list. Ask before you use a company's real data."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The leave desk",
+  "brief": "Sixty people, one paper form, three signatures. A request took nine days. In the tool, most take less than one.",
+  "parts": [
+   {
+    "t": "Ask for leave",
+    "b": [
+     {
+      "run": [
+       "Tap a request",
+       [
+        [
+         "2 days, plenty left",
+         "Bola has 14 days left\nRule: enough days → yes\nRule: 3 days or fewer, and nobody else away → approve now\nCalendar updated, Bola and her manager told\n\nTime: 4 seconds"
+        ],
+        [
+         "10 days, plenty left",
+         "Bola has 14 days left\nRule: enough days → yes\nRule: more than 3 days → ask the manager\nWaiting for Mr Okon. Reminder after 2 days, then to HR"
+        ],
+        [
+         "More days than left",
+         "Kunle has 1 day left and asked for 5\nRule: enough days → no\n‘You have 1 day left. You can ask for 1, or ask HR about unpaid leave.’\n\nNothing was sent to the manager"
+        ],
+        [
+         "Approve my own",
+         "Mr Okon is a manager, and he asked for 6 days\nRule: nobody approves their own request\nSent to HR"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The data",
+    "b": [
+     {
+      "table": [
+       [
+        "Table",
+        "Holds",
+        "Comes from"
+       ],
+       [
+        "Staff",
+        "Name, team, manager, days a year",
+        "The payroll system, read only"
+       ],
+       [
+        "Request",
+        "Person, start, end, state",
+        "This tool"
+       ],
+       [
+        "Holiday",
+        "Public holidays",
+        "A list that HR keeps"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Why is ‘Staff’ read only?",
+       [
+        "To save space",
+        "Payroll is the true copy, and two true copies will soon disagree",
+        "The tool is not able to write"
+       ],
+       1,
+       "Choose one home for each fact. Everyone else may read it, and nobody else may change it."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "One line of code",
+    "b": [
+     {
+      "p": "The platform could count days, but it also counted weekends and holidays. One formula solved it:"
+     },
+     {
+      "code": "NETWORKDAYS(start, end, holidays)"
+     },
+     {
+      "why": "This is why it is called low-code. Drag and drop did most of the work, and one line did what dragging could not."
+     }
+    ]
+   },
+   {
+    "t": "Three pairs of eyes",
+    "b": [
+     {
+      "table": [
+       [
+        "Role",
+        "Sees",
+        "Can do"
+       ],
+       [
+        "Staff",
+        "Their own requests and days left",
+        "Ask, cancel"
+       ],
+       [
+        "Manager",
+        "Their team's calendar",
+        "Approve, refuse with a reason"
+       ],
+       [
+        "HR",
+        "Everyone",
+        "Correct a mistake, and it is recorded"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A manager wants to see why someone is on sick leave. What does the tool show?",
+       [
+        "The doctor's note",
+        "Only that the person is away, and until when",
+        "Nothing at all"
+       ],
+       1,
+       "The manager must plan the work, and needs the dates. The illness is private, so only HR can see the note."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The dashboard",
+    "b": [
+     {
+      "table": [
+       [
+        "Today",
+        "Number"
+       ],
+       [
+        "Requests waiting for you",
+        "2"
+       ],
+       [
+        "Waiting more than 2 days",
+        "0"
+       ],
+       [
+        "Away today",
+        "4 of 60"
+       ],
+       [
+        "Teams with fewer than half present next week",
+        "1, Stores"
+       ]
+      ]
+     },
+     {
+      "why": "Each number answers ‘do I need to do something?’. The total of all leave since January is interesting, and it is not here."
+     }
+    ]
+   },
+   {
+    "t": "The handover page",
+    "b": [
+     {
+      "ul": [
+       "What it does, in three sentences.",
+       "Where the data lives, and who owns it.",
+       "The five rules, in words.",
+       "What to do when an approval is stuck.",
+       "Who to call, and who decides about changes."
+      ]
+     },
+     {
+      "try": [
+       "You leave the company next month. What is the best test of this page?",
+       [
+        "Read it again yourself",
+        "Someone else repairs a small problem using only the page",
+        "Make it longer"
+       ],
+       1,
+       "You cannot see what is missing, because you already know it. Somebody new will find it in ten minutes."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

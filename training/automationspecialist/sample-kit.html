@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bright Bakes toolkit: the finished project · The Mentorine School</title>
+<meta name="description" content="The Bright Bakes toolkit: the finished practice project for Zapier/Make Automation Specialist.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The Bright Bakes toolkit</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">Before: Kemi copied every order from a form to a sheet, to the kitchen and to the customer. That was six minutes for each order, and some were forgotten. Now the order does the walking.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Send an order</a></li><li><a class="bf-chip" href="#p2">2. The map</a></li><li><a class="bf-chip" href="#p3">3. The clean step</a></li><li><a class="bf-chip" href="#p4">4. The decision</a></li><li><a class="bf-chip" href="#p5">5. When it breaks</a></li><li><a class="bf-chip" href="#p6">6. What it saves</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>Send an order</h3><div class="k-run"><h4>Tap an order and read what the automation did</h4><div><button type="button" aria-pressed="false" data-out="1. New form answer: Ada, small cake, ₦18,000
+2. Phone 0803 000 0000 → +2348030000000
+3. Total under ₦50,000 → normal path
+4. Row added to the orders sheet
+5. Kitchen group: ‘Small cake, Friday’
+6. Ada: ‘We have your order. It will be ready on Friday.’
+Done in 4 seconds">Small cake</button><button type="button" aria-pressed="false" data-out="1. New form answer: Femi, 5-tier cake, ₦240,000
+2. Phone cleaned
+3. Total ₦50,000 or more → careful path
+4. Row added to the orders sheet
+5. Kemi gets a task: ‘Call Femi before you accept’
+6. Femi: ‘Thank you. Kemi will call you today.’
+The kitchen hears nothing yet">Wedding cake</button><button type="button" aria-pressed="false" data-out="1. New form answer: Grace, cupcakes, ₦12,000
+2. No phone number → STOP
+3. Kemi gets a note with Grace&#x27;s email address
+Nothing was sent to the kitchen">Empty phone</button><button type="button" aria-pressed="false" data-out="1. New form answer: Musa, small cake, ₦18,000
+2. Phone cleaned
+3. Adding the row... no answer
+4. Tried again after 1 minute, then 5 minutes
+5. Row added on the third try
+Kemi was warned after the second failure">Sheet is down</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The map</h3><table class="k-t"><thead><tr><th scope="col">Step</th><th scope="col">What it does</th><th scope="col">Why it is there</th></tr></thead><tbody><tr><td data-l="Step">Trigger</td><td data-l="What it does">A new answer in the order form</td><td data-l="Why it is there">Everything starts here</td></tr><tr><td data-l="Step">Clean</td><td data-l="What it does">Phone, date and name in one shape</td><td data-l="Why it is there">The next steps can trust them</td></tr><tr><td data-l="Step">Decide</td><td data-l="What it does">₦50,000 or more goes to Kemi first</td><td data-l="Why it is there">A big mistake costs more than a phone call</td></tr><tr><td data-l="Step">Act</td><td data-l="What it does">Sheet, kitchen, customer</td><td data-l="Why it is there">The work that used to be copied</td></tr><tr><td data-l="Step">Record</td><td data-l="What it does">One line in a log</td><td data-l="Why it is there">So you can see what happened</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>Where does ‘save to the sheet’ belong?</h4><div><button type="button" aria-pressed="false">After the customer hears ‘we have your order’</button><button type="button" aria-pressed="false">Before the customer hears ‘we have your order’</button><button type="button" aria-pressed="false">It does not matter</button></div><p role="status" data-say="If saving fails after the message, the customer has a promise that nobody can see. Save first, then promise."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The clean step</h3><table class="k-t"><thead><tr><th scope="col">It arrives as</th><th scope="col">It leaves as</th></tr></thead><tbody><tr><td data-l="It arrives as">0803 000 0000</td><td data-l="It leaves as">+2348030000000</td></tr><tr><td data-l="It arrives as">  ada OBI </td><td data-l="It leaves as">Ada Obi</td></tr><tr><td data-l="It arrives as">5/11/26</td><td data-l="It leaves as">5 November 2026</td></tr></tbody></table><details><summary>Why it works</summary><p>5/11 is the 5th of November in Lagos and the 11th of May in New York. A tool will guess, and it may guess wrong. The form now asks people to choose the date from a calendar.</p></details></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The decision</h3><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>An order is exactly ₦50,000. Which path?</h4><div><button type="button" aria-pressed="false">Normal</button><button type="button" aria-pressed="false">Careful</button><button type="button" aria-pressed="false">Both</button></div><p role="status" data-say="The rule says ₦50,000 or more. Write the edge into the rule, because one day an order will land exactly on it."></p></div><p>The rule is written in words above the step, so the next person can read it without opening it.</p></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>When it breaks</h3><table class="k-t"><thead><tr><th scope="col">Problem</th><th scope="col">What it does</th><th scope="col">Who hears</th></tr></thead><tbody><tr><td data-l="Problem">The sheet does not answer</td><td data-l="What it does">Tries again three times</td><td data-l="Who hears">Kemi, after the second try</td></tr><tr><td data-l="Problem">A field is empty</td><td data-l="What it does">Stops before the kitchen</td><td data-l="Who hears">Kemi, with the customer's email</td></tr><tr><td data-l="Problem">The same order arrives twice</td><td data-l="What it does">Checks the order number, ignores the second</td><td data-l="Who hears">The log only</td></tr></tbody></table><details><summary>Why it works</summary><p>An automation that fails in silence is worse than no automation, because everybody believes that it worked.</p></details></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>What it saves</h3><p>40 orders a week, 6 minutes each: <b>4 hours a week</b>. Checking the log takes 10 minutes.</p><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>What do you say to the owner first?</h4><div><button type="button" aria-pressed="false">It has six steps and uses a webhook</button><button type="button" aria-pressed="false">You get back about four hours a week, and no order is forgotten</button><button type="button" aria-pressed="false">It is very modern</button></div><p role="status" data-say="Owners buy time and peace. The steps matter to you, and to the person who looks after it next."></p></div></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"automation-specialist",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

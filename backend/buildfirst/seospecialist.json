@@ -1,0 +1,409 @@
+{
+ "course": "SEO Specialist",
+ "slug": "seo-specialist",
+ "thing": "finished SEO blueprint",
+ "weeks": 10,
+ "lead": "You start with the end. Green Plate is a made-up food delivery business that nobody can find on Google. Open the finished blueprint, choose its keywords, fix its page and see what it measures. Then draw a map of its parts, and build one for a real website.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished blueprint",
+ "need": "A phone is enough for modules 0 to 5. A laptop helps with the technical check. Google Search Console and Keyword Planner are free.",
+ "tourIntro": "This is the kind of blueprint you will write. The business and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Tap the four searches. What does each person want to see?",
+  "Choose a keyword before you read the choice in the blueprint. Did you agree?",
+  "Compare the page title before and after. Which would you tap?",
+  "Find the problem that hid six pages from Google.",
+  "Draw your parts map on paper: search, keywords, intent, page, technical, links, local, measure. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You read the blueprint and drew a map of its parts",
+   "change": "Which part would you do first for a business that opens tomorrow?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first improvement in an hour",
+   "done": "One real page has a better title and first paragraph, and you can say why",
+   "change": "Search for it. What does Google show?",
+   "read": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": "How Google sees it",
+   "done": "You found out which pages of one real site are in Google, and which are missing",
+   "change": "Pick a missing page. What is the likely reason?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The keywords",
+   "done": "Thirty searches that real people make, sorted into groups, with three chosen",
+   "change": "Remove every word that only the owner uses.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The intent",
+   "done": "For each chosen search you can say what the person wants, because you looked at the first page of results",
+   "change": "Find a search where you were wrong.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The plan for one page",
+   "done": "Keyword, intent and outline agree, and a stranger can say who the page is for",
+   "change": "Cut the outline by a third.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The page",
+   "done": "Title, headings, first paragraph, pictures and inside links are done for one page",
+   "change": "Read it on a phone. Where did you stop?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The technical check",
+   "done": "A list of what blocks Google and what slows people, with the worst at the top",
+   "change": "Fix one. How will you prove it?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The trust",
+   "done": "Five honest ways this site could earn a link or a mention",
+   "change": "Cross out any that you would hide from Google.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The site that deserves to be found",
+   "done": "Page, technical list and trust plan point at the same three searches",
+   "change": "The owner has two hours a week. What stays?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The map",
+   "done": "A local profile that is complete, true and the same everywhere",
+   "change": "Search from another part of town.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The numbers",
+   "done": "One page of numbers that an owner understands, with the start date written down",
+   "change": "Which number could rise while sales fall?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The SEO blueprint",
+   "done": "The whole plan in one document, with the first thirty days on page one",
+   "change": "Explain it to someone who hates jargon.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A blueprint for a real website that said yes, with one change already live",
+   "change": "Come back after four weeks. What moved?",
+   "read": [
+    9
+   ],
+   "ideas": "A friend's shop, your church, a school, or a page of your own. Never promise anyone the first place on Google."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Green Plate blueprint",
+  "brief": "Green Plate cooks healthy lunches and delivers them in Yaba. The food is good, and the website is invisible. This is the plan.",
+  "parts": [
+   {
+    "t": "What people really want",
+    "b": [
+     {
+      "run": [
+       "Tap a search",
+       [
+        [
+         "healthy lunch delivery yaba",
+         "WANTS   to order, today, near them\nSHOW    menu, prices, delivery area, one button\nWORTH   high. This is our customer."
+        ],
+        [
+         "how to cook ofada rice",
+         "WANTS   a recipe\nSHOW    steps and pictures\nWORTH   low for us. The person is about to cook."
+        ],
+        [
+         "is brown rice healthy",
+         "WANTS   a clear answer\nSHOW    a short, honest article\nWORTH   medium. A few will remember our name."
+        ],
+        [
+         "green plate",
+         "WANTS   us\nSHOW    our own site, first\nWORTH   high. If we lose this one, something is broken."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The keywords",
+    "b": [
+     {
+      "table": [
+       [
+        "Search",
+        "Searches a month*",
+        "How hard",
+        "Our choice"
+       ],
+       [
+        "healthy lunch delivery yaba",
+        "140",
+        "Easy",
+        "Main page"
+       ],
+       [
+        "office lunch delivery lagos",
+        "390",
+        "Medium",
+        "Second page"
+       ],
+       [
+        "healthy food",
+        "22,000",
+        "Very hard",
+        "No"
+       ],
+       [
+        "ofada rice near me",
+        "700",
+        "Medium",
+        "Menu page"
+       ]
+      ]
+     },
+     {
+      "p": "*Made up for practice. Real numbers come from a keyword tool, and they are estimates."
+     },
+     {
+      "try": [
+       "‘Healthy food’ has 22,000 searches. Why not choose it?",
+       [
+        "It is spelled wrong",
+        "It is very hard to win, and most of those people do not want lunch in Yaba",
+        "Google does not allow it"
+       ],
+       1,
+       "140 people who are hungry nearby are worth more than 22,000 who are only curious."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The page",
+    "b": [
+     {
+      "table": [
+       [
+        "Part",
+        "Before",
+        "After"
+       ],
+       [
+        "Title",
+        "Home",
+        "Healthy lunch delivery in Yaba | Green Plate"
+       ],
+       [
+        "First line",
+        "Welcome to our website",
+        "Hot, healthy lunch at your desk in Yaba. Order before 11 AM."
+       ],
+       [
+        "Picture name",
+        "IMG_2231.jpg",
+        "ofada-rice-bowl.jpg, with a description"
+       ],
+       [
+        "Button",
+        "Read more",
+        "See today's menu"
+       ]
+      ]
+     },
+     {
+      "why": "The title does two jobs. It tells Google what the page is about, and it gives a person a reason to tap."
+     }
+    ]
+   },
+   {
+    "t": "The technical list",
+    "b": [
+     {
+      "table": [
+       [
+        "Problem",
+        "What it costs",
+        "Order"
+       ],
+       [
+        "Six menu pages say ‘noindex’",
+        "Google is told to leave them out",
+        "1"
+       ],
+       [
+        "The home picture is 6 MB",
+        "People on slow data leave",
+        "2"
+       ],
+       [
+        "Two pages with the same title",
+        "Google has to guess",
+        "3"
+       ],
+       [
+        "No link from home to the menu",
+        "It looks unimportant",
+        "4"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "You remove ‘noindex’ today. When will the pages appear?",
+       [
+        "At once",
+        "When Google visits again. It can take days or weeks",
+        "Never"
+       ],
+       1,
+       "You can ask for a visit in Search Console. You cannot order one, so tell the owner to expect a wait."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The trust",
+    "b": [
+     {
+      "ul": [
+       "Ask the two offices that order every week to mention us on their staff page.",
+       "Give the Yaba food blog a real story: one week of lunches, with the prices.",
+       "Reply to every Google review, and to the bad ones first."
+      ]
+     },
+     {
+      "try": [
+       "Someone sells 500 links for ₦20,000. Do you buy?",
+       [
+        "Yes, links help",
+        "No. It breaks Google's rules, and it can hurt the site",
+        "Only 100"
+       ],
+       1,
+       "Links help when people chose to give them. Bought links are the kind that Google looks for, and the owner pays for it later."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "What we measure",
+    "b": [
+     {
+      "table": [
+       [
+        "Number",
+        "At the start",
+        "Checked"
+       ],
+       [
+        "Orders that began on Google",
+        "Not known",
+        "Every week"
+       ],
+       [
+        "Visits from Google",
+        "30 a month",
+        "Every month"
+       ],
+       [
+        "Pages in Google",
+        "2 of 8",
+        "Every month"
+       ],
+       [
+        "Place for the main search",
+        "Not in the first 50",
+        "Every month"
+       ]
+      ]
+     },
+     {
+      "why": "Orders come first in the table. The place on Google is interesting, but the owner cannot pay the cook with it."
+     }
+    ]
+   }
+  ]
+ }
+}
