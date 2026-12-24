@@ -1,0 +1,340 @@
+{
+ "course": "Node.js",
+ "slug": "node-js",
+ "thing": "finished library server",
+ "weeks": 8,
+ "lead": "You start with the end. This is the finished server of a made-up community library. It has no pretty page, because it speaks to other programs. Send it six requests, read its answers, and watch it refuse. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished server",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Node.js and VS Code are free.",
+ "tourIntro": "This is the kind of server you will build. The library is made up, and the answers here were prepared.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send all six requests. Which numbers mean yes, and which mean no?",
+  "Find the two different ways to say ‘you may not’.",
+  "Follow one request through every file.",
+  "Find the password in the database. What do you see?",
+  "Draw your parts map on paper: request, route, check, handler, database, answer, errors, tests. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You sent six requests and drew a map of the parts",
+   "change": "Invent a seventh request. What should the answer be?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first server in an hour",
+   "done": "A program of yours answers in the browser, on your own laptop",
+   "change": "Make it say the time.",
+   "read": [
+    1,
+    5
+   ]
+  },
+  {
+   "t": "The program without a page",
+   "done": "A small tool reads what you type after its name, and answers in the terminal",
+   "change": "Give it nothing. What does it say?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The modules",
+   "done": "Your code lives in small files, and one package from npm does a real job",
+   "change": "Remove the package. How much work did it save?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The waiting",
+   "done": "Two slow jobs run together, and you handled the one that failed",
+   "change": "Make them run one after the other. Measure it.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The useful tool",
+   "done": "A program reads a folder, waits properly and writes a report",
+   "change": "Give it an empty folder.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The files",
+   "done": "You read a big file piece by piece, without filling the memory",
+   "change": "Try the simple way with the same file.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The API",
+   "done": "Six addresses with the right verbs and the right numbers",
+   "change": "Ask for something that is not there.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The database",
+   "done": "The same six addresses, and nothing is lost when the server restarts",
+   "change": "Send a title with a quote mark inside it.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The server that remembers",
+   "done": "Routes, files and database work together under fifty requests",
+   "change": "Pull the plug on the database. What does the visitor hear?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The locked door",
+   "done": "People sign up and sign in, and each person changes only their own things",
+   "change": "Change the number in the address. Did you get in?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The proof",
+   "done": "Tests run with one command, and errors never show your code to a stranger",
+   "change": "Break something. Which test spoke first?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Node API",
+   "done": "It is live, tested and explained, and a friend can use it from the README",
+   "change": "Ask them to use it without calling you.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second API from an empty folder, planned as a table of requests",
+   "change": "Explain one refusal in detail.",
+   "read": [
+    9
+   ],
+   "ideas": "A football league, a savings group, a clinic queue, or a recipe store. Use made-up people and made-up money."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The library server",
+  "brief": "A street library has 300 books and one shelf keeper. This server knows which books are out, who has them and when they are due.",
+  "parts": [
+   {
+    "t": "Send a request",
+    "b": [
+     {
+      "run": [
+       "Tap a request and read the answer",
+       [
+        [
+         "GET /books?free=true",
+         "200 OK\n[\n  { \"id\": 4, \"title\": \"Half of a Yellow Sun\", \"free\": true },\n  { \"id\": 9, \"title\": \"Purple Hibiscus\", \"free\": true }\n]"
+        ],
+        [
+         "GET /books/999",
+         "404 Not Found\n{ \"error\": \"There is no book 999.\" }"
+        ],
+        [
+         "POST /loans, signed out",
+         "401 Unauthorized\n{ \"error\": \"Please sign in first.\" }"
+        ],
+        [
+         "POST /loans, book 4",
+         "201 Created\n{ \"id\": 71, \"book\": 4, \"due\": \"2026-12-14\" }"
+        ],
+        [
+         "POST /loans, book 4 again",
+         "409 Conflict\n{ \"error\": \"That book is already out.\" }"
+        ],
+        [
+         "DELETE /loans/12, not mine",
+         "403 Forbidden\n{ \"error\": \"This loan belongs to someone else.\" }"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The path of a request",
+    "b": [
+     {
+      "code": "server.js            starts everything\nroutes/loans.js      POST /loans → which function?\nmiddleware/auth.js   who is this?\nservices/loans.js    may they? is it free?\ndb/loans.js          save it\nmiddleware/error.js  if anything went wrong"
+     },
+     {
+      "why": "Each file has one job. When a loan is wrong you open one file, and not all six."
+     }
+    ]
+   },
+   {
+    "t": "The important part",
+    "b": [
+     {
+      "code": "export async function borrow(userId, bookId) {\n  const loan = await db.takeIfFree(userId, bookId);\n  if (!loan) throw new HttpError(409, \"That book is already out.\");\n  return loan;\n}"
+     },
+     {
+      "try": [
+       "Why not look first (‘is it free?’) and then save in a second step?",
+       [
+        "It is longer to write",
+        "Two people can both look before either one saves",
+        "Databases cannot do two things"
+       ],
+       1,
+       "Between looking and saving there is a small gap, and on a busy day somebody falls into it. One step in the database closes the gap."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The door",
+    "b": [
+     {
+      "table": [
+       [
+        "Number",
+        "Means",
+        "Say it like this"
+       ],
+       [
+        "401",
+        "I do not know who you are",
+        "Please sign in first"
+       ],
+       [
+        "403",
+        "I know you, and you may not",
+        "This belongs to someone else"
+       ],
+       [
+        "404",
+        "It is not here",
+        "There is no book 999"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "What is stored in the password column?",
+       [
+        "The password",
+        "A long scrambled text that cannot be turned back",
+        "The first three letters"
+       ],
+       1,
+       "The server scrambles what you type in the same way and compares the two. A thief who copies the table still has to guess each password, one by one."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "When it breaks",
+    "b": [
+     {
+      "try": [
+       "The database is down. What does the visitor read?",
+       [
+        "The full error, with file names",
+        "‘Something went wrong on our side. Please try again soon.’",
+        "Nothing, the page waits for ever"
+       ],
+       1,
+       "The full error goes to your log, where you need it. Strangers learn too much from file names, and they cannot repair it anyway."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The tests",
+    "b": [
+     {
+      "table": [
+       [
+        "Test",
+        "Result"
+       ],
+       [
+        "A free book can be borrowed",
+        "Pass"
+       ],
+       [
+        "The same book cannot be borrowed twice",
+        "Pass"
+       ],
+       [
+        "I cannot return your loan",
+        "Pass"
+       ],
+       [
+        "An empty title is refused",
+        "Pass"
+       ],
+       [
+        "Two people, one book, same second: one wins",
+        "Pass"
+       ]
+      ]
+     },
+     {
+      "why": "The last test was written after thinking about the gap. It failed at first, and that is how ‘takeIfFree’ was born."
+     }
+    ]
+   }
+  ]
+ }
+}

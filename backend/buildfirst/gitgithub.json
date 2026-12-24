@@ -1,0 +1,333 @@
+{
+ "course": "Git & GitHub",
+ "slug": "git-github",
+ "thing": "finished project history",
+ "weeks": 6,
+ "lead": "You start with the end. Here is the finished history of a small recipe site: every change, two people working at once, one mistake and how it was undone. Walk through it, then build a history that you are proud to show.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished history",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Git is free, and so is a GitHub account.",
+ "tourIntro": "This is the kind of history you will build. The site and its two builders are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Tap each command and read what changed in the three places.",
+  "Read the list of commits from the bottom up. Can you follow the story?",
+  "Find the moment when two people changed the same line.",
+  "Find the commit that undoes another one. Why was the old one not deleted?",
+  "Draw your parts map on paper: your folder, the waiting area, the history, a branch, GitHub, a pull request, the robot. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You read the history like a story and drew a map of the parts",
+   "change": "Which message tells you nothing? Write a better one.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first saved history in an hour",
+   "done": "A folder with three commits, and you can go back to the first one",
+   "change": "Change a file. Ask Git what is different.",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "The three places",
+   "done": "You can say where a change is at any moment: folder, waiting area or history",
+   "change": "Put half of your changes in one commit, and half in the next.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The good message",
+   "done": "Ten small commits, each with a message that says why",
+   "change": "Give the list to a friend. Can they tell the story?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The branch",
+   "done": "A new idea grew on its own branch and came back without hurting the rest",
+   "change": "Throw a branch away. What did you lose?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A history that tells a story",
+   "done": "Commits and branches show how a small site was made",
+   "change": "Find the commit that added the footer in ten seconds.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The conflict",
+   "done": "You made two branches fight over one line, and solved it calmly",
+   "change": "Do it again, and choose the other answer.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The way back",
+   "done": "You undid a change in three ways, and can say when each one is safe",
+   "change": "Delete a file on purpose. Bring it back.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The home on GitHub",
+   "done": "The project is online with a README that a stranger can follow, and a live page",
+   "change": "Ask someone to follow it. Where did they stop?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The team of two",
+   "done": "A branch, a pull request, a review and a merge, with a friend or a second account",
+   "change": "Ask for one change before you approve.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The tidy history",
+   "done": "You cleaned a branch before sharing it, and moved one commit to another branch",
+   "change": "When must you never do this?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The robot",
+   "done": "GitHub checks every push, and you saw it stop a bad one",
+   "change": "Make the check faster.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Git portfolio",
+   "done": "A profile page, three tidy projects and one pull request that somebody read",
+   "change": "Pin the best. Hide the rest.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A new project with clean history from the first commit, and a small fix sent to someone else's project",
+   "change": "Tell its story using only the list of commits.",
+   "read": [
+    9
+   ],
+   "ideas": "A recipe site, class notes, a page for your church, or the project of another course. Never put passwords or private data in a repository."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The history of a recipe site",
+  "brief": "Two friends, Ife and Sam, built a one-page recipe site in a week. The site is small. The history is what you are here to see.",
+  "parts": [
+   {
+    "t": "Three places",
+    "b": [
+     {
+      "run": [
+       "Tap the commands in order",
+       [
+        [
+         "1. Edit a file",
+         "$ git status\nChanged, not waiting:  index.html\n\nFOLDER   new title\nWAITING  empty\nHISTORY  old title"
+        ],
+        [
+         "2. git add",
+         "$ git add index.html\n$ git status\nReady to save:  index.html\n\nFOLDER   new title\nWAITING  new title\nHISTORY  old title"
+        ],
+        [
+         "3. git commit",
+         "$ git commit -m \"Name the site after the first recipe\"\n1 file changed\n\nFOLDER   new title\nWAITING  empty\nHISTORY  new title"
+        ],
+        [
+         "4. git push",
+         "$ git push\nmain -> main\n\nThe same history is now on GitHub.\nIf this laptop is lost, the work is not."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The story",
+    "b": [
+     {
+      "code": "9f2c1ab  Undo \"Load all pictures at once\", the page was slow\n71be004  Load all pictures at once\n5d0e3c8  Merge pull request 2: add jollof recipe\nc41a99e  Add jollof recipe\n0b7d612  Name the site after the first recipe\n3aa58f0  Start with one empty page"
+     },
+     {
+      "p": "The newest is at the top. Start at the bottom and read up."
+     },
+     {
+      "try": [
+       "Which message helps you most in six months?",
+       [
+        "update",
+        "fixed stuff",
+        "Load pictures only when they are seen, the page was slow"
+       ],
+       2,
+       "It says what changed and why. The code already shows how."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The conflict",
+    "b": [
+     {
+      "p": "Ife and Sam changed the same line on the same day. Git does not choose, so it shows both:"
+     },
+     {
+      "code": "<<<<<<< HEAD\n<h1>Party jollof</h1>\n=======\n<h1>Smoky party jollof</h1>\n>>>>>>> sam/title"
+     },
+     {
+      "try": [
+       "What do you do?",
+       [
+        "Delete the file and start again",
+        "Keep the line that you both want, remove the three marks, and commit",
+        "Always keep your own"
+       ],
+       1,
+       "A conflict is a question and not a disaster. Ask the other person when you are not sure, because the answer is in their head."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The way back",
+    "b": [
+     {
+      "table": [
+       [
+        "You want to",
+        "Use",
+        "Safe after sharing?"
+       ],
+       [
+        "Throw away a change that you did not save",
+        "git restore file",
+        "Yes, but the change is gone"
+       ],
+       [
+        "Undo a commit that others have",
+        "git revert",
+        "Yes, it adds a new commit"
+       ],
+       [
+        "Remove your last commit, only on your laptop",
+        "git reset",
+        "No"
+       ]
+      ]
+     },
+     {
+      "why": "Sam used revert on the slow pictures. The mistake and its repair are both in the history, so nobody will try the same idea again next month."
+     }
+    ]
+   },
+   {
+    "t": "The pull request",
+    "b": [
+     {
+      "chat": [
+       [
+        "Sam",
+        "I added the jollof recipe. Can you check the amount of pepper?",
+        0
+       ],
+       [
+        "Ife",
+        "Three spoons? For four people? Please say how big the spoon is.",
+        1
+       ],
+       [
+        "Sam",
+        "Changed to ‘3 teaspoons’. Thank you.",
+        0
+       ],
+       [
+        "Ife",
+        "Approved.",
+        1
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A password was pushed to GitHub by mistake. You delete it in the next commit. Is it safe now?",
+       [
+        "Yes, it is deleted",
+        "No, it is still in the history. Change the password now",
+        "Only if nobody saw"
+       ],
+       1,
+       "History keeps everything, and that includes mistakes. Change the password first, and clean the history afterwards."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The robot",
+    "b": [
+     {
+      "code": "on: push\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: ./check-links.sh"
+     },
+     {
+      "p": "Every push runs this small file. It opens the page and tries every link. Last week it found a recipe that led nowhere."
+     }
+    ]
+   }
+  ]
+ }
+}

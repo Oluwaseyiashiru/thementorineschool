@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build First: Zapier/Make Automation Specialist · The Mentorine School</title>
+<meta name="description" content="Build First, Zapier/Make Automation Specialist: start from the finished automation toolkit, split it into parts, build each part and join them.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+</head>
+<body class="bf">
+<a class="bf-skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></symbol>
+    <symbol id="i-join" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8 4 2-4 2Z"/></symbol>
+    <symbol id="i-say" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" data-live="off" aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html">
+      <img class="mark" src="../../assets/logo.svg" alt="The Mentorine School mark" width="32" height="32">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.4rem">
+      <a class="bf-navlink" href="index.html">My lessons</a>
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="bf-hero"><div class="wrap">
+    <div class="kicker">Build First · Zapier/Make Automation Specialist</div>
+    <h1>Start with the <em class="ac">finished automation toolkit</em>. Then build it yourself.</h1>
+    <p class="lead">You start with the end. Bright Bakes is a made-up cake shop where every order used to be typed three times. Send an order through the finished automation, break it on purpose, and see what it does. Then draw a map of its parts, and build your own.</p>
+    <div class="bf-cta"><a class="btn" href="./sample-kit.html">Open the finished toolkit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="bf-link-arrow" href="#start">Start the day-one tour</a></div>
+    <ul class="bf-facts" aria-label="The path at a glance"><li><b>11</b><span>modules</span></li><li><b>3</b><span>join days</span></li><li><b>~6</b><span>weeks, at your pace</span></li><li><b id="bfDone">0/14</b><span>steps you have finished</span></li></ul>
+    <ul class="bf-jump" aria-label="On this page"><li><a class="bf-chip" href="#start">Day one</a></li><li><a class="bf-chip" href="#modules">Modules</a></li><li><a class="bf-chip" href="#check">Finishing a module</a></li><li><a class="bf-chip" href="#weeks">Pace</a></li></ul>
+    <div class="bf-note"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><p>A phone is enough for module 0. You need a laptop to build. Zapier and Make both have free plans. The free plan of Zapier is for short automations, so build the longer ones in Make.</p></div>
+    <div class="bf-note" id="bfClass" hidden><span class="bf-ico" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><p><span></span> <a target="_blank" rel="noopener"></a></p></div>
+  </div></section>
+
+  <section class="section bf-alt" id="start"><div class="wrap">
+    <div class="section-head"><div class="kicker">Module 0 · Day-one tour</div><h2>Use the finished project first.</h2><p>This is the kind of toolkit you will build. The shop, its orders and its numbers are made up for practice.</p></div>
+    <ol class="bf-steps"><li>Open the <a href="./sample-kit.html">finished project</a>. Send each of the four orders. Which one did not reach the kitchen, and why?</li><li>Find the trigger. Then find every action that follows it.</li><li>Look at the phone number before and after. What was cleaned?</li><li>Read what happens when the sheet is down. Who finds out?</li><li>Draw your parts map on paper: trigger, clean, decide, act, record, warn. Join them with arrows.</li></ol>
+  </div></section>
+
+  <section class="section" id="modules"><div class="wrap">
+    <div class="section-head"><div class="kicker">The modules</div><h2>Build one part at a time.</h2><p>Each module makes one part. On join days you put your parts together. Open the lessons listed under a module when you need them.</p></div>
+    <ol class="bf-path">
+        <li class="bf-mod"><span class="bf-num">0</span><div><h3>Day-one tour</h3><p class="done">You sent four orders and drew a map of the parts</p><p class="bf-try"><b>Change it:</b> Which step would you remove first if you had to pay for each one?</p><div class="bf-read">Read: <a href="./part0.html">Part 0</a></div><label class="bf-tick"><input type="checkbox" data-m="0"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">1</span><div><h3>Your first automation in an hour</h3><p class="done">A form answer arrives as a message to you, and nobody pressed send</p><p class="bf-try"><b>Change it:</b> Make the message use the person's first name.</p><div class="bf-read">Read: <a href="./part1.html">Part 1</a><a href="./part2.html">Part 2</a><a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="1"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">2</span><div><h3>The hunt for wasted time</h3><p class="done">You listed ten boring tasks in one real business, with the minutes each one takes</p><p class="bf-try"><b>Change it:</b> Which one happens most often? Which one hurts most when it is forgotten?</p><div class="bf-read">Read: <a href="./part1.html">Part 1</a></div><label class="bf-tick"><input type="checkbox" data-m="2"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">3</span><div><h3>The map</h3><p class="done">One process is drawn on paper: when this happens, do this, then this</p><p class="bf-try"><b>Change it:</b> Ask the person who does the job. What did you miss?</p><div class="bf-read">Read: <a href="./part2.html">Part 2</a></div><label class="bf-tick"><input type="checkbox" data-m="3"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">4</span><div><h3>The first working Zap</h3><p class="done">A new row starts an action, and you tested it with real data</p><p class="bf-try"><b>Change it:</b> Change the trigger. What else breaks?</p><div class="bf-read">Read: <a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="4"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>1</b></span><div><h3>A process that runs alone</h3><p class="done">List, map and Zap fit together, and it ran for a day without you</p><p class="bf-try"><b>Change it:</b> Send it something strange. What arrived?</p><div class="bf-read">Read: <a href="./part1.html">Part 1</a><a href="./part2.html">Part 2</a><a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="5"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">5</span><div><h3>The clean data</h3><p class="done">Names, dates and phone numbers arrive in any shape and leave in one shape</p><p class="bf-try"><b>Change it:</b> Add a number that starts with +234.</p><div class="bf-read">Read: <a href="./part4.html">Part 4</a></div><label class="bf-tick"><input type="checkbox" data-m="6"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">6</span><div><h3>The decisions</h3><p class="done">Big orders go one way, small ones another, and empty ones stop</p><p class="bf-try"><b>Change it:</b> What happens at exactly ₦50,000?</p><div class="bf-read">Read: <a href="./part5.html">Part 5</a></div><label class="bf-tick"><input type="checkbox" data-m="7"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">7</span><div><h3>The same thing in Make</h3><p class="done">One scenario in Make handles a list of items, and you can say when you would choose Make</p><p class="bf-try"><b>Change it:</b> Rebuild it in Zapier. Count the steps.</p><div class="bf-read">Read: <a href="./part6.html">Part 6</a></div><label class="bf-tick"><input type="checkbox" data-m="8"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>2</b></span><div><h3>The whole order line</h3><p class="done">An order is cleaned, sorted, saved and announced, with no copying by hand</p><p class="bf-try"><b>Change it:</b> Two orders arrive in the same second. Are both there?</p><div class="bf-read">Read: <a href="./part4.html">Part 4</a><a href="./part5.html">Part 5</a><a href="./part6.html">Part 6</a></div><label class="bf-tick"><input type="checkbox" data-m="9"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">8</span><div><h3>The open door</h3><p class="done">A webhook receives data from a tool that has no ready connection</p><p class="bf-try"><b>Change it:</b> Send it one field too few.</p><div class="bf-read">Read: <a href="./part7.html">Part 7</a></div><label class="bf-tick"><input type="checkbox" data-m="10"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">9</span><div><h3>The safety net</h3><p class="done">When something fails, a person hears about it, and the order is not lost</p><p class="bf-try"><b>Change it:</b> Break it on purpose, then repair it from the log.</p><div class="bf-read">Read: <a href="./part8.html">Part 8</a></div><label class="bf-tick"><input type="checkbox" data-m="11"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>3</b></span><div><h3>The toolkit</h3><p class="done">Five automations, each with a map, a short guide and the time it saves</p><p class="bf-try"><b>Change it:</b> Give one guide to a friend. Can they switch it off and on?</p><div class="bf-read">Read: <a href="./part9.html">Part 9</a></div><label class="bf-tick"><input type="checkbox" data-m="12"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">10</span><div><h3>Rebuild on your own</h3><p class="done">An automation for a real person who said yes, running for one week</p><p class="bf-try"><b>Ideas:</b> A church welcome message, a school fee reminder, a hair salon's bookings, or a landlord's rent list. Ask before you touch anyone's real data.</p><p class="bf-try"><b>Change it:</b> Show them the log and the hours it saved.</p><div class="bf-read">Read: <a href="./part9.html">Part 9</a></div><label class="bf-tick"><input type="checkbox" data-m="13"> I can show, say and change it</label></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section bf-alt" id="check"><div class="wrap">
+    <div class="section-head"><div class="kicker">Finishing a module</div><h2>Show it, say it, change it.</h2><p>Check yourself, or ask a friend to check you. When you can do all three, tick the module. Your ticks are saved on this phone or laptop.</p></div>
+    <div class="bf-grid c3"><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-show"/></svg></span><h3>Show it</h3><p>Open your part and use it in front of someone.</p></div><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-say"/></svg></span><h3>Say it</h3><p>Explain how it works in your own words, without notes.</p></div><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-change"/></svg></span><h3>Change it</h3><p>Do the small change written under the module, without help.</p></div></div>
+  </div></section>
+
+  <section class="section" id="weeks"><div class="wrap">
+    <div class="section-head"><div class="kicker">Suggested pace</div><h2>About 6 weeks.</h2><p>Go faster or slower. The order matters more than the speed.</p></div>
+    <div class="bf-grid c4"><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>1</b></div><ul><li>Module 0: Day-one tour</li><li>Module 1: Your first automation in an hour</li><li>Module 2: The hunt for wasted time</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>2</b></div><ul><li>Module 3: The map</li><li>Module 4: The first working Zap</li><li class=j>Join 1: A process that runs alone</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>3</b></div><ul><li>Module 5: The clean data</li><li>Module 6: The decisions</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>4</b></div><ul><li>Module 7: The same thing in Make</li><li class=j>Join 2: The whole order line</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>5</b></div><ul><li>Module 8: The open door</li><li>Module 9: The safety net</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>6</b></div><ul><li class=j>Join 3: The toolkit</li><li>Module 10: Rebuild on your own</li></ul></div></div>
+  </div></section>
+</main>
+
+<footer class="footer" data-live="off"><div class="wrap"><span>Build First · Zapier/Make Automation Specialist</span><span>&copy; 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"automation-specialist",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script src="../../assets/buildfirst-course.js"></script>
+<script>BF.path("automation-specialist");</script>
+<script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
+<script src="../../assets/liveliness.js" defer></script>
+</body>
+</html>

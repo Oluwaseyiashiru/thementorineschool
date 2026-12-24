@@ -1,0 +1,346 @@
+{
+ "course": "No-Code Developer (Bubble/Adalo)",
+ "slug": "nocode-developer",
+ "thing": "finished booking app",
+ "weeks": 10,
+ "lead": "You start with the end. Trim is a made-up booking app for a barbing salon, planned for Bubble on the web and Adalo on the phone. Book a chair, try to take a chair that is gone, and look at what the app does behind the button. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished app",
+ "need": "A phone and paper are enough for modules 0 to 3. You need a laptop to build in Bubble and Adalo. Both let you begin free.",
+ "tourIntro": "This is the kind of app you will build. The salon is made up, and this practice copy shows prepared results.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Tap all four actions. What did the app check each time?",
+  "Find the action that was refused. Who was protected?",
+  "Read the data tables. Why is ‘Booking’ a table of its own?",
+  "Look at the same day as a customer and as the owner.",
+  "Draw your parts map on paper: data, screens, workflows, users, payment, phone app, launch. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the finished app and drew a map of its parts",
+   "change": "Which table would you add for a second salon?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first app in an hour",
+   "done": "A page with a button that saves something and shows it back to you",
+   "change": "Refresh the page. Is it still there?",
+   "read": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The problem",
+   "done": "One page: who has the problem, what they do today and the smallest app that helps",
+   "change": "Remove two features. Does it still help?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The data",
+   "done": "Your tables on paper, with the lines that join them",
+   "change": "Ask your data five questions. Can it answer?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The screens",
+   "done": "Every screen works on a small phone, and the main button is easy to reach",
+   "change": "Let someone use it with one thumb.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The app that remembers",
+   "done": "Problem, data and screens fit, and a stranger can add and find something",
+   "change": "Delete a record. What else pointed at it?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The workflows",
+   "done": "Three workflows with a condition, and one of them says no politely",
+   "change": "Tap the button twice, fast.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The users",
+   "done": "People sign in and see only what belongs to them, because of privacy rules",
+   "change": "Sign in as someone else. Can you find the first person's data?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The phone app",
+   "done": "A small Adalo app does the one job that people need while walking",
+   "change": "What did you leave out on purpose?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The app that people can use",
+   "done": "Workflows, users and phone screens finish one full booking",
+   "change": "Ten people try at the same time.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The payment",
+   "done": "A test payment goes through, and the app waits for the payment company's answer",
+   "change": "Close the page halfway through. What does the app think?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The launch",
+   "done": "It is live, five people used it, and you repaired what confused them",
+   "change": "Which problem did two of them have?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The no-code portfolio",
+   "done": "Two apps that open from a link, with a page that explains your choices",
+   "change": "Show the data plan before the screens.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "An app for a real person who said yes, from their problem to a live link",
+   "change": "What did you say no to?",
+   "read": [
+    9
+   ],
+   "ideas": "A church hall's calendar, a tutor's lessons, a tailor's orders, or a food seller's list. Do not collect real card numbers in anything that you build."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Trim, the salon app",
+  "brief": "Saturday at the salon used to mean two hours on a bench. Trim lets people choose a time, and it lets the owner see the day.",
+  "parts": [
+   {
+    "t": "Use the app",
+    "b": [
+     {
+      "run": [
+       "You are Chuka, a customer. Tap an action",
+       [
+        [
+         "Book 10:00",
+         "WHEN  ‘Book’ is tapped\nONLY WHEN  the 10:00 chair is free → yes\n1. Make a Booking: Chuka, 10:00, haircut\n2. Show ‘You are booked for 10:00’\n3. Send the owner a message"
+        ],
+        [
+         "Book 11:00, already taken",
+         "WHEN  ‘Book’ is tapped\nONLY WHEN  the 11:00 chair is free → no\n1. Show ‘11:00 has just been taken. 11:30 is free.’\n\nNothing was saved"
+        ],
+        [
+         "Cancel my booking",
+         "WHEN  ‘Cancel’ is tapped\nONLY WHEN  this booking belongs to Chuka → yes\n1. Change the state to ‘cancelled’\n2. 10:00 is free again\n\nThe record stays, so the owner can count it"
+        ],
+        [
+         "Look at another person's booking",
+         "PRIVACY RULE  a customer sees only their own bookings\n\nResult: nothing found"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The data",
+    "b": [
+     {
+      "table": [
+       [
+        "Table",
+        "Holds",
+        "Joined to"
+       ],
+       [
+        "User",
+        "Name, phone, customer or owner",
+        "Booking"
+       ],
+       [
+        "Service",
+        "Name, minutes, price",
+        "Booking"
+       ],
+       [
+        "Booking",
+        "Date, time, state",
+        "One user, one service"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Why not keep the time inside the User table?",
+       [
+        "It would look untidy",
+        "One person books many times, and there is room for only one",
+        "Bubble refuses"
+       ],
+       1,
+       "When one person can have many of something, that thing needs its own table. This one idea prevents most of the pain in a first app."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The rules",
+    "b": [
+     {
+      "table": [
+       [
+        "Who",
+        "Can see",
+        "Can change"
+       ],
+       [
+        "Visitor",
+        "Services and prices",
+        "Nothing"
+       ],
+       [
+        "Customer",
+        "Their own bookings",
+        "Cancel their own"
+       ],
+       [
+        "Owner",
+        "Every booking",
+        "Everything about the day"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "You hide the ‘All bookings’ button from customers. Is the data safe?",
+       [
+        "Yes, they cannot see the button",
+        "No. Without a privacy rule, the data can still be reached",
+        "Only on phones"
+       ],
+       1,
+       "Hiding a button changes the picture. A privacy rule changes what the server is willing to send."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Web or phone",
+    "b": [
+     {
+      "table": [
+       [
+        "Job",
+        "Where",
+        "Why"
+       ],
+       [
+        "The owner plans the week",
+        "Web, in Bubble",
+        "A big screen, and many things at once"
+       ],
+       [
+        "A customer books or cancels",
+        "Phone, in Adalo",
+        "One small job, while walking"
+       ]
+      ]
+     },
+     {
+      "why": "The phone app has three screens. It could have had ten. Each screen that was left out made the other three easier."
+     }
+    ]
+   },
+   {
+    "t": "The payment",
+    "b": [
+     {
+      "ol": [
+       "The customer taps ‘Pay ₦3,000’.",
+       "The payment company shows its own page and takes the card.",
+       "The payment company tells our app: paid.",
+       "Only then does the booking say ‘paid’."
+      ]
+     },
+     {
+      "try": [
+       "The customer returns to the app, but no answer has come from the payment company. What do you show?",
+       [
+        "‘Paid, thank you’",
+        "‘We are checking your payment’",
+        "‘Error’"
+       ],
+       1,
+       "Coming back to the page is no proof of payment. Say what is true, and let the real answer change it."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

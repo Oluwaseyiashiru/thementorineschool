@@ -1,0 +1,275 @@
+{
+ "course": "React",
+ "slug": "react",
+ "thing": "finished film shelf app",
+ "weeks": 8,
+ "lead": "You start with the end. Shelf is a small finished app that keeps the films you want to watch. Use it for two minutes, then turn on the lines and see which component is which. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished app",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Node.js, Vite and VS Code are free. You should already know some JavaScript.",
+ "tourIntro": "This is the kind of app you will build. This practice copy was made with plain JavaScript so that it opens fast. It behaves like the React app in your lessons.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Add a film. Mark one as seen. Search for one. What changed on the screen each time?",
+  "Turn on ‘Show the parts’. Count the components.",
+  "Look at the state box. Which two things does the app remember?",
+  "Search for a word that is not there. What does the app say?",
+  "Draw your parts map on paper: App, search box, list, card, button, state. Show with arrows where data goes down and where news goes up."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the app and drew its component tree",
+   "change": "Where would a ‘delete’ button go? Who should know about it?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first component in an hour",
+   "done": "A card that you wrote shows on the screen, three times, in a real React project",
+   "change": "Change it once. All three changed.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The tree",
+   "done": "You drew boxes on a picture of a real app and named every one",
+   "change": "Which box appears more than once?",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "The props",
+   "done": "One card component shows five different films",
+   "change": "Forget to send the title. What happens?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The state",
+   "done": "A button changes a number, and the screen follows without being told",
+   "change": "Change the variable directly. Why does nothing happen?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The page that reacts",
+   "done": "Tree, props and state make one small screen that you can use",
+   "change": "Where does the state live? Why there?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The form",
+   "done": "People type, and the app checks before it accepts",
+   "change": "Press Enter with an empty box.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The list",
+   "done": "Films come from an array, each with its own key, and an empty list says something kind",
+   "change": "Use the position as the key, then delete the first one.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The outside world",
+   "done": "The app fetches its films, with a message for waiting and one for failing",
+   "change": "Turn off the internet.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The app that feels real",
+   "done": "Form, list and fetching work together, and a slow phone is still fine",
+   "change": "Search while it is still loading.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The shared state",
+   "done": "Two far-away components know the same thing, and nothing passes through five hands",
+   "change": "Could you do without it? Try.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The pages",
+   "done": "Three pages with real addresses, and the back button works",
+   "change": "Open page three directly from a message.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The React app",
+   "done": "It is live, it has a README, and a friend used it on their own phone",
+   "change": "Watch them without speaking.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second app from an empty folder, starting from a drawing of the tree",
+   "change": "Explain one state decision that you changed.",
+   "read": [
+    9
+   ],
+   "ideas": "A recipe box, a Bible reading plan, a list of matches, or a market price list."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Shelf, the film app",
+  "brief": "Shelf remembers what you want to watch. It is small enough to understand in an evening, and it has every idea from this course.",
+  "parts": [
+   {
+    "t": "The tree",
+    "b": [
+     {
+      "code": "App                 state: films, search\n├─ AddFilm          asks App to add\n├─ SearchBox        asks App to change the search\n└─ FilmList         gets the films that match\n   └─ FilmCard  ×n  gets one film, asks App to mark it"
+     },
+     {
+      "try": [
+       "Why does the list of films live in App, and not in FilmList?",
+       [
+        "App is the biggest",
+        "AddFilm needs to change it too, so it lives above both",
+        "React demands it"
+       ],
+       1,
+       "State lives in the closest parent of everyone who needs it. Higher than that makes noise, and lower than that makes copies."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The card",
+    "b": [
+     {
+      "code": "function FilmCard({ film, onToggle }) {\n  return (\n    <li className={film.seen ? \"seen\" : \"\"}>\n      {film.title}\n      <button onClick={() => onToggle(film.id)}>\n        {film.seen ? \"Seen\" : \"Mark as seen\"}\n      </button>\n    </li>\n  );\n}"
+     },
+     {
+      "p": "The card remembers nothing. It receives a film, and it reports a tap. That is why it can be used anywhere."
+     }
+    ]
+   },
+   {
+    "t": "The change",
+    "b": [
+     {
+      "code": "function toggle(id) {\n  setFilms(films.map(f =>\n    f.id === id ? { ...f, seen: !f.seen } : f\n  ));\n}"
+     },
+     {
+      "try": [
+       "Why make a new list, and not simply write film.seen = true?",
+       [
+        "It is faster",
+        "React sees that the list is a new one, and draws again",
+        "JavaScript refuses the other way"
+       ],
+       1,
+       "If you change the old object quietly, React compares old with old, sees no difference, and leaves the screen as it was."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The list and its keys",
+    "b": [
+     {
+      "try": [
+       "Which key is best for each film?",
+       [
+        "Its position in the list",
+        "Its id",
+        "A random number"
+       ],
+       1,
+       "The position changes when you delete a film, and a random number changes every time. The id belongs to the film for ever, so React never mixes two cards."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Three moments of loading",
+    "b": [
+     {
+      "table": [
+       [
+        "Moment",
+        "What people see"
+       ],
+       [
+        "Waiting",
+        "‘Getting your films…’"
+       ],
+       [
+        "Failed",
+        "‘We could not reach the shelf. Try again?’ with a button"
+       ],
+       [
+        "Empty",
+        "‘No films yet. Add the first one you want to see.’"
+       ]
+      ]
+     },
+     {
+      "why": "Beginners build only the happy moment. On a slow phone, people spend a lot of their time in these three."
+     }
+    ]
+   }
+  ]
+ }
+}

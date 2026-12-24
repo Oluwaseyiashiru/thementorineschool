@@ -1,0 +1,355 @@
+{
+ "course": "Zapier/Make Automation Specialist",
+ "slug": "automation-specialist",
+ "thing": "finished automation toolkit",
+ "weeks": 6,
+ "lead": "You start with the end. Bright Bakes is a made-up cake shop where every order used to be typed three times. Send an order through the finished automation, break it on purpose, and see what it does. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished toolkit",
+ "need": "A phone is enough for module 0. You need a laptop to build. Zapier and Make both have free plans. The free plan of Zapier is for short automations, so build the longer ones in Make.",
+ "tourIntro": "This is the kind of toolkit you will build. The shop, its orders and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send each of the four orders. Which one did not reach the kitchen, and why?",
+  "Find the trigger. Then find every action that follows it.",
+  "Look at the phone number before and after. What was cleaned?",
+  "Read what happens when the sheet is down. Who finds out?",
+  "Draw your parts map on paper: trigger, clean, decide, act, record, warn. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You sent four orders and drew a map of the parts",
+   "change": "Which step would you remove first if you had to pay for each one?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first automation in an hour",
+   "done": "A form answer arrives as a message to you, and nobody pressed send",
+   "change": "Make the message use the person's first name.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The hunt for wasted time",
+   "done": "You listed ten boring tasks in one real business, with the minutes each one takes",
+   "change": "Which one happens most often? Which one hurts most when it is forgotten?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The map",
+   "done": "One process is drawn on paper: when this happens, do this, then this",
+   "change": "Ask the person who does the job. What did you miss?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The first working Zap",
+   "done": "A new row starts an action, and you tested it with real data",
+   "change": "Change the trigger. What else breaks?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A process that runs alone",
+   "done": "List, map and Zap fit together, and it ran for a day without you",
+   "change": "Send it something strange. What arrived?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The clean data",
+   "done": "Names, dates and phone numbers arrive in any shape and leave in one shape",
+   "change": "Add a number that starts with +234.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The decisions",
+   "done": "Big orders go one way, small ones another, and empty ones stop",
+   "change": "What happens at exactly ₦50,000?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The same thing in Make",
+   "done": "One scenario in Make handles a list of items, and you can say when you would choose Make",
+   "change": "Rebuild it in Zapier. Count the steps.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The whole order line",
+   "done": "An order is cleaned, sorted, saved and announced, with no copying by hand",
+   "change": "Two orders arrive in the same second. Are both there?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The open door",
+   "done": "A webhook receives data from a tool that has no ready connection",
+   "change": "Send it one field too few.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The safety net",
+   "done": "When something fails, a person hears about it, and the order is not lost",
+   "change": "Break it on purpose, then repair it from the log.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The toolkit",
+   "done": "Five automations, each with a map, a short guide and the time it saves",
+   "change": "Give one guide to a friend. Can they switch it off and on?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "An automation for a real person who said yes, running for one week",
+   "change": "Show them the log and the hours it saved.",
+   "read": [
+    9
+   ],
+   "ideas": "A church welcome message, a school fee reminder, a hair salon's bookings, or a landlord's rent list. Ask before you touch anyone's real data."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Bright Bakes toolkit",
+  "brief": "Before: Kemi copied every order from a form to a sheet, to the kitchen and to the customer. That was six minutes for each order, and some were forgotten. Now the order does the walking.",
+  "parts": [
+   {
+    "t": "Send an order",
+    "b": [
+     {
+      "run": [
+       "Tap an order and read what the automation did",
+       [
+        [
+         "Small cake",
+         "1. New form answer: Ada, small cake, ₦18,000\n2. Phone 0803 000 0000 → +2348030000000\n3. Total under ₦50,000 → normal path\n4. Row added to the orders sheet\n5. Kitchen group: ‘Small cake, Friday’\n6. Ada: ‘We have your order. It will be ready on Friday.’\nDone in 4 seconds"
+        ],
+        [
+         "Wedding cake",
+         "1. New form answer: Femi, 5-tier cake, ₦240,000\n2. Phone cleaned\n3. Total ₦50,000 or more → careful path\n4. Row added to the orders sheet\n5. Kemi gets a task: ‘Call Femi before you accept’\n6. Femi: ‘Thank you. Kemi will call you today.’\nThe kitchen hears nothing yet"
+        ],
+        [
+         "Empty phone",
+         "1. New form answer: Grace, cupcakes, ₦12,000\n2. No phone number → STOP\n3. Kemi gets a note with Grace's email address\nNothing was sent to the kitchen"
+        ],
+        [
+         "Sheet is down",
+         "1. New form answer: Musa, small cake, ₦18,000\n2. Phone cleaned\n3. Adding the row... no answer\n4. Tried again after 1 minute, then 5 minutes\n5. Row added on the third try\nKemi was warned after the second failure"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The map",
+    "b": [
+     {
+      "table": [
+       [
+        "Step",
+        "What it does",
+        "Why it is there"
+       ],
+       [
+        "Trigger",
+        "A new answer in the order form",
+        "Everything starts here"
+       ],
+       [
+        "Clean",
+        "Phone, date and name in one shape",
+        "The next steps can trust them"
+       ],
+       [
+        "Decide",
+        "₦50,000 or more goes to Kemi first",
+        "A big mistake costs more than a phone call"
+       ],
+       [
+        "Act",
+        "Sheet, kitchen, customer",
+        "The work that used to be copied"
+       ],
+       [
+        "Record",
+        "One line in a log",
+        "So you can see what happened"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Where does ‘save to the sheet’ belong?",
+       [
+        "After the customer hears ‘we have your order’",
+        "Before the customer hears ‘we have your order’",
+        "It does not matter"
+       ],
+       1,
+       "If saving fails after the message, the customer has a promise that nobody can see. Save first, then promise."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The clean step",
+    "b": [
+     {
+      "table": [
+       [
+        "It arrives as",
+        "It leaves as"
+       ],
+       [
+        "0803 000 0000",
+        "+2348030000000"
+       ],
+       [
+        "  ada OBI ",
+        "Ada Obi"
+       ],
+       [
+        "5/11/26",
+        "5 November 2026"
+       ]
+      ]
+     },
+     {
+      "why": "5/11 is the 5th of November in Lagos and the 11th of May in New York. A tool will guess, and it may guess wrong. The form now asks people to choose the date from a calendar."
+     }
+    ]
+   },
+   {
+    "t": "The decision",
+    "b": [
+     {
+      "try": [
+       "An order is exactly ₦50,000. Which path?",
+       [
+        "Normal",
+        "Careful",
+        "Both"
+       ],
+       1,
+       "The rule says ₦50,000 or more. Write the edge into the rule, because one day an order will land exactly on it."
+      ]
+     },
+     {
+      "p": "The rule is written in words above the step, so the next person can read it without opening it."
+     }
+    ]
+   },
+   {
+    "t": "When it breaks",
+    "b": [
+     {
+      "table": [
+       [
+        "Problem",
+        "What it does",
+        "Who hears"
+       ],
+       [
+        "The sheet does not answer",
+        "Tries again three times",
+        "Kemi, after the second try"
+       ],
+       [
+        "A field is empty",
+        "Stops before the kitchen",
+        "Kemi, with the customer's email"
+       ],
+       [
+        "The same order arrives twice",
+        "Checks the order number, ignores the second",
+        "The log only"
+       ]
+      ]
+     },
+     {
+      "why": "An automation that fails in silence is worse than no automation, because everybody believes that it worked."
+     }
+    ]
+   },
+   {
+    "t": "What it saves",
+    "b": [
+     {
+      "p": "40 orders a week, 6 minutes each: <b>4 hours a week</b>. Checking the log takes 10 minutes."
+     },
+     {
+      "try": [
+       "What do you say to the owner first?",
+       [
+        "It has six steps and uses a webhook",
+        "You get back about four hours a week, and no order is forgotten",
+        "It is very modern"
+       ],
+       1,
+       "Owners buy time and peace. The steps matter to you, and to the person who looks after it next."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

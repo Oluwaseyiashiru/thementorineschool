@@ -1,0 +1,342 @@
+{
+ "course": "Cloudflare",
+ "slug": "cloudflare",
+ "thing": "finished site on Cloudflare",
+ "weeks": 6,
+ "lead": "You start with the end. This made-up news site survived its busiest day because Cloudflare stood in front of it. Send five visitors, watch who gets in and who answers them. Then draw a map of the parts, and set up your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished setup",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Cloudflare has a free plan. You can publish a first site on a free pages.dev address, but the DNS modules need a domain of your own, which costs money.",
+ "tourIntro": "This is the kind of setup you will build. The site and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send all five visitors. Which ones never reached the real server?",
+  "Find the visitor who was slow. What made the next one fast?",
+  "Read the DNS table. Which row is for email?",
+  "Find the page that must never be saved in the cache.",
+  "Draw your parts map on paper: visitor, DNS, cache, shield, rules, Worker, storage, server. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You sent five visitors and drew a map of the parts",
+   "change": "What happens to each of them if the server is asleep?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first site at the edge in an hour",
+   "done": "One page of yours is live on a pages.dev address",
+   "change": "Change a word and publish it again.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The journey of a click",
+   "done": "You can tell a friend every stop between a tap and a page",
+   "change": "Which stop would hurt most if it failed?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The address book",
+   "done": "DNS records for a site and its email, each with a reason",
+   "change": "Which record breaks email if you delete it?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The speed",
+   "done": "You measured a page before and after caching, and wrote down both numbers",
+   "change": "Change a picture. Do visitors see the new one?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A site that is found and fast",
+   "done": "Address, DNS and cache work together, and you can prove it",
+   "change": "Open it from another network.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The shield",
+   "done": "HTTPS everywhere and one protection rule, with a reason for each",
+   "change": "Did you lock out a real person? How would you know?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The rules",
+   "done": "An old address leads to the new one, and one page is never saved",
+   "change": "Write a rule in words before you click.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The first Worker",
+   "done": "A small program answers at the edge and does one useful thing",
+   "change": "Send it something it does not expect.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "A site that thinks",
+   "done": "Shield, rules and Worker work on the same site without fighting",
+   "change": "Switch one off. Which visitor notices?",
+   "read": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "The memory",
+   "done": "Your Worker remembers something after you close the browser",
+   "change": "What must you never keep there?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "The locked door",
+   "done": "A private page opens only for the people on your list",
+   "change": "Remove yourself. What do you see?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Cloudflare portfolio",
+   "done": "One site and one small app, with a page that explains each choice",
+   "change": "Explain it to the owner of a shop.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second setup, written as a plan before you touched anything",
+   "change": "A friend asks ‘what if it goes down?’ Answer them.",
+   "read": [
+    9
+   ],
+   "ideas": "A church site on Easter Sunday, a school on result day, a shop with a sale, or your own portfolio."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Daily Lamp, on its busiest day",
+  "brief": "A small news site with one server. On election night it had fifty times its usual visitors, and the server hardly noticed.",
+  "parts": [
+   {
+    "t": "Send a visitor",
+    "b": [
+     {
+      "run": [
+       "Tap a visitor",
+       [
+        [
+         "First reader in Lagos",
+         "1. DNS: dailylamp.example → Cloudflare\n2. Shield: looks normal\n3. Cache: not here yet (MISS)\n4. Server answers in 620 ms\n5. Cloudflare keeps a copy\n\nThe reader waits 700 ms"
+        ],
+        [
+         "Second reader in Lagos",
+         "1. DNS\n2. Shield: looks normal\n3. Cache: here it is (HIT)\n\nThe server did nothing\nThe reader waits 40 ms"
+        ],
+        [
+         "The editor signing in",
+         "1. DNS\n2. Shield: looks normal\n3. Rule: /admin is never cached (BYPASS)\n4. Access: is this person on the list? Yes\n5. Server answers in 600 ms"
+        ],
+        [
+         "A robot trying passwords",
+         "1. DNS\n2. Shield: 200 tries in one minute\n3. Blocked\n\nThe server did nothing"
+        ],
+        [
+         "An old link",
+         "1. DNS\n2. Shield: looks normal\n3. Rule: /news/2024 moved → 301 to /archive\n\nThe reader lands on the right page"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The address book",
+    "b": [
+     {
+      "table": [
+       [
+        "Type",
+        "Name",
+        "Leads to",
+        "For"
+       ],
+       [
+        "A",
+        "dailylamp.example",
+        "The server",
+        "The site"
+       ],
+       [
+        "CNAME",
+        "www",
+        "dailylamp.example",
+        "People who type www"
+       ],
+       [
+        "MX",
+        "dailylamp.example",
+        "The mail company",
+        "Email"
+       ],
+       [
+        "TXT",
+        "dailylamp.example",
+        "A line of text",
+        "Proof that our email is really ours"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The site works, but email stopped after the move. Which row do you check first?",
+       [
+        "A",
+        "MX",
+        "CNAME"
+       ],
+       1,
+       "MX says where email goes. It is the row that people forget when they move a site, because the site itself looks fine."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "What is saved, and what is not",
+    "b": [
+     {
+      "table": [
+       [
+        "Page",
+        "Saved for",
+        "Why"
+       ],
+       [
+        "Pictures",
+        "A month",
+        "They almost never change"
+       ],
+       [
+        "Stories",
+        "5 minutes",
+        "Corrections must arrive soon"
+       ],
+       [
+        "/admin",
+        "Never",
+        "It belongs to one person"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The editor's own page is saved in the cache by mistake. What can happen?",
+       [
+        "It gets faster, so nothing",
+        "Another visitor could be shown the editor's page",
+        "The server stops"
+       ],
+       1,
+       "A cache gives everyone the same copy. Anything that belongs to one person must stay out of it."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The Worker",
+    "b": [
+     {
+      "code": "export default {\n  async fetch(request) {\n    const place = request.cf?.city ?? \"your town\";\n    return new Response(`Good evening, ${place}.`);\n  }\n};"
+     },
+     {
+      "p": "Eight lines, and no server to look after. It runs in the place that is nearest to the reader."
+     }
+    ]
+   },
+   {
+    "t": "The night itself",
+    "b": [
+     {
+      "table": [
+       [
+        "",
+        "Usual day",
+        "Election night"
+       ],
+       [
+        "Visits",
+        "4,000",
+        "200,000"
+       ],
+       [
+        "Answered by the cache",
+        "70%",
+        "96%"
+       ],
+       [
+        "Reached the server",
+        "1,200",
+        "8,000"
+       ]
+      ]
+     },
+     {
+      "why": "Visits grew fifty times. The server's work grew less than seven times, because almost everyone wanted the same page."
+     }
+    ]
+   }
+  ]
+ }
+}

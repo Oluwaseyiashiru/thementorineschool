@@ -1,0 +1,326 @@
+{
+ "course": "Microsoft Office",
+ "slug": "microsoft-office",
+ "thing": "finished office pack",
+ "weeks": 6,
+ "lead": "You start with the end. The manager of a made-up water company needs an answer by Friday: which depot is losing money? Open the finished pack, a workbook, a report and six slides, and follow the answer from the raw rows to the last slide. Then build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished pack",
+ "need": "A phone is enough for module 0. A laptop is needed for Excel. Word, Excel and PowerPoint work free in the browser with a Microsoft account, with fewer features.",
+ "tourIntro": "This is the kind of pack you will build. The company and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Ask the workbook all four questions. Read the formula before the answer.",
+  "Find the depot that is losing money. How many steps did it take?",
+  "Compare the first slide with the first line of the report. What is the same?",
+  "Find the number that appears in all three files. Where does it live?",
+  "Draw your parts map on paper: raw rows, clean table, formulas, pivot, chart, report, slides, email. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You followed one number through three files and drew a map",
+   "change": "Which file would the manager open first?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first useful sheet in an hour",
+   "done": "A small table with a total that you trust",
+   "change": "Add a row in the middle. Is the total still right?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The fast hands",
+   "done": "Ten shortcuts that you use without thinking, and files that save themselves to the cloud",
+   "change": "Do one job without the mouse.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The report",
+   "done": "A Word document with styles, a contents list and page numbers",
+   "change": "Change the look of every heading in one move.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The clean table",
+   "done": "A messy list became a real table, with one kind of thing in each column",
+   "change": "Type ‘N/A’ in a number column. What breaks?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "Numbers with words",
+   "done": "The report uses numbers from the workbook, and both agree",
+   "change": "Change one row. What must you update?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The questions",
+   "done": "XLOOKUP or VLOOKUP, IF and SUMIFS answer five real questions",
+   "change": "Look for something that is not there.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The pivot",
+   "done": "A PivotTable and one chart show the answer in ten seconds",
+   "change": "Turn it round. Is there a second story?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The slides",
+   "done": "Six slides, each with one idea, and a title that is a full sentence",
+   "change": "Cover everything but the titles. Do they tell the story?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The Friday pack",
+   "done": "Workbook, report and slides give one answer with the same numbers",
+   "change": "The manager asks ‘are you sure?’ Show the rows.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The message",
+   "done": "An email that says what you found, what you need and by when, in under 90 words",
+   "change": "Send it to someone who has no time.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The saved hour",
+   "done": "A template, a macro or Copilot does a job that you used to repeat",
+   "change": "Check its work by hand once. Was it right?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Office portfolio",
+   "done": "Your best document, workbook and deck in one folder that opens on a phone",
+   "change": "Take out the weakest.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second pack from a new messy list, finished in one day",
+   "change": "Explain how you know the answer is right.",
+   "read": [
+    9
+   ],
+   "ideas": "A school's fees, a church's giving, a shop's stock, or a team's hours. Change the names and numbers when the data is real."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Friday pack for ClearDrop Water",
+  "brief": "ClearDrop sells bottled water from three depots. The manager wrote: ‘Something is wrong with one of them. Tell me which, and what to do.’",
+  "parts": [
+   {
+    "t": "Ask the workbook",
+    "b": [
+     {
+      "p": "One table called Sales: Date, Depot, Crates, Money in, Cost."
+     },
+     {
+      "run": [
+       "Tap a question",
+       [
+        [
+         "How much came in at Ikeja?",
+         "=SUMIFS(Sales[Money in], Sales[Depot], \"Ikeja\")\n\n₦4,200,000"
+        ],
+        [
+         "How much is left at each depot?",
+         "=[@[Money in]] - [@Cost]\n\nIkeja     ₦1,050,000\nAjah       −₦260,000\nIkorodu     ₦420,000"
+        ],
+        [
+         "Who looks after Ajah?",
+         "=XLOOKUP(\"Ajah\", Depots[Name], Depots[Manager], \"Not found\")\n\nMr Danjuma"
+        ],
+        [
+         "Is a depot losing money?",
+         "=IF([@Left]<0, \"Look here\", \"Fine\")\n\nIkeja     Fine\nAjah      Look here\nIkorodu   Fine"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The clean table",
+    "b": [
+     {
+      "table": [
+       [
+        "Before",
+        "After"
+       ],
+       [
+        "Ajah, AJAH, Aja depot",
+        "Ajah"
+       ],
+       [
+        "1.2m",
+        "1,200,000"
+       ],
+       [
+        "12/11, Nov 12, yesterday",
+        "12 November 2026"
+       ],
+       [
+        "Two empty rows ‘to look nice’",
+        "No empty rows"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Why remove the empty rows?",
+       [
+        "They waste paper",
+        "Excel may think the table ends there",
+        "They are ugly"
+       ],
+       1,
+       "Sorting, filters and PivotTables often stop at an empty row, and they will not warn you that they missed the rest."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The second question",
+    "b": [
+     {
+      "p": "Ajah loses money. Why? The same table, turned round:"
+     },
+     {
+      "table": [
+       [
+        "Ajah",
+        "July",
+        "August",
+        "September"
+       ],
+       [
+        "Crates sold",
+        "2,100",
+        "2,050",
+        "2,080"
+       ],
+       [
+        "Fuel cost",
+        "₦190,000",
+        "₦330,000",
+        "₦410,000"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "What does this suggest?",
+       [
+        "People stopped buying water",
+        "Sales are steady, and fuel more than doubled",
+        "The manager is stealing"
+       ],
+       1,
+       "The table shows where the money went, and it does not show who is at fault. Say what the numbers say, and ask about the rest."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The slides",
+    "b": [
+     {
+      "ol": [
+       "Ajah lost ₦260,000 in three months.",
+       "People there are still buying.",
+       "Fuel has more than doubled since July.",
+       "The generator runs all day. Ask the depot why.",
+       "Two choices: repair the power line, or share Ikeja's cold store.",
+       "We need your decision by Friday."
+      ]
+     },
+     {
+      "why": "Read only the titles. That is the whole talk. A title such as ‘Fuel’ would have told the manager nothing."
+     }
+    ]
+   },
+   {
+    "t": "The email",
+    "b": [
+     {
+      "page": "<p><b>Subject:</b> Ajah is losing money, and we need your decision by Friday</p><p>Good morning, Mrs Eze.</p><p>Ajah lost ₦260,000 between July and September. Sales are steady. Fuel is the reason: it rose from ₦190,000 to ₦410,000 a month.</p><p>We see two choices, and they are on slide 5. Please choose one by Friday, so that we can begin on Monday.</p><p>The workbook is attached, if you want to see the rows.</p>"
+     },
+     {
+      "try": [
+       "She has thirty seconds and a phone. What must be in the subject line?",
+       [
+        "‘Report’",
+        "The answer, and what you need from her",
+        "‘URGENT!!!’"
+       ],
+       1,
+       "Many managers decide from the subject line whether to open an email now or tonight."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

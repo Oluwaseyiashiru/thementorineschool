@@ -1,0 +1,306 @@
+{
+ "course": "Google Workspace",
+ "slug": "google-workspace",
+ "thing": "finished office for a small team",
+ "weeks": 6,
+ "lead": "You start with the end. A made-up travel agency runs its whole week from Google Workspace: one form, one sheet, one report and a calendar that nobody argues about. Open the finished office, ask the sheet some questions, and then build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished office",
+ "need": "A phone is enough for modules 0 to 2. A laptop is much easier for Sheets. A free Google account is all you need to begin.",
+ "tourIntro": "This is the kind of office you will build. The agency, its people and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Ask the sheet all four questions. Read the formula, then the answer.",
+  "Find the folder that a customer can open. What else can they see?",
+  "Read the report. Which sentence would you act on?",
+  "Follow one booking from the form to the calendar.",
+  "Draw your parts map on paper: Drive, Doc, Form, Sheet, dashboard, Slides, Calendar, email. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You followed one booking and drew a map of the parts",
+   "change": "Which part would hurt most if one person left?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first shared page in an hour",
+   "done": "A Doc that two people edited, with one comment asked and answered",
+   "change": "Go back to yesterday's version.",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "The tidy Drive",
+   "done": "A folder plan that a new person understands in one minute",
+   "change": "Ask someone to find a file. Time them.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The professional Doc",
+   "done": "A two-page document with headings, a contents list and no spaces used for layout",
+   "change": "Change every heading's look in one move.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The honest Sheet",
+   "done": "A clean table with totals that change when the data changes",
+   "change": "Type a word where a number should be.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A small office",
+   "done": "Drive, Doc and Sheet hold one real piece of work, and two people use them",
+   "change": "Who can delete it? Should they?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The questions",
+   "done": "Lookups, IF and COUNTIF answer five questions that someone really asked",
+   "change": "Add a row. Is every answer still right?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The dashboard",
+   "done": "A pivot table and two charts on one page that a busy person understands",
+   "change": "Remove one chart.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The deck",
+   "done": "Six slides that a friend can follow without you",
+   "change": "Cut the words by half.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The Monday report",
+   "done": "Sheet, dashboard and slides tell the same story, with the same numbers",
+   "change": "Change one booking. Does everything follow?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The calm inbox",
+   "done": "Labels, a filter and a calendar that shows when you are free",
+   "change": "Your colleague is seven hours behind you. Find a time.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The form that feeds the sheet",
+   "done": "An answer in a form lands in the sheet, and the right person hears about it",
+   "change": "Someone types their phone number with letters.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Workspace portfolio",
+   "done": "Five pieces of work in one tidy folder, shared by a link that only lets people read",
+   "change": "Open it in a private window. What can a stranger see?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A small office for a real group that said yes, used for one week",
+   "change": "What did they stop doing by hand?",
+   "read": [
+    9
+   ],
+   "ideas": "A church group, a class, a family event, or a small shop. Remove real phone numbers before you share your portfolio."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The office of Blue Door Travel",
+  "brief": "Four people sell trips from two cities. They used to send files called ‘final_FINAL2’. Now there is one of everything.",
+  "parts": [
+   {
+    "t": "Ask the sheet",
+    "b": [
+     {
+      "p": "The bookings table has the columns: A date, B customer, C trip, D agent, E amount, F paid."
+     },
+     {
+      "run": [
+       "Tap a question",
+       [
+        [
+         "How much is not paid yet?",
+         "=SUMIF(F2:F41, \"No\", E2:E41)\n\n₦1,860,000"
+        ],
+        [
+         "How many trips to Cape Town?",
+         "=COUNTIF(C2:C41, \"Cape Town\")\n\n9"
+        ],
+        [
+         "What does the Accra trip cost?",
+         "=VLOOKUP(\"Accra\", Prices!A2:B9, 2, FALSE)\n\n₦310,000"
+        ],
+        [
+         "Who owes us more than ₦400,000?",
+         "=FILTER(B2:B41, F2:F41=\"No\", E2:E41>400000)\n\nMrs Ade\nMr Peters"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The Drive",
+    "b": [
+     {
+      "code": "Blue Door Travel\n  1 Bookings          the team can edit\n  2 Customer papers   the team can edit\n  3 Reports           the team can read, Tomi can edit\n  4 For customers     anyone with the link can read"
+     },
+     {
+      "try": [
+       "A customer asks for their ticket. What do you share?",
+       [
+        "The folder ‘Customer papers’",
+        "Only their ticket",
+        "Your password"
+       ],
+       1,
+       "When you share a folder, you share everything that is in it, and everything that will be put in it later."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The form",
+    "b": [
+     {
+      "ol": [
+       "The customer answers six questions on their phone.",
+       "The answer becomes a new row in the sheet.",
+       "The agent for that city gets an email.",
+       "The agent adds the call to the shared calendar."
+      ]
+     },
+     {
+      "try": [
+       "Which question must be a list and not an empty box?",
+       [
+        "Your name",
+        "Where do you want to go?",
+        "Anything else to tell us?"
+       ],
+       1,
+       "If people type it, you get ‘Capetown’, ‘Cape Town’ and ‘CT’, and COUNTIF will count three different places."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The Monday report",
+    "b": [
+     {
+      "p": "<b>We sold 40 trips in November, worth ₦14.2 million. ₦1.86 million is still not paid, and most of it is two bookings.</b> Tomi will call both today."
+     },
+     {
+      "table": [
+       [
+        "Trip",
+        "Bookings"
+       ],
+       [
+        "Accra",
+        "16"
+       ],
+       [
+        "Cape Town",
+        "9"
+       ],
+       [
+        "Nairobi",
+        "8"
+       ],
+       [
+        "Kigali",
+        "7"
+       ]
+      ]
+     },
+     {
+      "why": "The first line says what happened, what is wrong and who will act. Someone who reads only that line has what they need."
+     }
+    ]
+   },
+   {
+    "t": "The calendar",
+    "b": [
+     {
+      "p": "Lagos is one hour behind Johannesburg. Tomi writes ‘10 AM Lagos’ in the invitation, and the calendar shows each person their own time."
+     },
+     {
+      "try": [
+       "You need one hour with three busy people. What is the fastest way?",
+       [
+        "Ask in the group: ‘when are you free?’",
+        "Open their calendars side by side and send one invitation",
+        "Call each one"
+       ],
+       1,
+       "One question in a group brings nine messages. The calendar already has the answer, if everyone keeps it true."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

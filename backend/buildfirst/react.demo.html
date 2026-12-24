@@ -1,0 +1,20 @@
+  <style>.sf form{display:flex;gap:.5rem;flex-wrap:wrap}.sf input{flex:1 1 160px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:400 1rem 'DM Sans',sans-serif;padding:0 .8rem}.sf ul{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.5rem}.sf li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border:1px solid var(--line-soft);border-radius:12px;padding:.5rem .5rem .5rem .9rem;color:var(--ink)}.sf li.seen span{text-decoration:line-through;color:var(--ink-soft)}.sf .srch{width:100%;margin-top:.7rem}
+  .sf [data-c]{position:relative}.sf.show [data-c]{outline:2px dashed var(--accent);outline-offset:3px;margin-top:1.7rem}.sf.show [data-c]::before{content:"<" attr(data-c) ">";position:absolute;top:-1.55rem;left:0;font:500 .75rem ui-monospace,Menlo,monospace;color:var(--bf-link)}</style>
+  <section class="k-demo sf" id="sf" aria-label="Shelf, the practice film app">
+  <form data-c="AddFilm" id="sfF" novalidate><input id="sfN" aria-label="Film to add" placeholder="A film to watch" maxlength="40"><button>Add</button></form>
+  <p id="sfE" role="alert" style="min-height:1.4em"></p>
+  <div data-c="SearchBox"><input class="srch" id="sfS" type="search" aria-label="Search your films" placeholder="Search your films"></div>
+  <div data-c="FilmList"><ul id="sfL" aria-live="polite"></ul></div>
+  <div class="bar"><button type="button" id="sfB" aria-pressed="false">Show the parts</button></div>
+  <p style="font-size:.85rem">State in &lt;App&gt;</p><pre class="k-code" id="sfT" tabindex="0"></pre>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},id=3,q="",F=[{id:1,title:"Lionheart",seen:true},{id:2,title:"Black Panther",seen:false},{id:3,title:"Hidden Figures",seen:false}];
+  function draw(foc){var L=F.filter(function(f){return f.title.toLowerCase().indexOf(q.trim().toLowerCase())>=0}),u=$("sfL");u.textContent="";
+  L.forEach(function(f){var l=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");l.dataset.c="FilmCard";l.className=f.seen?"seen":"";s.textContent=f.title;b.type="button";b.textContent=f.seen?"Seen":"Mark as seen";b.setAttribute("aria-label",b.textContent+": "+f.title);b.onclick=function(){F=F.map(function(x){return x===f?{id:x.id,title:x.title,seen:!x.seen}:x});draw(f.id)};l.append(s,b);u.append(l);if(foc===f.id)b.focus({preventScroll:true})});
+  if(!L.length){var e=document.createElement("li");e.textContent=F.length?"No film matches ‘"+q+"’.":"No films yet. Add the first one.";u.append(e)}
+  $("sfT").textContent="search: "+JSON.stringify(q)+"\nfilms: [\n"+F.map(function(f){return "  "+JSON.stringify(f)}).join(",\n")+"\n]"}
+  $("sfF").onsubmit=function(e){e.preventDefault();var t=$("sfN").value.trim(),dup=F.some(function(f){return f.title.toLowerCase()===t.toLowerCase()});$("sfE").textContent=!t?"Type the name of a film first.":dup?"That film is already on your shelf.":"";if(!t||dup)return;F=F.concat({id:++id,title:t,seen:false});$("sfN").value="";q=$("sfS").value="";draw()};
+  $("sfS").oninput=function(){q=this.value;draw()};
+  $("sfB").onclick=function(){var on=$("sf").classList.toggle("show");this.setAttribute("aria-pressed",on);this.textContent=on?"Hide the parts":"Show the parts"};draw()})();
+  </script>

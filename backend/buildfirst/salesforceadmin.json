@@ -1,0 +1,384 @@
+{
+ "course": "Salesforce Administrator",
+ "slug": "salesforce-admin",
+ "thing": "finished Salesforce setup",
+ "weeks": 10,
+ "lead": "You start with the end. Harbour Schools is a made-up company that sells school software and kept its customers in nine spreadsheets. Open the finished setup, look at it as three different people, and see what each one can touch. Then build it in your own free org.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished setup",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. A Salesforce Developer Edition org is free.",
+ "tourIntro": "This is the kind of setup you will build. The company, its people and its numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Look at the same customer as three people. Who can see the price, and who can change it?",
+  "Follow one school from first contact to signed deal.",
+  "Find the rule that stops a deal from closing with no contact person.",
+  "Read the dashboard. Which number would you act on this morning?",
+  "Draw your parts map on paper: users, objects, fields, pages, flows, data, reports. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You looked through three people's eyes and drew a map of the parts",
+   "change": "Which person has too much access?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your own org in an hour",
+   "done": "You have a free org with one account, one contact and one opportunity",
+   "change": "Find each one again by searching.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The business on paper",
+   "done": "One page: who works here, what they track and what goes wrong today",
+   "change": "Which spreadsheet could you delete first?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The people",
+   "done": "Three users with only the access that their job needs",
+   "change": "Log in as the newest one. Try to delete something.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The data",
+   "done": "One custom object with its fields, joined to accounts",
+   "change": "Someone wants a second phone number. Field or object?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "An org with a shape",
+   "done": "People and data fit the business page, and nothing extra was built",
+   "change": "Remove one field. Who complains?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The pages",
+   "done": "Two teams see the same record in two layouts, with what they need at the top",
+   "change": "Count the clicks to do the most common job.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The flow",
+   "done": "A flow creates the follow-up task that people used to forget",
+   "change": "Test it with an empty field.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The clean import",
+   "done": "Fifty rows came in from a spreadsheet, with no doubles",
+   "change": "Import the same file again. What happened?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The day at work",
+   "done": "A lead becomes a customer, and each team finds its own part waiting",
+   "change": "Do it as each of the three users.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The dashboard",
+   "done": "Four reports on one dashboard, and each answers a question that somebody asked",
+   "change": "Remove the prettiest one. Does anyone lose anything?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The sales and support process",
+   "done": "Stages and cases follow how the company really works",
+   "change": "Add a stage. Was it needed?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The admin portfolio",
+   "done": "Your org, with a page that explains each choice and the access table",
+   "change": "Explain it to someone who has never seen Salesforce.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second business in a new org, built from its problems and not from your old one",
+   "change": "A friend plays the manager and changes their mind twice.",
+   "read": [
+    9
+   ],
+   "ideas": "A gym with members, a clinic with follow-ups, a charity with donors, or a landlord with flats. Use made-up people only."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Harbour Schools, set up",
+  "brief": "Harbour sells software to private schools. Five people work there. This is how one place replaced nine spreadsheets.",
+  "parts": [
+   {
+    "t": "One record, three people",
+    "b": [
+     {
+      "run": [
+       "Look at Sunrise Academy as",
+       [
+        [
+         "Dami, sales",
+         "Sunrise Academy\nStage: Proposal sent (can change)\nAmount: ₦1,200,000 (can change)\nContact: Mrs Bello (can change)\nOpen cases: 1 (can read)\nDelete: no"
+        ],
+        [
+         "Joy, support",
+         "Sunrise Academy\nStage: hidden\nAmount: hidden\nContact: Mrs Bello (can change phone and email)\nOpen cases: 1 (can change)\nDelete: no"
+        ],
+        [
+         "Mr Cole, manager",
+         "Sunrise Academy\nStage: Proposal sent (can change)\nAmount: ₦1,200,000 (can change)\nContact: Mrs Bello (can change)\nOpen cases: 1 (can read)\nDelete: yes, and it is recorded"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Who can do what",
+    "b": [
+     {
+      "table": [
+       [
+        "Person",
+        "Schools",
+        "Deals",
+        "Cases"
+       ],
+       [
+        "Sales",
+        "Read, edit",
+        "Read, edit own",
+        "Read"
+       ],
+       [
+        "Support",
+        "Read",
+        "No",
+        "Read, edit"
+       ],
+       [
+        "Manager",
+        "All",
+        "All",
+        "Read"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Joy asks for full access, ‘just for today’. What do you do?",
+       [
+        "Give it, she is honest",
+        "Ask what she must do, and give only that",
+        "Refuse and say nothing"
+       ],
+       1,
+       "Most of the time she needs one field or one report. Access given for a day is often still there a year later."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The data",
+    "b": [
+     {
+      "table": [
+       [
+        "Object",
+        "Holds",
+        "Joined to"
+       ],
+       [
+        "Account",
+        "The school",
+        "Everything"
+       ],
+       [
+        "Contact",
+        "People at the school",
+        "Account"
+       ],
+       [
+        "Opportunity",
+        "A possible sale",
+        "Account"
+       ],
+       [
+        "Licence (custom)",
+        "Which product, how many pupils, end date",
+        "Account"
+       ]
+      ]
+     },
+     {
+      "why": "The licence has its own object because one school can have three. If it were a field on the school, the second licence would have nowhere to go."
+     }
+    ]
+   },
+   {
+    "t": "The rule and the flow",
+    "b": [
+     {
+      "p": "<b>Rule:</b> a deal cannot become ‘Closed won’ without a contact person. The message says: ‘Add the person who signed before you close this deal.’"
+     },
+     {
+      "p": "<b>Flow:</b> sixty days before a licence ends, make a task for the owner of the school."
+     },
+     {
+      "try": [
+       "Why sixty days, and not five?",
+       [
+        "It is a rounder number",
+        "A school needs time to approve the money",
+        "Flows are slow"
+       ],
+       1,
+       "The number came from asking the sales team. Schools decide slowly, so a reminder in the last week is only bad news."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The move from spreadsheets",
+    "b": [
+     {
+      "table": [
+       [
+        "Step",
+        "What we found"
+       ],
+       [
+        "Joined nine files",
+        "412 rows"
+       ],
+       [
+        "Same school, two spellings",
+        "61 rows"
+       ],
+       [
+        "No contact at all",
+        "38 rows, sent to sales to check"
+       ],
+       [
+        "Imported",
+        "351 schools"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "When do you remove the doubles?",
+       [
+        "After the import",
+        "Before the import, and again as a check after it",
+        "Never"
+       ],
+       1,
+       "Cleaning a spreadsheet is easy. Cleaning records that already have deals and cases attached is slow and risky."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The dashboard",
+    "b": [
+     {
+      "table": [
+       [
+        "Question",
+        "This week"
+       ],
+       [
+        "Which licences end in 60 days?",
+        "14"
+       ],
+       [
+        "Which deals have not moved for 30 days?",
+        "9"
+       ],
+       [
+        "How much could close this month?",
+        "₦6,800,000"
+       ],
+       [
+        "Which cases are older than 3 days?",
+        "2"
+       ]
+      ]
+     },
+     {
+      "why": "Every number has a list behind it. The manager taps ‘9’ and sees nine names to call."
+     }
+    ]
+   }
+  ]
+ }
+}
