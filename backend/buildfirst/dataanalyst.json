@@ -1,0 +1,31 @@
+{
+ "course": "Data Analyst", "slug": "data-analyst",
+ "thing": "finished sales report", "weeks": 8,
+ "lead": "You start with the end. NaijaSales is a practice online shop with 2,000 orders and one worried manager. Open the finished report, press the filters and draw a map of its parts. Then build each part yourself, join them, and finish with a report of your own.",
+ "sample": "sample-report.html", "sampleCta": "Open the finished report",
+ "need": "A phone is enough for modules 0 and 2. Use a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the report you will build. The shop and its orders are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-report.html\">finished report</a>. Read only the four big numbers at the top. What do they tell you?",
+  "Choose Lagos in the region filter. Watch every number and chart change together. Then choose January to March, the months the manager is worried about.",
+  "Read the three findings under the charts. For each one, find the chart or number that proves it.",
+  "Open the <a href=\"./naijasales.csv\" download>messy file</a> it came from. Look for a region in small letters, a price below zero and an empty quantity.",
+  "Draw your parts map on paper: the question, the messy data, the cleaning, the numbers, the charts, the dashboard and the memo. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You used the finished report and drew a map of its seven parts", "change": "Set the filters so that only Kano in December shows. Write down the revenue.", "read": [0]},
+  {"t": "Your first answer in an hour", "done": "Your own Google Sheet holds six orders and shows total revenue and Lagos revenue", "change": "Make the same formula answer for Abuja.", "read": [2]},
+  {"t": "The question", "done": "You have turned the manager's worry into three sharp questions, each with a metric and a comparison", "change": "Rewrite one question so that it compares regions instead of months.", "read": [1]},
+  {"t": "Tables that answer", "done": "A pivot table and one honest chart in your sheet agree with your formulas", "change": "Turn the pivot around so that it shows units sold by product.", "read": [2]},
+  {"join": 1, "t": "The one-page answer", "done": "One sheet with the question at the top, the number, the chart and one sentence that answers it", "change": "Show it to someone who does not work with data. Rewrite whatever they did not understand.", "read": [1, 2]},
+  {"t": "Ask the database", "done": "Ten business questions answered with ten SQL queries, saved in one file", "change": "Change one query so that it leaves out Lagos.", "read": [3, 4]},
+  {"t": "Work you can repeat", "done": "One Python script reads the 2,000 orders and prints revenue by region and by month", "change": "Make it print the three best months only.", "read": [5]},
+  {"t": "The cleaning", "done": "Your script cleans the file, and your memo counts everything you fixed, removed or left out", "change": "The cleaning script turns PH into Ph. Find out why, and put it right.", "read": [6]},
+  {"join": 2, "t": "Numbers you can trust", "done": "Your clean file gives the same total in Python and in SQL, and it matches the finished report", "change": "Leave the duplicates in and run it again. How wrong does the total become?", "read": [4, 6]},
+  {"t": "The charts", "done": "Five charts, each with a title that says what it found", "change": "Redraw one chart for a single region and write its new title.", "read": [7]},
+  {"t": "The dashboard", "done": "A live dashboard with four blocks, a date filter and a region filter, opened from a link", "change": "Add one filter or one number that the finished report does not have.", "read": [8]},
+  {"join": 3, "t": "The full report", "done": "Your dashboard link and a one-page memo with three findings and two recommendations, ready to send to a manager", "change": "The manager has two minutes. Cut your memo to five sentences.", "read": [8, 9]},
+  {"t": "Rebuild on your own", "done": "A second report with the same parts, for a real question you choose", "change": "Explain your report to someone in three minutes without opening your notes.", "read": [9], "ideas": "A shop's sales, your church's attendance, your own spending, or football results. Ask before you use anyone's data, and take out names and phone numbers."}
+ ],
+ "pace": [[0, 1, 2], [3, 4], [5], [6], [7, 8], [9], [10, 11], [12]]
+}

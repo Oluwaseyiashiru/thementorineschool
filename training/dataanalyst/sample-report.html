@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaijaSales 2026: the finished report · The Mentorine School</title>
+<script>(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.r-top{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;padding:1rem 0}
+.r-filters{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1rem}
+.r-filters label{font-size:.82rem;color:var(--ink-soft);display:grid;gap:.25rem;flex:1 1 130px;max-width:220px}
+.r-filters select{min-height:46px;padding:0 .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 1rem 'DM Sans',sans-serif}
+.r-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.r-nums .bf-card{padding:1rem 1.1rem}.r-nums b{display:block;font:500 clamp(1.35rem,5.4vw,1.9rem)/1.2 'DM Sans',sans-serif;color:var(--ink)}.r-nums span{font-size:.85rem;color:var(--ink-soft)}
+.r-two{display:grid;gap:.8rem;margin-top:.8rem}.r-two .wide{grid-column:1/-1;max-width:none;padding:1.25rem 1.3rem}.r-two>*{min-width:0}
+@media(min-width:800px){.r-nums{grid-template-columns:repeat(4,1fr)}.r-two{grid-template-columns:1fr 1fr}}
+.r-sub{font-size:.85rem!important;margin-bottom:.8rem!important}
+#line{position:relative}#line svg{display:block;width:100%;height:230px;overflow:visible;touch-action:pan-y}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:8px;padding:.35rem .7rem;font-size:.82rem;white-space:nowrap;transform:translateX(-50%)}#tip b{display:block;font-weight:500;font-size:.95rem}
+.r-bar{display:grid;grid-template-columns:64px 1fr;gap:.7rem;align-items:center;min-height:44px;color:var(--ink)}
+.r-bar div{display:flex;align-items:center;gap:.5rem;font-size:.9rem}.r-bar i{height:22px;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+.r-t{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}.r-t th{font-weight:500;color:var(--ink-soft);font-size:.82rem}.r-t th,.r-t td{padding:.55rem 0 .55rem .6rem;text-align:right;border-bottom:1px solid var(--line-soft);color:var(--ink)}.r-t th:first-child,.r-t td:first-child{text-align:left;padding-left:0}
+details{margin-top:.8rem}summary{cursor:pointer;padding:.65rem 0;color:var(--bf-link);font-weight:500;font-size:.93rem}
+.r-memo li{margin:0 0 1rem 1.2rem;color:var(--ink-soft);line-height:1.6}.r-memo b{color:var(--ink);font-weight:500}.r-memo h3{margin:1.4rem 0 .7rem}
+</style>
+</head>
+<body class="bf">
+<main class="wrap">
+  <div class="r-top"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · practice data</div>
+  <h1>NaijaSales 2026</h1>
+  <p style="margin-top:.8rem;max-width:60ch"><strong>The question:</strong> the year was strong, but January to March felt weak. What is going on, and what should we push in 2027?</p>
+  <div class="r-filters"><label>From<select id="from"></select></label><label>To<select id="to"></select></label><label>Region<select id="reg"><option value="">All regions</option></select></label></div>
+  <div id="out" aria-live="polite">
+    <div class="r-nums"><div class="bf-card"><span>Revenue</span><b id="nRev">…</b></div><div class="bf-card"><span>Orders</span><b id="nOrd">…</b></div><div class="bf-card"><span>Average order</span><b id="nAvg">…</b></div><div class="bf-card"><span>Data up to</span><b id="nMax">…</b></div></div>
+  </div>
+  <div class="r-two">
+    <section class="bf-card wide"><h3>Revenue by month</h3><p class="r-sub">Touch or point at the line to read a month.</p><div id="line"></div><details><summary>See the months as a table</summary><table class="r-t" id="tMon"></table></details></section>
+    <section class="bf-card"><h3>Revenue by region</h3><p class="r-sub">Highest first.</p><div id="bars"></div></section>
+    <section class="bf-card"><h3>Products</h3><p class="r-sub">Highest revenue first.</p><table class="r-t" id="tPro"></table></section>
+  </div>
+  <section class="section r-memo" style="max-width:70ch">
+    <h2>The memo</h2>
+    <p style="margin-top:.6rem">This part does not change with the filters. It covers the full year and all regions.</p>
+    <h3>What we found</h3>
+    <ol>
+      <li><b>January to March brought 18% of the year's revenue.</b> November and December alone brought 31%. The slow start is part of a year that builds towards Christmas.</li>
+      <li><b>One product carries the shop.</b> Office Chair is 17% of orders and 58% of revenue. If chairs stop selling, the year changes.</li>
+      <li><b>Lagos is 45% of revenue.</b> The average order is close to the same in every region, so Lagos leads because it orders more often.</li>
+    </ol>
+    <h3>What to do in 2027</h3>
+    <ol>
+      <li><b>Stock Office Chairs before November,</b> and test one other high-priced product, so that the shop does not depend on a single item.</li>
+      <li><b>Try a January offer in one region,</b> and compare it with January 2026 before paying for more.</li>
+    </ol>
+    <h3>What to be careful about</h3>
+    <ol>
+      <li><b>Cleaning.</b> The file had 2,024 rows. We removed 24 duplicates, left out 22 orders with no quantity and repaired 15 prices below zero. 1,978 orders remain.</li>
+      <li><b>The average hides something.</b> The average order is ₦47,591, but half of all orders are ₦23,250 or less. The chairs pull the average up.</li>
+      <li><b>One year only.</b> We cannot say that every January is slow until we see another year.</li>
+    </ol>
+    <p>The files: <a href="naijasales.csv" download>the messy data</a> and <a href="naijasales_clean.csv" download>the clean data</a>.</p>
+    <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+  </section>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"data-analyst",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},MON="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "),naira=function(n){return "₦"+Math.round(n).toLocaleString("en-NG")},short=function(n){return n>=1e6?"₦"+Number((n/1e6).toFixed(1))+"M":n>=1e3?"₦"+Math.round(n/1e3)+"K":"₦"+Math.round(n)};
+function el(t,txt,p){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(p)p.appendChild(e);return e}
+function sum(rows,key){var o={};rows.forEach(function(r){var k=r[key];o[k]=o[k]||{k:k,rev:0,n:0,q:0};o[k].rev+=r.rev;o[k].n++;o[k].q+=r.q});return Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return b.rev-a.rev})}
+function table(t,head,rows){t.textContent="";var h=el("tr",null,el("thead",null,t));head.forEach(function(x){el("th",x,h).scope="col"});var b=el("tbody",null,t);rows.forEach(function(r){var tr=el("tr",null,b);r.forEach(function(x){el("td",x,tr)})})}
+fetch("naijasales_clean.csv").then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(csv){
+  var L=csv.trim().split(/\r?\n/),H=L[0].split(","),ix=function(n){return H.indexOf(n)};
+  var D=L.slice(1).map(function(l){var c=l.split(",");return{date:c[ix("date")],m:+c[ix("date")].slice(5,7),pro:c[ix("product")],reg:c[ix("region")],q:+c[ix("quantity")],rev:+c[ix("revenue")]}});
+  MON.forEach(function(m,i){$("from").add(new Option(m,i+1)),$("to").add(new Option(m,i+1))});$("to").value=12;
+  sum(D,"reg").forEach(function(r){$("reg").add(new Option(r.k,r.k))});
+  $("nMax").textContent=D.reduce(function(a,r){return r.date>a?r.date:a},"").split("-").reverse().join("/");
+  function draw(){
+    var a=+$("from").value,b=+$("to").value,g=$("reg").value,R=D.filter(function(r){return r.m>=a&&r.m<=b&&(!g||r.reg===g)}),tot=R.reduce(function(s,r){return s+r.rev},0);
+    $("nRev").textContent=naira(tot);$("nOrd").textContent=R.length.toLocaleString("en-NG");$("nAvg").textContent=R.length?naira(tot/R.length):"none";
+    var by={};sum(R,"m").forEach(function(x){by[x.k]=x});var P=[];for(var i=a;i<=b;i++)P.push(by[i]||{k:i,rev:0,n:0});
+    table($("tMon"),["Month","Orders","Revenue"],P.map(function(x){return[MON[x.k-1],x.n,naira(x.rev)]}));
+    table($("tPro"),["Product","Units","Revenue"],sum(R,"pro").map(function(x){return[x.k,x.q.toLocaleString("en-NG"),naira(x.rev)]}));
+    var B=$("bars"),G=sum(R,"reg");B.textContent="";G.forEach(function(x){var r=el("div",null,B);r.className="r-bar";el("span",x.k,r);var d=el("div",null,r),f=el("i",null,d);f.style.width=x.rev/G[0].rev*70+"%";el("span",short(x.rev),d)});
+    line(P);
+  }
+  function line(P){
+    var box=$("line"),W=box.clientWidth,h=230,l=54,r=16,t=26,bt=26,ns="http://www.w3.org/2000/svg",mx=Math.max.apply(0,P.map(function(p){return p.rev}))||1;
+    var step=[1,2,2.5,5,10].map(function(k){return k*Math.pow(10,Math.floor(Math.log10(mx/3)))}).filter(function(s){return s*4>=mx})[0],top=step*Math.ceil(mx/step);
+    var X=function(i){return P.length<2?(l+W-r)/2:l+i*(W-l-r)/(P.length-1)},Y=function(v){return h-bt-v/top*(h-t-bt)};box.textContent="";
+    var svg=document.createElementNS(ns,"svg");box.appendChild(svg);svg.setAttribute("viewBox","0 0 "+W+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label","Line chart of revenue by month. The table below has every value.");
+    function s(n,o,tx){var e=document.createElementNS(ns,n);for(var k in o)e.setAttribute(k,o[k]);if(tx)e.textContent=tx;svg.appendChild(e);return e}
+    for(var v=0;v<=top+1;v+=step){s("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:"var(--line-soft)"});s("text",{x:l-8,y:Y(v)+4,"text-anchor":"end","font-size":12,fill:"var(--ink-soft)"},v?short(v):"₦0")}
+    P.forEach(function(p,i){if(W>520||P.length<8||i%2===(P.length-1)%2)s("text",{x:X(i),y:h-5,"text-anchor":"middle","font-size":12,fill:"var(--ink-soft)"},MON[p.k-1])});
+    s("polyline",{points:P.map(function(p,i){return X(i)+","+Y(p.rev)}).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"});
+    var cross=s("line",{y1:t,y2:h-bt,stroke:"var(--ink-soft)",visibility:"hidden"}),dot=s("circle",{r:5,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2}),n=P.length-1;
+    dot.setAttribute("cx",X(n));dot.setAttribute("cy",Y(P[n].rev));var tip=el("div",null,box);tip.id="tip";tip.hidden=true;
+    svg.onpointermove=svg.onpointerdown=function(e){var x=e.clientX-svg.getBoundingClientRect().left,i=P.length<2?0:Math.max(0,Math.min(n,Math.round((x-l)/((W-l-r)/n))));
+      cross.setAttribute("x1",X(i));cross.setAttribute("x2",X(i));cross.setAttribute("visibility","visible");dot.setAttribute("cx",X(i));dot.setAttribute("cy",Y(P[i].rev));
+      tip.hidden=false;tip.textContent="";el("b",naira(P[i].rev),tip);el("span",MON[P[i].k-1]+", "+P[i].n+" orders",tip);tip.style.left=Math.max(70,Math.min(W-70,X(i)))+"px"};
+  }
+  $("from").onchange=function(){if(+$("to").value<+this.value)$("to").value=this.value;draw()};
+  $("to").onchange=function(){if(+$("from").value>+this.value)$("from").value=this.value;draw()};
+  $("reg").onchange=draw;addEventListener("resize",draw);draw();
+}).catch(function(){$("out").textContent="The data did not load. Check your internet and open this page again."});
+})();
+</script>
+</body>
+</html>

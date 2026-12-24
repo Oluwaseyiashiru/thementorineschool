@@ -154,6 +154,14 @@ html[data-theme="night"] .bf-steps li::before{color:#14120F}
 html[data-theme="night"] .bf-mod.join .bf-num{color:#0F1A13}
 @media(min-width:900px){.bf-path{grid-template-columns:repeat(2,1fr)}}
 
+/* The change to make, and the student's own tick */
+.bf-mod .bf-try{font-size:.93rem;margin:.55rem 0 0}
+.bf-try b{font-weight:500;color:var(--ink)}
+.bf-tick{display:flex;align-items:center;gap:.7rem;min-height:44px;margin-top:.5rem;font-size:.93rem;font-weight:500;color:var(--ink);cursor:pointer}
+.bf-tick input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent)}
+.bf-tick input:focus-visible{outline:3px solid var(--bf-link);outline-offset:3px}
+.bf-note[hidden]{display:none}
+
 /* ---------- Weeks ---------- */
 .bf-week{display:flex;flex-direction:column;gap:.55rem}
 .bf-week .wk{display:flex;align-items:baseline;gap:.5rem}

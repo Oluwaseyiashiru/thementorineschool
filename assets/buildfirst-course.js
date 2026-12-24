@@ -28,7 +28,7 @@ window.BF = (function () {
       groupLabel: "Front End Basis (How to Code)", project: "" },
     { label: "Data Analysis", slug: "data-analyst", tag: "DATA", folder: "dataanalyst",
       name: "Data Analyst", group: "https://chat.whatsapp.com/LqA2oWJjdqCKjHSK457JF3?s=cl&p=a&iam=2",
-      groupLabel: "Data Analyst", project: "" },
+      groupLabel: "Data Analyst", project: "training/dataanalyst/buildfirst.html" },
     { label: "UI/UX Design", slug: "product-designer", tag: "PROD", folder: "productdesign",
       name: "Product Designer (UI/UX)", group: "https://chat.whatsapp.com/FLoTt2sCDAP5aTpswz1PnI?s=cl&p=a&iam=2",
       groupLabel: "UI/UX Design", project: "" }
@@ -80,6 +80,29 @@ window.BF = (function () {
     main.insertBefore(box, main.firstChild);
   }
 
-  return { SESSIONS: SESSIONS, COURSES: COURSES, bySlug: bySlug, byTag: byTag, isPilotCode: isPilotCode,
+  /* The pages made by backend/build_buildfirst.py: saves the student's ticks, and shows
+     pilot students their class times and WhatsApp group. */
+  function path(slug) {
+    var s = window.MS && MS.session(), key = "buildfirst-" + slug;
+    if (!s) return; // gate.js has already sent them to log in
+    var got = MS.getProgress(key), ticks = document.querySelectorAll("[data-m]");
+    function count() {
+      document.getElementById("bfDone").textContent =
+        document.querySelectorAll("[data-m]:checked").length + "/" + ticks.length;
+    }
+    ticks.forEach(function (t) {
+      t.checked = !!got[t.dataset.m];
+      t.onchange = function () { MS.setProgress(key, t.dataset.m, t.checked); count(); };
+    });
+    count();
+    var c = bySlug(slug), box = document.getElementById("bfClass");
+    if (c && isPilot(s)) {
+      box.querySelector("p span").textContent = SESSIONS;
+      var a = box.querySelector("p a"); a.href = c.group; a.textContent = "Join the " + c.groupLabel + " WhatsApp group";
+      box.hidden = false;
+    }
+  }
+
+  return { path: path, SESSIONS: SESSIONS, COURSES: COURSES, bySlug: bySlug, byTag: byTag, isPilotCode: isPilotCode,
            courseForCode: courseForCode, isPilot: isPilot, homeFor: homeFor, banner: banner };
 })();
