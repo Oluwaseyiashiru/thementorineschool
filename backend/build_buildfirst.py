@@ -135,11 +135,12 @@ def kit(folder, c):
 </html>
 '''
 
-for f in sorted(glob.glob(f'{R}/backend/buildfirst/*.json')):
-    folder = os.path.basename(f)[:-5]; c = json.load(open(f))
-    if 'kit' in c: open(f'{T}/{folder}/sample-kit.html', 'w').write(kit(folder, c))
-    open(f'{T}/{folder}/buildfirst.html', 'w').write(page(folder, c))
-    p = f'{T}/{folder}/index.html'; s = re.sub(r'<!--BF-->.*?<!--/BF-->\n', '', open(p).read(), flags=re.S); at = '    <div class="stat-strip"'
-    assert s.count(at) == 1, p
-    card = f'''<!--BF--><a class="part-card" href="./buildfirst.html" style="display:block;margin:0 0 1.6rem;border-color:var(--accent)"><div class="pc-kicker">BUILD FIRST</div><h3>See the {c['thing']}, then build it yourself</h3><p>A guided path through these lessons. Use the finished project on day one, then make it one part at a time.</p></a><!--/BF-->\n'''
-    open(p, 'w').write(s.replace(at, card + at)); print(folder)
+if __name__ == '__main__':
+  for f in sorted(glob.glob(f'{R}/backend/buildfirst/*.json')):
+      folder = os.path.basename(f)[:-5]; c = json.load(open(f))
+      if 'kit' in c: open(f'{T}/{folder}/sample-kit.html', 'w').write(kit(folder, c))
+      open(f'{T}/{folder}/buildfirst.html', 'w').write(page(folder, c))
+      p = f'{T}/{folder}/index.html'; s = re.sub(r'<!--BF-->.*?<!--/BF-->\n', '', open(p).read(), flags=re.S); at = '    <div class="stat-strip"'
+      assert s.count(at) == 1, p
+      card = f'''<!--BF--><a class="part-card" href="./buildfirst.html" style="display:block;margin:0 0 1.6rem;border-color:var(--accent)"><div class="pc-kicker">BUILD FIRST</div><h3>See the {c['thing']}, then build it yourself</h3><p>A guided path through these lessons. Use the finished project on day one, then make it one part at a time.</p></a><!--/BF-->\n'''
+      open(p, 'w').write(s.replace(at, card + at)); print(folder)
