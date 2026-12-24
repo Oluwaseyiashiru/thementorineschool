@@ -238,11 +238,11 @@
       "try": [
        "Which of the three do you contact first tomorrow?",
        [
-        "Marco",
         "Aoife",
-        "Sana"
+        "Sana",
+        "Marco"
        ],
-       1,
+       0,
        "Marco already has a meeting, and Sana gave you a date. Aoife is the only one who is waiting for something from you this week."
       ]
      }
@@ -371,11 +371,11 @@
       "try": [
        "You may improve one step next month. Which one?",
        [
+        "The logo in the email",
         "Contact 400 people",
-        "Booked meetings that did not happen",
-        "The logo in the email"
+        "Booked meetings that did not happen"
        ],
-       1,
+       2,
        "Four people said yes and did not come. They are the closest you have to customers, and a reminder costs one minute."
       ]
      },
@@ -384,6 +384,112 @@
      }
     ]
    }
-  ]
+  ],
+  "talk": {
+   "title": "☎ Marco, Luca’s, Leeds",
+   "meter": "Interest",
+   "who": "Marco",
+   "open": "Luca’s, hello? Quick, we open in ten minutes.",
+   "steps": [
+    [
+     [
+      "Hi Marco, Temi from Quiet Table. You were not expecting me. Can I have thirty seconds, and then you decide?",
+      2,
+      "Thirty seconds. Go."
+     ],
+     [
+      "Good day sir, how are you doing today? I hope all is well with you and the family?",
+      -1,
+      "Fine. Who is this?"
+     ],
+     [
+      "We are the number one booking platform and I have a special offer that ends today!",
+      -2,
+      "Another one of these..."
+     ]
+    ],
+    [
+     [
+      "Two of your reviews say nobody answered on a Friday. How do you handle Friday calls today?",
+      2,
+      "Badly! My wife answers when she can."
+     ],
+     [
+      "Our software has bookings, reminders, reports, guest notes and a phone app.",
+      -1,
+      "Okay... so what is it you want?"
+     ],
+     [
+      "Do you want more customers?",
+      -1,
+      "Everybody wants more customers."
+     ]
+    ],
+    [
+     [
+      "And when a table is booked and nobody comes, what does that evening look like?",
+      2,
+      "Twice a week it happens. I have already bought the fish, you know?"
+     ],
+     [
+      "Let me tell you how our reminders work...",
+      0,
+      "Mm. We do lose tables, about two a week."
+     ],
+     [
+      "You should not let your wife do that.",
+      -2,
+      "Excuse me?"
+     ]
+    ],
+    [
+     [
+      "That sounds expensive. Sam could show you the message your guests would get. Twenty minutes, Tuesday at 3 or Wednesday at 10, your time?",
+      2,
+      "What does it cost?"
+     ],
+     [
+      "So can I put you down for a one-year plan?",
+      -2,
+      "A year? No, no. I did that once. What does it cost?"
+     ],
+     [
+      "I will send you a brochure.",
+      -1,
+      "Sure, send it. What does it cost, anyway?"
+     ]
+    ],
+    [
+     [
+      "$49 a month, and you can stop any month. If it saves one table, is it worth twenty minutes to see it?",
+      2,
+      "Any month? Hm."
+     ],
+     [
+      "It is very cheap for what you get.",
+      -1,
+      "That is not a number."
+     ],
+     [
+      "I am not allowed to say.",
+      -2,
+      "Then why are you calling me?"
+     ]
+    ]
+   ],
+   "win": [
+    "Wednesday at ten. Twenty minutes, yes? Send it to me now.",
+    "Meeting booked. You gave him a true reason, you asked, and you listened."
+   ],
+   "mid": [
+    "Send me something, I will look. Ciao, I must open.",
+    "No meeting yet. He is still polite, so you may write again. Look for the moment when you talked and could have asked."
+   ],
+   "lose": [
+    "Not interested. Goodbye.",
+    "He hung up. Everybody loses a call. Try again, and start with him."
+   ],
+   "again": "Call him again"
+  }
  }
 }

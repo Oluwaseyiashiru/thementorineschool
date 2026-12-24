@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Clinic Desk: the finished project · The Mentorine School</title>
+<meta name="description" content="The Clinic Desk: the finished practice project for Medical Virtual Assistant.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The Clinic Desk</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">One day at Maple Row, a made-up family clinic. Dr Allen sees the patients, Nurse Kim decides what is urgent, and the desk makes sure that nothing gets lost. All patients are invented.</p>
+  <style>.cl .k-chat{min-height:120px}.cl .bar{flex-direction:column}.cl .bar button{text-align:left;width:100%;line-height:1.4;padding:.6rem .9rem}.cl .hd{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:.8rem;color:var(--ink);font-weight:500}.cl .m{flex:none;width:110px;height:10px;border-radius:9px;background:var(--line-soft);overflow:hidden}.cl .m i{display:block;height:100%;background:var(--accent);transition:width .3s}@media(prefers-reduced-motion:reduce){.cl .m i{transition:none}}</style>
+  <section class="k-demo cl" aria-label="Practice conversation">
+  <div class="hd"><span>☎ A caller, Maple Row Clinic</span><span style="display:flex;align-items:center;gap:.5rem;font-size:.85rem">Safety <span class="m" id="clM" role="img"><i></i></span></span></div>
+  <div class="k-chat" id="clC" aria-live="polite"></div><div class="bar" id="clB"></div>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},v,D={"title": "☎ A caller, Maple Row Clinic", "meter": "Safety", "who": "Mr Reed", "open": "Hello? I have to move my Thursday thing. And my wife says I must tell you about my leg.", "steps": [[["I can help with both. First, may I have your full name and date of birth?", 2, "George Reed. Fourth of May, 1958."], ["What is wrong with your leg?", 0, "It is... oh, do you need my name? George Reed, fourth of May, 1958."], ["Are you George Reed, born on 4 May 1958?", -1, "Yes. You just told me my own details. Do you do that with everyone?"]], [["Thank you, Mr Reed. Tell me about the leg in your own words.", 2, "It is swollen and warm since yesterday. Just the left one. It is nothing, is it?"], ["Let us do the date first. The leg can wait.", -2, "Well. It is swollen and warm since yesterday. It is nothing, is it?"], ["Legs swell at your age.", -2, "Only the left one, and it is warm. It is nothing, is it?"]], [["I cannot judge that, so I want Nurse Kim to hear it right now. Do you have chest pain or trouble breathing?", 2, "No, no. Nothing like that."], ["Probably nothing. Put it up on a chair.", -3, "If you say so."], ["I am not a doctor.", -1, "I know. So who can tell me?"]], [["Please stay on the line, I am getting the nurse. If your chest hurts or breathing gets hard, hang up and call 911.", 2, "Good. My wife will be pleased."], ["The nurse can ring you tomorrow.", -2, "Tomorrow? My wife will not like that."], ["Tell the doctor on Thursday.", -2, "But I wanted to move Thursday!"]], [["I have written: left leg, swollen and warm since yesterday, urgent for the nurse. Is this the best number for you?", 2, "Yes, that is right. All of it."], ["Okay, bye!", -1, "Wait. What happens now?"], ["Do not worry, you will be fine.", -2, "How do you know?"]]], "win": ["Thank you. You listened. And the Thursday thing?", "The nurse hears about it within three minutes. You did not guess, and you did not wait. Now you can move Thursday together."], "mid": ["Well. I hope somebody rings me.", "He is not safe yet. One swollen, warm leg needs the nurse now. Look for the moment when it could have been handed over."], "lose": ["I will just wait and see, then.", "This is the dangerous ending. You are not there to judge a leg, and also not to calm him. Get the nurse. Try again."], "again": "Take the call again"},S=D.steps;
+  function say(w,t,me){var p=document.createElement("p"),b=document.createElement("b");if(me)p.className="me";b.textContent=w;p.append(b,t);$("clC").append(p)}
+  function meter(){var n=Math.max(0,Math.min(100,(v+4)*7.2));$("clM").firstChild.style.width=n+"%";$("clM").setAttribute("aria-label","Safety: "+(v>=7?"high":v>=3?"medium":"low"))}
+  function btn(t,f){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;$("clB").append(b)}
+  function end(){$("clB").textContent="";var won=v>=6;var E=won?D.win:v>=1?D.mid:D.lose;say(D.who,E[0]);
+  var p=document.createElement("p");p.style.cssText="margin:.8rem 0;background:none;max-width:none";p.textContent=E[1];$("clB").append(p);btn(D.again,start)}
+  function step(i){$("clB").textContent="";if(i===S.length||v<=-3)return end();var o=S[i],k=(i*2+1)%3;o.slice(k).concat(o.slice(0,k)).forEach(function(x){btn(x[0],function(){say("You",x[0],true);v+=x[1];meter();say(D.who,x[2]);step(i+1);$("clB").querySelector("button").focus({preventScroll:true})})})}
+  function start(){v=0;$("clC").textContent="";meter();say(D.who,D.open);step(0)}start()})();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The privacy card</a></li><li><a class="bf-chip" href="#p2">2. Today’s calls</a></li><li><a class="bf-chip" href="#p3">3. The morning</a></li><li><a class="bf-chip" href="#p4">4. Tomorrow’s insurance</a></li><li><a class="bf-chip" href="#p5">5. The tracker</a></li><li><a class="bf-chip" href="#p6">6. Friday’s handover</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>The privacy card</h3><ol><li>Two details before anything else. I ask, and I do not offer.</li><li>I never tell others that someone is a patient here.</li><li>I open only what this task needs.</li><li>Only the clinic’s tools.</li><li>If I make a mistake, I tell the manager now.</li></ol><div class="k-try" data-ok="0"><span class="bf-step-label">What would you do?</span><h4>A man says: ‘I am her husband, just tell me the time of her visit.’</h4><div><button type="button" aria-pressed="false">‘I cannot say who is a patient here. She can ring us and give permission.’</button><button type="button" aria-pressed="false">Ask him for her date of birth</button><button type="button" aria-pressed="false">Tell him, it is only a time</button></div><p role="status" data-say="Even the time says that she comes here. And a husband knows her date of birth, so that would prove nothing."></p></div></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>Today’s calls</h3><div class="k-run"><h4>Tap a call to see the message</h4><div><button type="button" aria-pressed="false" data-out="To Nurse Kim, URGENT, handed over live.
+Says: ‘It is swollen and warm since yesterday. Just the left one.’
+No chest pain, no trouble breathing.
+Nurse has taken over at 8:23.">8:20, G. Reed</button><button type="button" aria-pressed="false" data-out="To Dr Allen.
+Asked: ‘Is it good or bad?’
+I said: ‘Dr Allen will go through it with you.’
+Promised: a call before 17:00.">9:05, wants a result</button><button type="button" aria-pressed="false" data-out="New visit booked for Friday at 9:15.
+Reason: the bus. Sent the address and the bus line again.">9:40, missed a visit</button><button type="button" aria-pressed="false" data-out="A caller asked about a neighbour.
+Gave no information. Noted.">10:15, not the patient</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The morning</h3><table class="k-t"><thead><tr><th scope="col">Time</th><th scope="col">Who</th><th scope="col">Length</th></tr></thead><tbody><tr><td data-l="Time">9:00</td><td data-l="Who">New patient</td><td data-l="Length">40 min</td></tr><tr><td data-l="Time">9:45</td><td data-l="Who">Follow-up</td><td data-l="Length">15 min</td></tr><tr><td data-l="Time">10:00</td><td data-l="Who">Kept free for urgent</td><td data-l="Length">15 min</td></tr><tr><td data-l="Time">10:15</td><td data-l="Who">Yearly check</td><td data-l="Length">30 min</td></tr><tr><td data-l="Time">10:45</td><td data-l="Who">Follow-up</td><td data-l="Length">15 min</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>A yearly check wants 9:45. Does it fit?</h4><div><button type="button" aria-pressed="false">Yes, just start quickly</button><button type="button" aria-pressed="false">No. It takes 30 minutes and would use the place kept for urgent visits</button><button type="button" aria-pressed="false">Yes, if Dr Allen skips her break</button></div><p role="status" data-say="9:45 plus 30 minutes ends at 10:15. The free place would be gone before the first emergency rings."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>Tomorrow’s insurance</h3><table class="k-t"><thead><tr><th scope="col">Patient</th><th scope="col">Plan active</th><th scope="col">In network</th><th scope="col">Action</th></tr></thead><tbody><tr><td data-l="Patient">Cole</td><td data-l="Plan active">Yes</td><td data-l="In network">Yes</td><td data-l="Action">None</td></tr><tr><td data-l="Patient">Hill</td><td data-l="Plan active">No, ended</td><td data-l="In network"></td><td data-l="Action">Ring today, ask for the new card</td></tr><tr><td data-l="Patient">Reed</td><td data-l="Plan active">Yes</td><td data-l="In network">Yes</td><td data-l="Action">Authorization open, biller told</td></tr></tbody></table><pre class="k-code" tabindex="0">Estimate for Cole
+Plan’s price:        $150
+Deductible left:     $100
+Then 20% of $50:      $10
+About:               $110   (an estimate, not a promise)</pre></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The tracker</h3><table class="k-t"><thead><tr><th scope="col">What</th><th scope="col">Waiting for</th><th scope="col">Next check</th></tr></thead><tbody><tr><td data-l="What">Hill, refill</td><td data-l="Waiting for">Dr Allen’s answer</td><td data-l="Next check">Today, 16:00</td></tr><tr><td data-l="What">Cole, heart specialist</td><td data-l="Waiting for">Date from the specialist</td><td data-l="Next check">Thursday</td></tr><tr><td data-l="What">Webb, result</td><td data-l="Waiting for">Dr Allen to ring</td><td data-l="Next check">Today, 17:00</td></tr></tbody></table><details><summary>Why it works</summary><p>Nothing here says ‘soon’. Every open line has a person and a time.</p></details></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>Friday’s handover</h3><pre class="k-code" tabindex="0">Friday 16:30, Maple Row
+URGENT: none open
+WAITING: Hill, refill, Dr Allen to answer by 17:00
+WAITING: Reed, authorization, insurer rings on Monday
+TOMORROW: closed. Monday: 14 visits, 1 form missing (Cole)
+CAREFUL: the phone system restarts at 18:00</pre><div class="k-try" data-ok="0"><span class="bf-step-label">What would you do?</span><h4>What do you do first on Monday?</h4><div><button type="button" aria-pressed="false">Ask about Hill’s refill, and get Cole’s form</button><button type="button" aria-pressed="false">Wait for the phone</button><button type="button" aria-pressed="false">Read all emails</button></div><p role="status" data-say="Those two were promised to somebody. The rest can wait ten minutes."></p></div></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"medical-virtual-assistant",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

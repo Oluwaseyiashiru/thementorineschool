@@ -1,0 +1,541 @@
+{
+ "course": "Bookkeeper",
+ "slug": "bookkeeper",
+ "thing": "finished Clean Books",
+ "weeks": 8,
+ "lead": "You start with the end. Bright Stitch is a made-up tailoring studio that has just finished its first month. Naomi, the owner, thinks that the money in the bank is what she earned. Talk to her, and see if you can make the numbers clear. Then open the books behind that talk: the journal, the bank match and the reports. Draw a map of the parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished books",
+ "need": "A laptop helps, because you will work in a spreadsheet. Google Sheets is free. For the software part, look for a demo company or a free trial.",
+ "tourIntro": "These are the kind of books you will keep. The studio, the people and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Talk to Naomi. Then talk to her again and give the worst answers. What would she have bought?",
+  "Follow the school’s 500 through every part. Where does it appear, and where does it not?",
+  "Find the 8 that nobody had written down.",
+  "Check it yourself: do both sides of the balance sheet agree?",
+  "Draw your parts map on paper: receipts, accounts, journal, invoices, bills, bank, reports, owner. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You spoke with Naomi, followed the 500 and drew a map of the parts",
+   "change": "Which number would you check first every morning?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your own week in an hour",
+   "done": "Seven days of your own money in a sheet: in, out, what for",
+   "change": "Which line surprised you?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Money in, money out",
+   "done": "January recorded: 1,650 in the bank, 870 profit",
+   "change": "Naomi takes 100 more. Which of the two changes?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Left and right",
+   "done": "Nine events, 18 lines and 5,330 on both sides",
+   "change": "Explain one entry to a child.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The drawers",
+   "done": "A short list of accounts, and 20 receipts with good names",
+   "change": "A receipt fits into no drawer. What now?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The working books",
+   "done": "Events, accounts and receipts join. Any number leads to its proof",
+   "change": "A friend picks a number. Find the receipt in 20 seconds.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "Getting paid",
+   "done": "Three invoices, a list by age and a reminder that you would answer",
+   "change": "The customer says that the uniforms are too small.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "Paying others",
+   "done": "A cash plan for four weeks, and a rule for changed bank details",
+   "change": "The rent goes up by 50. Which week hurts?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "Matching the bank",
+   "done": "Books 1,642, bank 1,642, and the missing 8 has a name",
+   "change": "Hide a mistake for a friend to find.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The full month",
+   "done": "Invoices, bills and bank join in one January without a gap",
+   "change": "Which question can the owner still ask that you cannot answer?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The reports",
+   "done": "862 profit, 2,742 on both sides, and three plain sentences",
+   "change": "Say it without any number.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "Real software",
+   "done": "The same January in a program, with the same two numbers",
+   "change": "Refuse one of its suggestions, and say why.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Clean Books",
+   "done": "February closed alone: 2,544 in the bank and 1,082 profit, all in one link",
+   "change": "Send it with one application today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "Two months for another invented business, from an empty sheet",
+   "change": "Present them in three minutes to someone who hates numbers.",
+   "read": [
+    9
+   ],
+   "ideas": "A food stall, a hair salon, a small school or a taxi. Invent the numbers. Do not use a real person’s money without permission, and leave tax questions to an accountant."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Clean Books",
+  "brief": "January at Bright Stitch, a made-up tailoring studio, from the biscuit tin to a closed month.",
+  "parts": [
+   {
+    "t": "The journal",
+    "b": [
+     {
+      "table": [
+       [
+        "Date",
+        "What",
+        "Debit (left)",
+        "Credit (right)"
+       ],
+       [
+        "2 Jan",
+        "Naomi puts in 2,000",
+        "Bank 2,000",
+        "Owner’s money in 2,000"
+       ],
+       [
+        "4 Jan",
+        "Sewing machine",
+        "Equipment 600",
+        "Bank 600"
+       ],
+       [
+        "5 Jan",
+        "Fabric",
+        "Materials 300",
+        "Bank 300"
+       ],
+       [
+        "15 Jan",
+        "Sales, paid",
+        "Bank 1,200",
+        "Sales 1,200"
+       ],
+       [
+        "20 Jan",
+        "Rent",
+        "Rent 400",
+        "Bank 400"
+       ],
+       [
+        "22 Jan",
+        "Internet and software",
+        "Internet 50",
+        "Bank 50"
+       ],
+       [
+        "25 Jan",
+        "Uniforms, paid later",
+        "Owed by customers 500",
+        "Sales 500"
+       ],
+       [
+        "28 Jan",
+        "Naomi takes money",
+        "Owner’s drawings 200",
+        "Bank 200"
+       ],
+       [
+        "31 Jan",
+        "Electricity, paid later",
+        "Electricity 80",
+        "Bills to pay 80"
+       ],
+       [
+        "31 Jan",
+        "Bank fee",
+        "Bank fees 8",
+        "Bank 8"
+       ]
+      ]
+     },
+     {
+      "p": "Both sides add up to <b>5,338</b>."
+     }
+    ]
+   },
+   {
+    "t": "The bank match",
+    "b": [
+     {
+      "run": [
+       "Tap a step",
+       [
+        [
+         "Our books said",
+         "1,650"
+        ],
+        [
+         "The bank said",
+         "1,642"
+        ],
+        [
+         "The difference",
+         "8"
+        ],
+        [
+         "The reason",
+         "An account fee on 31 January. Nobody had told us."
+        ],
+        [
+         "After we recorded it",
+         "Books 1,642. Bank 1,642. Matched."
+        ]
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Could we have changed the sales by 8, so that it fits?",
+       [
+        "Yes, it is the same result",
+        "No. The bank would agree, and two numbers would be untrue",
+        "Only once"
+       ],
+       1,
+       "Sales would be wrong, and the fee would stay hidden. It will come again in February."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Profit and loss",
+    "b": [
+     {
+      "table": [
+       [
+        "January",
+        "$"
+       ],
+       [
+        "Sales",
+        "1,700"
+       ],
+       [
+        "Fabric and materials",
+        "−300"
+       ],
+       [
+        "Rent",
+        "−400"
+       ],
+       [
+        "Internet and software",
+        "−50"
+       ],
+       [
+        "Electricity",
+        "−80"
+       ],
+       [
+        "Bank fees",
+        "−8"
+       ],
+       [
+        "Profit",
+        "862"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The balance sheet",
+    "b": [
+     {
+      "table": [
+       [
+        "31 January",
+        "$"
+       ],
+       [
+        "Bank",
+        "1,642"
+       ],
+       [
+        "Owed by Lily’s School",
+        "500"
+       ],
+       [
+        "Sewing machine",
+        "600"
+       ],
+       [
+        "What we have",
+        "2,742"
+       ],
+       [
+        "Electricity to pay",
+        "80"
+       ],
+       [
+        "Naomi’s part: 2,000 − 200 + 862",
+        "2,662"
+       ],
+       [
+        "Owed + owner’s part",
+        "2,742"
+       ]
+      ]
+     },
+     {
+      "why": "Both sides are 2,742. That is the moment when a bookkeeper breathes out."
+     }
+    ]
+   },
+   {
+    "t": "Who owes what",
+    "b": [
+     {
+      "table": [
+       [
+        "Who",
+        "Amount",
+        "By",
+        "Next step"
+       ],
+       [
+        "Lily’s School owes us",
+        "500",
+        "24 February",
+        "Friendly note on 21 February"
+       ],
+       [
+        "We owe the power company",
+        "80",
+        "14 February",
+        "Prepare on the 11th, Naomi releases"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "‘We have a new bank account’, writes the power company. What now?",
+       [
+        "Answer the email",
+        "Change it",
+        "Ring the number on an old bill"
+       ],
+       2,
+       "One call, two minutes. It is the cheapest protection there is."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The email to Naomi",
+    "b": [
+     {
+      "code": "Naomi, January made a profit of $862.\nThe bank has $1,642, because the machine is paid and the school is not.\nBefore you buy fabric, let us wait for the school’s $500 on 24 February."
+     },
+     {
+      "p": "Three sentences. The files are attached for the accountant, and for the day when she wants to look."
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "💬 Naomi, Bright Stitch",
+   "meter": "Clarity",
+   "who": "Naomi",
+   "open": "The bank has 1,642. So that is what I earned in January, right?",
+   "steps": [
+    [
+     [
+      "Not quite. You earned 862. Part of the bank is still your own savings.",
+      2,
+      "Only 862? But I put in 2,000! Where did it go?"
+     ],
+     [
+      "It depends on the accrual basis.",
+      -1,
+      "In English, please. I put in 2,000. Where did it go?"
+     ],
+     [
+      "Right!",
+      -3,
+      "Great, then I am buying a second machine today!"
+     ]
+    ],
+    [
+     [
+      "600 is your sewing machine now, 200 went to you, and the school still owes you 500.",
+      2,
+      "The school! I forgot them. Shall I ring them and shout?"
+     ],
+     [
+      "It is all in the balance sheet.",
+      -1,
+      "I looked at it. It looked back. Does the school still owe me? Shall I shout?"
+     ],
+     [
+      "You spent too much.",
+      -2,
+      "Excuse me? The school has not even paid. Shall I shout at them?"
+     ]
+    ],
+    [
+     [
+      "Not yet. They have until 24 February. I will send a friendly note three days before.",
+      2,
+      "Good. Oh, and Fabric House wrote: they have a new bank account, and we must pay today."
+     ],
+     [
+      "Yes, do it.",
+      -2,
+      "Hm, they are my best customer. And Fabric House wrote: new bank account, pay today."
+     ],
+     [
+      "Just forget the 500.",
+      -2,
+      "Forget it? No! And Fabric House wrote: new bank account, pay today."
+     ]
+    ],
+    [
+     [
+      "Do not pay yet. I will ring them on the number we already have.",
+      2,
+      "You were right! They changed nothing. It was a trick. So, can I buy fabric for the summer?"
+     ],
+     [
+      "I will pay it now.",
+      -3,
+      "Wait. Should we not check first?"
+     ],
+     [
+      "I will answer the email and ask.",
+      -1,
+      "‘Yes, it is really us’, they say. Hm. And can I buy fabric for the summer?"
+     ]
+    ],
+    [
+     [
+      "After rent 400 and electricity 80, you have 1,162 today. How much fabric do you need?",
+      2,
+      "About 300. So that is possible! I can see it now."
+     ],
+     [
+      "No.",
+      -1,
+      "Just no?"
+     ],
+     [
+      "Sure, there is plenty.",
+      -1,
+      "Plenty is not a number."
+     ]
+    ]
+   ],
+   "win": [
+    "For the first time I understand my own shop. Can you do this every month?",
+    "A client for years. You used her words, gave numbers with a reason, and stopped a thief."
+   ],
+   "mid": [
+    "Okay. I think I understand. Mostly.",
+    "She still guesses. Look for the answer where you gave her a rule and not a reason."
+   ],
+   "lose": [
+    "I will just look at the bank app, like before.",
+    "She is flying blind, and it may cost her the shop. Try again: true, short, and in her words."
+   ],
+   "again": "Talk to her again"
+  }
+ }
+}

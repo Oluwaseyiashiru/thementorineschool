@@ -1,0 +1,459 @@
+{
+ "course": "E-commerce & Shopify Assistant",
+ "slug": "shopify-assistant",
+ "thing": "finished Open Shop",
+ "weeks": 8,
+ "lead": "You start with the end. Clay Lane is a made-up shop that sells handmade mugs, bowls and vases. A customer’s vase has just arrived in pieces, on her mother’s birthday. Answer her, and see if you can save the day. Then open the shop behind that chat: products, orders, stock, replies and the weekly report. Draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished shop",
+ "need": "You need a laptop for the shop, and a phone to test it. Read what Shopify offers today for a trial or practice store before you begin. The planning works in a Google Sheet.",
+ "tourIntro": "This is the kind of shop you will run. The company, the people and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Answer Grace. Then answer her again, and choose the worst replies on purpose. When did you lose her?",
+  "Read the mug’s page. Which worry does each line answer?",
+  "Find the row that will run out first, and say how you know.",
+  "Read the weekly report. What does the owner have to decide?",
+  "Draw your parts map on paper: products, pages, orders, delivery, stock, customers, emails, numbers. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You answered Grace, read the report and drew a map of the parts",
+   "change": "Which part would hurt most if nobody did it for a week?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first product in an hour",
+   "done": "One mug from your own kitchen has a title, photos, an honest description and a price",
+   "change": "Take away the photo. Can a friend still picture it?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The map of one order",
+   "done": "Six steps from click to doorstep, and what is left from one sale",
+   "change": "The box now costs $1 more. What is left?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Ten products",
+   "done": "Ten products with codes, stock, weight and alt text",
+   "change": "Add a colour to one of them without making a new product.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The shop front",
+   "done": "A home page, four collections, a menu and the delivery and returns pages",
+   "change": "Remove one thing from the home page. Is it better?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The first customer",
+   "done": "Products and pages join. A stranger finds a gift under $30 on a phone",
+   "change": "Watch someone older do it.",
+   "read": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The order desk",
+   "done": "Five odd orders handled, each with a note that another person could follow",
+   "change": "A sixth order comes from a very strange address.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The stock sheet",
+   "done": "A sheet that turns red before you run out",
+   "change": "A market sells ten mugs in one day. What changes?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The reply book",
+   "done": "Ten answers, each with the answer in its first line",
+   "change": "Make every one of them shorter by a third.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "One full week",
+   "done": "Orders, stock and replies run together for a week of invented days",
+   "change": "Your friend plays five customers at the same time.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "Bringing people back",
+   "done": "Three automatic emails, and one offer with a sum that still earns money",
+   "change": "Find a cheaper gift than a discount.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The weekly report",
+   "done": "Four numbers, one weak step and one question for the owner",
+   "change": "Visits doubled, sales did not. What do you write?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Open Shop",
+   "done": "Shop, handbook and a two-minute tour in one link",
+   "change": "Let somebody run it for a day with only your handbook.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second shop, with other products, in half the time",
+   "change": "Present it as if the owner had hired you yesterday.",
+   "read": [
+    9
+   ],
+   "ideas": "Shoes, hair products, spices, second-hand books, or a digital pattern that needs no parcel. Practise with your own things, and do not take money for products that do not exist."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Open Shop",
+  "brief": "One working week at Clay Lane, a made-up studio for mugs, bowls and vases. Hannah makes everything by hand. You keep the shop open.",
+  "parts": [
+   {
+    "t": "The product page",
+    "b": [
+     {
+      "page": "<h3>Stoneware mug, 350 ml, sea blue</h3><p><b>$24</b></p><p>A proper morning coffee. The handle fits three fingers, and the rim is smooth.</p><p>Safe in the dishwasher. Not for the microwave: the glaze has metal in it. Made by hand, so yours will differ a little from the photo.</p><p><i>Leaves the studio in 3 working days. Send it back within 30 days if it is not for you.</i></p>"
+     },
+     {
+      "table": [
+       [
+        "Where the $24 goes",
+        "$"
+       ],
+       [
+        "Clay, glaze and time",
+        "7"
+       ],
+       [
+        "Box and postage",
+        "2"
+       ],
+       [
+        "Card fee",
+        "1"
+       ],
+       [
+        "Adverts",
+        "6"
+       ],
+       [
+        "Left for Hannah",
+        "8"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Today’s orders",
+    "b": [
+     {
+      "run": [
+       "Tap an order to see what we did",
+       [
+        [
+         "#1041, no house number",
+         "Held. Wrote at 8:10: ‘Your mugs are ready. What is the house number?’ Answered at 9:30. Sent."
+        ],
+        [
+         "#1042, the same order twice",
+         "Asked first. She wanted two! Both sent in one box, and the second postage was paid back."
+        ],
+        [
+         "#1043, twelve vases, new customer",
+         "Paused. The card and the delivery country did not match. Hannah called it off. Nothing was sent."
+        ],
+        [
+         "#1044, a gift",
+         "Price taken out. Hannah’s small card is in the box."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The stock sheet",
+    "b": [
+     {
+      "table": [
+       [
+        "Item",
+        "Stock",
+        "Sold a day",
+        "Days for a new batch",
+        "Order again at"
+       ],
+       [
+        "Blue mug",
+        "30",
+        "2",
+        "14",
+        "34"
+       ],
+       [
+        "Sand bowl",
+        "24",
+        "1",
+        "14",
+        "17"
+       ],
+       [
+        "Tall vase",
+        "9",
+        "0.5",
+        "20",
+        "12"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Which rows are red?",
+       [
+        "The blue mug and the vase",
+        "All three",
+        "Only the vase"
+       ],
+       0,
+       "30 is below 34, and 9 is below 12. The bowls have time."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The reply book",
+    "b": [
+     {
+      "table": [
+       [
+        "They ask",
+        "The first line of our answer"
+       ],
+       [
+        "Where is my order?",
+        "Your mugs are in Leeds and should reach you tomorrow."
+       ],
+       [
+        "It came broken",
+        "I am sorry. A new one today, or your money back now?"
+       ],
+       [
+        "Is it safe in the microwave?",
+        "No, the glaze has metal in it. The dishwasher is fine."
+       ],
+       [
+        "Can I return it?",
+        "Yes, within 30 days. Here is the address."
+       ]
+      ]
+     },
+     {
+      "why": "The limit is written down: up to $30 I decide alone. Above that I ask Hannah, and I tell the customer when they will hear from me."
+     }
+    ]
+   },
+   {
+    "t": "The email that waits",
+    "b": [
+     {
+      "code": "Subject: Your blue mug\n\nHi Olivia, you left a blue mug in your basket. It is still there.\n\nPeople often ask: yes, it is safe in the dishwasher, and you can send it back within 30 days.\n\n[Back to my basket]"
+     },
+     {
+      "try": [
+       "Hannah wants to add ‘Only 1 left!’. There are 30. What do you say?",
+       [
+        "Fine, everybody does it",
+        "‘Let us say something true: each one is made by hand, and the next batch takes two weeks.’",
+        "‘Say 2 left’"
+       ],
+       1,
+       "It is true, it is a reason to buy, and nobody will feel tricked when they see the same mug next week."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The weekly report",
+    "b": [
+     {
+      "code": "Clay Lane, week 10\nSold: 18 orders, $540\nBest: blue mug (9)\nStuck: 2 parcels in customs, both customers know\nRuns out soon: blue mug, about 15 days\nI would like to: show delivery costs on the product page\nI need from you: yes or no by Tuesday"
+     },
+     {
+      "p": "<b>Why delivery costs?</b> 60 people filled a basket and only 30 went to the checkout. The price for delivery appears there for the first time."
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "💬 Grace, order 1038, one tall vase",
+   "meter": "Trust",
+   "who": "Grace",
+   "open": "My vase came in pieces. It was for my mother’s birthday TODAY.",
+   "steps": [
+    [
+     [
+      "I am sorry, Grace. That is a bad thing to open today. I am here, and we will fix it now.",
+      2,
+      "Okay. I am just so upset."
+     ],
+     [
+      "Please send your order number, two photos and proof of purchase.",
+      -1,
+      "Really? That is the first thing you say?"
+     ],
+     [
+      "The courier breaks things sometimes. It is not our fault.",
+      -2,
+      "I did not buy it from the courier!"
+     ]
+    ],
+    [
+     [
+      "One photo of the pieces is enough. You do not need to post anything back.",
+      2,
+      "Here, a photo. It is completely smashed."
+     ],
+     [
+      "Please post the pieces back to us first.",
+      -1,
+      "Post broken pieces? No. Here is a photo."
+     ],
+     [
+      "Did you drop it?",
+      -2,
+      "No! Here is a photo of the box."
+     ]
+    ],
+    [
+     [
+      "Thank you. A new vase this afternoon, or your money back now. Which would you like?",
+      2,
+      "A new one. Can it really leave today?"
+     ],
+     [
+      "I can offer you 10% off your next order.",
+      -1,
+      "I do not want a next order. Can a new one leave today or not?"
+     ],
+     [
+      "I must ask my boss. I will write some day.",
+      -1,
+      "Some day? Can a new one leave today or not?"
+     ]
+    ],
+    [
+     [
+      "Yes, if I have your address by two o’clock. It should reach you on Thursday.",
+      2,
+      "Thursday is good. But I have nothing for tonight."
+     ],
+     [
+      "Probably.",
+      0,
+      "Probably. And I have nothing for tonight."
+     ],
+     [
+      "You should have ordered earlier.",
+      -2,
+      "Wow. And I have nothing for tonight."
+     ]
+    ],
+    [
+     [
+      "In ten minutes I will send you a photo of the new vase with a card for your mother. You can show her tonight.",
+      2,
+      "Oh. She would like that."
+     ],
+     [
+      "We cannot help with that.",
+      -1,
+      "I see."
+     ],
+     [
+      "Here is a code for 90% off!",
+      -1,
+      "I do not need a code. I need a present."
+     ]
+    ]
+   ],
+   "win": [
+    "Thank you. I was ready to write something nasty about you. I will tell people how you fixed it.",
+    "She stays a customer. You began with her, gave two real choices, and added one small extra that cost nothing."
+   ],
+   "mid": [
+    "Fine. Just send the new one.",
+    "Solved, and not forgotten. Look for the reply that made her ask twice."
+   ],
+   "lose": [
+    "Money back, please. And I am telling everyone.",
+    "You lost her. Try again: feeling first, then a choice, then a time."
+   ],
+   "again": "Answer her again"
+  }
+ }
+}
