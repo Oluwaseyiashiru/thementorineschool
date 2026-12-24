@@ -1,0 +1,389 @@
+{
+ "course": "Sales Development Rep (SDR)",
+ "slug": "sales-development",
+ "thing": "finished Meeting Machine",
+ "weeks": 6,
+ "lead": "You start with the end. Quiet Table is a made-up company that sells booking software to small restaurants. Make a cold call to Marco, a busy owner, and see if you can book the meeting. Then open the machine behind that call: the list, the messages, the answers and the numbers. Draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished machine",
+ "need": "A phone is enough for most of this path. A laptop helps with the list and the CRM. Google Sheets and HubSpot have free plans.",
+ "tourIntro": "This is the kind of campaign you will build. The company, the people and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Call Marco. Then call him again, and choose the worst answers on purpose. What did he do?",
+  "Find the line in the first email that could only be written to him.",
+  "Read the five messages. What does each one give him?",
+  "Look at the numbers. Where do most people fall out?",
+  "Draw your parts map on paper: customer, list, message, follow-up, call, answers, meeting, CRM, numbers. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You called Marco, booked the meeting and drew a map of the parts",
+   "change": "Which part would you keep if you had only one hour a day?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first true message in an hour",
+   "done": "You wrote four lines to one real business in your sheet, and sent it only to a friend",
+   "change": "Remove every word about the product. Is it still interesting?",
+   "read": [
+    1,
+    3
+   ]
+  },
+  {
+   "t": "The customer page",
+   "done": "One page says who fits, who does not and what hurts",
+   "change": "Make the group half as big.",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "The list",
+   "done": "Fifty people who fit, each with a true fact and a link",
+   "change": "Pick a row with your eyes closed. Why this person, why now?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The first messages",
+   "done": "Ten emails under sixty words, each with a different first line",
+   "change": "Cut ten words from each.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The first contact",
+   "done": "Customer page, list and messages agree, and a friend can match each email to its row",
+   "change": "Change the customer. What must change with it?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The follow-up",
+   "done": "Five messages in two weeks, and each one adds something",
+   "change": "Write the goodbye so that it makes someone smile.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The call",
+   "done": "Ten practice calls, and three where the other person speaks more than you",
+   "change": "Do one with the angriest friend you have.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The answers",
+   "done": "Five objections answered in your own words, and one clear rule for when to stop",
+   "change": "Ask a friend to invent a sixth.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The conversation",
+   "done": "List, sequence, call and answers carry one practice prospect from stranger to yes",
+   "change": "They say yes in the first minute. What do you still have to ask?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The meeting",
+   "done": "An invitation in the right time zone, and a handover note that needs no questions",
+   "change": "The other person is in New York. Do it again.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The memory and the numbers",
+   "done": "Twenty records with a next step, and a weekly report that ends in a decision",
+   "change": "Your best number doubled. Is it luck?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Meeting Machine",
+   "done": "Seven pieces in one link that opens on a phone, with your recording in it",
+   "change": "Send it with one application today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second machine for another product, or for a small business that said yes",
+   "change": "Present it in three minutes, as if you were on the team.",
+   "read": [
+    9
+   ],
+   "ideas": "A school that needs pupils, an accountant, a cleaning company, or software that you use yourself. Never contact people in a company's name without its permission."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Meeting Machine",
+  "brief": "One month of finding, writing, calling and booking for Quiet Table. The software helps small restaurants take bookings while the kitchen is busy.",
+  "parts": [
+   {
+    "t": "The customer",
+    "b": [
+     {
+      "table": [
+       [
+        "",
+        "Quiet Table looks for"
+       ],
+       [
+        "Fits",
+        "Owner-run restaurants, 20 to 80 seats, UK and Ireland"
+       ],
+       [
+        "Hurts",
+        "Calls that nobody answers, tables that stay empty"
+       ],
+       [
+        "Signs",
+        "‘Call to book’ on the website, reviews about the phone"
+       ],
+       [
+        "Leave alone",
+        "Chains, fast food, places with a booking system"
+       ]
+      ]
+     },
+     {
+      "why": "The last row saves the most time. It is easier to be useful to fifty people when you have said no to five hundred."
+     }
+    ]
+   },
+   {
+    "t": "The list",
+    "b": [
+     {
+      "table": [
+       [
+        "Person",
+        "Place",
+        "True fact",
+        "Next step"
+       ],
+       [
+        "Marco, owner",
+        "Luca’s, Leeds, 45 seats",
+        "Two reviews: nobody answered on Friday",
+        "Meeting on Wednesday"
+       ],
+       [
+        "Aoife, manager",
+        "The Net Loft, Galway, 60 seats",
+        "New in the job since November",
+        "Message 2 on Thursday"
+       ],
+       [
+        "Sana, owner",
+        "Saffron Yard, York, 30 seats",
+        "Opening a second branch",
+        "Asked us to write in March"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Which of the three do you contact first tomorrow?",
+       [
+        "Marco",
+        "Aoife",
+        "Sana"
+       ],
+       1,
+       "Marco already has a meeting, and Sana gave you a date. Aoife is the only one who is waiting for something from you this week."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The messages",
+    "b": [
+     {
+      "page": "<p><b>Friday calls at Luca’s</b></p><p>Hi Marco,</p><p>Two of your reviews this month say nobody picked up the phone on a Friday. Those guests often book somewhere else.</p><p>We help small restaurants take bookings while the kitchen is busy.</p><p>Is that a problem you are trying to fix?</p><p>Temi, Quiet Table<br><i>Not for you? Tell me, and I will not write again.</i></p>"
+     },
+     {
+      "table": [
+       [
+        "Day",
+        "What he gets"
+       ],
+       [
+        "1",
+        "The reason we wrote"
+       ],
+       [
+        "3",
+        "A free idea for his voicemail"
+       ],
+       [
+        "6",
+        "A call"
+       ],
+       [
+        "9",
+        "What other small places say about 7 PM"
+       ],
+       [
+        "14",
+        "A polite goodbye"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The answers",
+    "b": [
+     {
+      "table": [
+       [
+        "He says",
+        "We say"
+       ],
+       [
+        "Too expensive",
+        "How many empty tables does a Friday no-show cost you?"
+       ],
+       [
+        "Send an email",
+        "I will. Is it the calls or the no-shows that bother you more?"
+       ],
+       [
+        "We have something",
+        "Good. What do you wish it did better?"
+       ],
+       [
+        "Take me off your list",
+        "Done, and I am sorry for the trouble."
+       ]
+      ]
+     },
+     {
+      "try": [
+       "He says ‘too expensive’, and then tells you that he never has an empty table. What now?",
+       [
+        "Offer half price",
+        "Agree that it may not be for him, and thank him",
+        "Repeat the benefits"
+       ],
+       1,
+       "He has just told you that he does not have the problem. A sale to him would come back as a complaint."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The meeting",
+    "b": [
+     {
+      "code": "Quiet Table and Luca’s: Friday bookings (20 min)\nWednesday 13 January, 10:00 UK time\n\n1. How Friday calls work for you today\n2. How the reminders would look for your guests\n3. Whether it makes sense. If not, we will say so."
+     },
+     {
+      "p": "<b>For Sam, who leads the meeting:</b> Marco owns it and decides with his wife. About two no-shows a week. Paper diary. A long contract hurt him before, so say early that ours is monthly."
+     }
+    ]
+   },
+   {
+    "t": "The month in numbers",
+    "b": [
+     {
+      "table": [
+       [
+        "Step",
+        "People"
+       ],
+       [
+        "Contacted",
+        "200"
+       ],
+       [
+        "Answered",
+        "34"
+       ],
+       [
+        "Real conversation",
+        "19"
+       ],
+       [
+        "Meeting booked",
+        "9"
+       ],
+       [
+        "Meeting happened",
+        "5"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "You may improve one step next month. Which one?",
+       [
+        "Contact 400 people",
+        "Booked meetings that did not happen",
+        "The logo in the email"
+       ],
+       1,
+       "Four people said yes and did not come. They are the closest you have to customers, and a reminder costs one minute."
+      ]
+     },
+     {
+      "p": "<b>The decision:</b> book within three days and not within ten, and send one friendly line the day before. Check again after 20 meetings."
+     }
+    ]
+   }
+  ]
+ }
+}

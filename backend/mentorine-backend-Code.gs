@@ -104,6 +104,7 @@ var COURSES = {
   "copywriter": "Copywriter",
   "project-manager": "Project Manager",
   "product-manager": "Product Manager",
+  "sales-development": "Sales Development Rep (SDR)",
   "business-analyst": "Business Analyst",
   "operations-manager": "Operations Manager",
   "scrum-master": "Scrum Master",
