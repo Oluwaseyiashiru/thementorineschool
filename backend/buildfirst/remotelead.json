@@ -1,0 +1,474 @@
+{
+ "course": "Remote Team Lead",
+ "slug": "remote-team-lead",
+ "thing": "finished remote team playbook",
+ "weeks": 8,
+ "lead": "You start with the end. Six people in Lagos, Nairobi and London look after one online shop, and they rarely sit in the same room. Open the finished playbook, step into five difficult moments, and draw a map of its parts. Then write your own, and test it with real people.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished playbook",
+ "need": "A phone is enough for this whole path. A free Google Doc holds the playbook. You will need two or three people for practice.",
+ "tourIntro": "This is the kind of playbook you will write. The team and its people are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Read the leader's page. Which sentence would you want your own boss to say?",
+  "Answer all five What would you do? questions before you read the reasons.",
+  "Find the hours when all three cities are awake at work. How many are there?",
+  "Look at the meeting list. Which one would you cancel first?",
+  "Draw your parts map on paper: leader, messages, trust, goals, meetings, one-to-ones, feedback, belonging. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the finished playbook and drew a map of its parts",
+   "change": "Rewrite one answer the way your best teacher would say it.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first handover in an hour",
+   "done": "You gave a small job to someone in writing, and they finished it without calling you",
+   "change": "Which question did they have to ask? Put the answer in the message.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The leader",
+   "done": "One page says how you lead, and what people can expect from you",
+   "change": "Remove every sentence that any manager could sign.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The messages",
+   "done": "One page says what goes where, how fast to answer and what counts as urgent",
+   "change": "Turn one meeting into a written message.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The trust",
+   "done": "A page that shows how work is made visible, without watching people",
+   "change": "Someone misses a date. Write your first sentence.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A team that can work apart",
+   "done": "Leader, messages and trust fit on three pages, and a friend understands them",
+   "change": "Your friend asks the hardest question they can. Answer from the page.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The goals",
+   "done": "Two goals with numbers, and a handover form that says what done looks like",
+   "change": "Half the team is ill this week. Which goal waits?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The meetings",
+   "done": "A list of meetings, each with a reason, and one you cancelled",
+   "change": "Run one with an agenda and finish early.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The one-to-ones",
+   "done": "You held two real one-to-ones and listened more than you spoke",
+   "change": "Ask only questions for ten minutes.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "Two weeks in charge",
+   "done": "You lead a small real job with two or more people, and use your own pages",
+   "change": "Ask them what you should stop doing.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The feedback",
+   "done": "One piece of praise and one hard message, each about a fact and its effect",
+   "change": "Say the hard one aloud. Remove the word ‘always’.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The belonging",
+   "done": "A first-week plan for a new person, and one habit that has nothing to do with work",
+   "change": "How will you notice that someone is getting tired?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The remote team playbook",
+   "done": "All the pages sit in one document that opens from a link",
+   "change": "A company gives you a team on Monday. What do you do on day one?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second playbook for a team that is nothing like the first",
+   "change": "Handle a difficult moment that a friend acts out, without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "Volunteers at church, cousins planning a wedding, an online study group, or drivers who never come to the office."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The remote team playbook",
+  "brief": "Six people in three cities look after one online shop. Before this playbook they had a meeting every morning, 200 messages a day, and nobody was sure who was doing what.",
+  "parts": [
+   {
+    "t": "The leader",
+    "b": [
+     {
+      "ul": [
+       "I judge the work, and I never count the hours.",
+       "If I am worried, you will hear it from me first, and in private.",
+       "I answer within one working day. If it is urgent, call me.",
+       "When I am wrong, I will say so in the group."
+      ]
+     },
+     {
+      "why": "The team wrote the fourth one on a sticky note. A leader who admits a mistake makes it safe for others to do the same."
+     }
+    ]
+   },
+   {
+    "t": "The messages",
+    "b": [
+     {
+      "table": [
+       [
+        "What",
+        "Where",
+        "Answer within"
+       ],
+       [
+        "The shop is down",
+        "Phone call",
+        "Now"
+       ],
+       [
+        "I am stuck",
+        "Team chat",
+        "3 hours"
+       ],
+       [
+        "Please read this",
+        "Shared document",
+        "1 working day"
+       ],
+       [
+        "Thank you",
+        "Team chat, in public",
+        "No answer needed"
+       ]
+      ]
+     },
+     {
+      "table": [
+       [
+        "City",
+        "Works",
+        "In Lagos time"
+       ],
+       [
+        "Lagos",
+        "9 to 5",
+        "9 to 5"
+       ],
+       [
+        "Nairobi",
+        "9 to 5",
+        "7 to 3"
+       ],
+       [
+        "London, in winter",
+        "9 to 5",
+        "10 to 6"
+       ]
+      ]
+     },
+     {
+      "p": "<b>We are all there from 10 to 3, Lagos time.</b> Meetings live inside those five hours, and nowhere else."
+     },
+     {
+      "why": "London moves its clock in March, so this table changes twice a year. Someone owns that reminder."
+     }
+    ]
+   },
+   {
+    "t": "The trust",
+    "b": [
+     {
+      "p": "Everyone moves their own cards on one shared board. Nobody has to ask ‘how far?’"
+     },
+     {
+      "try": [
+       "Ken's green dot has been off all morning. The report is due on Friday.",
+       [
+        "Ask Ken for a photo of the desk",
+        "Look at the board. If the work is moving, do nothing",
+        "Tell the team that everyone must stay online"
+       ],
+       1,
+       "The promise was a report on Friday. A green dot proves that a computer is on, and nothing else."
+      ]
+     },
+     {
+      "try": [
+       "Friday comes. There is no report and no message.",
+       [
+        "Write it yourself over the weekend",
+        "Write to everyone: ‘People are missing deadlines’",
+        "Write to Ken alone: ‘The report was due today. What happened, and what do you need?’"
+       ],
+       2,
+       "It is private, it states a fact, and it opens a door. Often you learn about a problem that you could have removed."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The goals",
+    "b": [
+     {
+      "table": [
+       [
+        "Goal for three months",
+        "Now",
+        "Target"
+       ],
+       [
+        "Customers answered within 4 hours",
+        "61%",
+        "90%"
+       ],
+       [
+        "Orders sent on the same day",
+        "74%",
+        "95%"
+       ]
+      ]
+     },
+     {
+      "h": "A handover"
+     },
+     {
+      "ul": [
+       "<b>What:</b> answer the 40 oldest emails",
+       "<b>Why:</b> these people have waited for more than two days",
+       "<b>Done means:</b> nobody has waited longer than one day",
+       "<b>By:</b> Thursday, 3 PM Lagos",
+       "<b>You decide:</b> any refund up to ₦20,000",
+       "<b>Ask me about:</b> anything above that"
+      ]
+     },
+     {
+      "why": "‘You decide’ saved more time than any tool. People stopped waiting for a yes that was always going to come."
+     }
+    ]
+   },
+   {
+    "t": "The meetings",
+    "b": [
+     {
+      "table": [
+       [
+        "Meeting",
+        "How long",
+        "Why it stays"
+       ],
+       [
+        "Monday plan",
+        "30 min",
+        "We choose three things for the week"
+       ],
+       [
+        "One-to-one",
+        "30 min, every two weeks",
+        "It belongs to the person, and they bring the topics"
+       ],
+       [
+        "Show and tell",
+        "30 min, last Friday",
+        "We see each other's work"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Cancelled:</b> the daily call. It took six people one hour, five days a week, which is 30 hours. A written update takes ten minutes each. That is 5 hours."
+     },
+     {
+      "try": [
+       "Someone asks for ‘a quick call’ to share news.",
+       [
+        "Accept, because it is polite",
+        "Ask for three written lines, and offer a call if there are questions",
+        "Ignore it"
+       ],
+       1,
+       "News can be read at any hour. A call is for things that need two people to think together."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The one-to-ones",
+    "b": [
+     {
+      "ul": [
+       "How are you, really?",
+       "What is taking more energy than it should?",
+       "What did you do lately that you are proud of?",
+       "What should I do differently?"
+      ]
+     },
+     {
+      "chat": [
+       [
+        "You",
+        "How are you finding the new shift?",
+        true
+       ],
+       [
+        "Mary",
+        "It is fine.",
+        false
+       ],
+       [
+        "You",
+        "You said ‘fine’ last time too. What would make it good?",
+        true
+       ],
+       [
+        "Mary",
+        "I miss dinner with my children on Tuesdays.",
+        false
+       ],
+       [
+        "You",
+        "Let us look at Tuesdays together.",
+        true
+       ]
+      ]
+     },
+     {
+      "why": "The second question did the work. The first ‘fine’ is usually only a door that has not opened yet."
+     }
+    ]
+   },
+   {
+    "t": "The feedback",
+    "b": [
+     {
+      "p": "<b>Praise:</b> ‘Yesterday, when the customer shouted, you repeated their problem before you answered. They calmed down, and they ordered again. Please show Peter how you did it.’"
+     },
+     {
+      "p": "<b>Hard message:</b> ‘On Monday and Tuesday the stock list was not updated. We sold eleven shirts that we do not have. What got in the way?’"
+     },
+     {
+      "try": [
+       "The hard message is ready. How do you send it?",
+       [
+        "In the team chat, so everyone learns",
+        "By email late at night",
+        "On a private call, in their working hours"
+       ],
+       2,
+       "On a call you can hear how it lands. In writing it can sound much colder than you meant."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The belonging",
+    "b": [
+     {
+      "table": [
+       [
+        "First week",
+        "What happens"
+       ],
+       [
+        "Before day one",
+        "Accounts work, and a welcome note from every person"
+       ],
+       [
+        "Day 1",
+        "One small job that can be finished today"
+       ],
+       [
+        "Day 3",
+        "Lunch by video with a buddy, no work talk"
+       ],
+       [
+        "Day 5",
+        "‘What was confusing?’ We fix it for the next person"
+       ]
+      ]
+     },
+     {
+      "p": "On Fridays we post one photo of something outside our window."
+     }
+    ]
+   }
+  ]
+ }
+}

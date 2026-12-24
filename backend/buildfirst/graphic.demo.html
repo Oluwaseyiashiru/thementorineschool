@@ -1,0 +1,16 @@
+  <style>
+  .cg{container-type:inline-size;position:relative;aspect-ratio:4/5;max-width:420px;margin:0 auto;overflow:hidden;border-radius:10px;background:#E9C9A8;color:#8A5A3C;font-family:'DM Sans',sans-serif}
+  .cg>*{position:absolute;transition:all .5s cubic-bezier(.2,.8,.2,1)}.cg svg{width:46%;left:50%;top:6%;border-radius:0}.cg .a{left:9%;top:9%;font-size:6.2cqw}.cg .b{left:30%;top:52%;font-size:6.6cqw}.cg .c{left:4%;top:73%;font-size:6.4cqw}.cg .d{left:38%;top:86%;font-size:6cqw}
+  .cg.s1{background:#FFF4E6;color:#221B17}.cg.s1 .a{color:#C23F17}
+  .cg.s2 .a{font:700 17cqw/1 'DM Sans',sans-serif;letter-spacing:-.03em;width:88%}.cg.s2 .b{font-size:7cqw;font-weight:500}.cg.s2 .c,.cg.s2 .d{font-size:4.6cqw}.cg.s2 svg{top:33%}
+  .cg.s3 .a,.cg.s3 .b,.cg.s3 .c,.cg.s3 .d{left:8%}.cg.s3 svg{left:8%}
+  .cg.s4 svg{width:62%;top:36%}.cg.s4 .b{top:78%}.cg.s4 .c{top:86.5%}.cg.s4 .d{top:91.5%}.cg.s4 .a{top:8%}
+  @media(prefers-reduced-motion:reduce){.cg>*{transition:none}}
+  </style>
+  <section class="k-demo" aria-label="Repair the poster">
+  <div class="cg" id="cg"><svg viewBox="0 0 200 130" aria-hidden="true"><ellipse cx="62" cy="80" rx="58" ry="40" fill="#fff"/><ellipse cx="62" cy="80" rx="44" ry="29" fill="#F2DDC2"/><path d="M30 82q14-24 32-8t34-4q2 26-30 28T30 82z" fill="#D9481C"/><ellipse cx="142" cy="66" rx="56" ry="40" fill="#fff"/><ellipse cx="142" cy="66" rx="42" ry="28" fill="#F2DDC2"/><path d="M112 66q16-22 32-6t30-2q0 24-30 26T112 66z" fill="#A8330F"/></svg><span class="a">Two plates. ₦5,000.</span><span class="b">Tuesdays from 5 PM</span><span class="c">Corner Grill</span><span class="d">Beside the post office</span></div>
+  <div class="bar" id="cgB"></div><p id="cgP" role="status">The words are all there, and nobody stops to read them. Tap the four repairs.</p>
+  </section>
+  <script>
+  (function(){var c=document.getElementById("cg"),p=document.getElementById("cgP");[["Contrast","Dark letters on a light page, and one strong colour. Now it can be read across the road."],["Size","The offer is the biggest thing, so it is read first."],["Alignment","Everything stands on one invisible line on the left. The mess is gone."],["Space","The food gets room, and the small facts sit together at the bottom."]].forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent=v[0];b.setAttribute("aria-pressed","false");b.onclick=function(){var on=c.classList.toggle("s"+(i+1));b.setAttribute("aria-pressed",on);p.textContent=on?v[1]:v[0]+" is off again. What did you lose?"};document.getElementById("cgB").appendChild(b)})})();
+  </script>

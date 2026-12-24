@@ -1,0 +1,371 @@
+{
+ "course": "3D Artist",
+ "slug": "3d-artist",
+ "thing": "finished 3D product scene",
+ "weeks": 14,
+ "lead": "You start with the end. It is one clay cup, and it took a mesh, a material, three lights and a camera. Open the finished piece, turn it with your finger, take its surface off and move the light. Then draw a map of its parts, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished 3D piece",
+ "need": "A phone is enough for module 0. You need a laptop with a mouse for the rest. Blender is free.",
+ "tourIntro": "This is the kind of object you will build. The cup is drawn live on your screen, so you can look inside it.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Turn the cup with your finger. Then tap Mesh. Where are the lines closest together, and why there?",
+  "Tap Clay, then Glazed. The shape is the same. What tells you it is shiny?",
+  "Move the light all the way left, then behind. Which position looks the most expensive?",
+  "Read the polygon counts. Why does the background not need as many?",
+  "Draw your parts map on paper: mesh, material, light, camera, movement, render. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You turned the finished cup inside out, and drew a map of its parts",
+   "change": "Find a real cup. Which way does the light fall on it?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first object in an hour",
+   "done": "A table, a ball and a box are placed in Blender, and you can fly around them",
+   "change": "Put your camera where an ant would be.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The space",
+   "done": "You can move, turn and scale along one axis without looking for the button",
+   "change": "Build a chair from boxes in five minutes.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The mesh",
+   "done": "A cup, bottle or bowl with clean lines and smooth edges",
+   "change": "Add a handle.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The material",
+   "done": "The object looks like clay, glass or metal, and you can say which number does it",
+   "change": "Change only the roughness. What is it now?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "An object you believe",
+   "done": "Someone guesses what your object is made of without being told",
+   "change": "Add one small mistake, such as a scratch or a chip.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The light",
+   "done": "Three lights, each with a job, and one render you are proud of",
+   "change": "Turn off one at a time. Say what is lost.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The camera",
+   "done": "A frame with one hero, some space and a blurred background",
+   "change": "Take three photos of the same scene. Choose one.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The movement",
+   "done": "A smooth turntable, and a ball that feels heavy",
+   "change": "Make the ball feel like paper.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The product shot",
+   "done": "Object, light and camera make one picture that could be on a website",
+   "change": "Make it sell the same thing to a different person.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The character",
+   "done": "A simple figure with bones can hold a pose that tells a story",
+   "change": "Change the mood by moving only the head and back.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The render",
+   "done": "A clean final picture and a turntable video, with honest render times written down",
+   "change": "Halve the render time. Can anyone see the difference?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The portfolio piece",
+   "done": "The final picture, the mesh, the lights and the turntable open from one link",
+   "change": "Show the wireframe first. Explain it.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second scene with a different material and a different time of day",
+   "change": "Model a small object in 15 minutes while a friend watches.",
+   "read": [
+    9
+   ],
+   "ideas": "A perfume bottle, a radio, a pair of shoes, or your grandmother's cooking pot."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "One cup",
+  "brief": "A potter needs a picture of a cup that has not been made yet. This piece shows how it was built, from the first ring of points to the last light.",
+  "parts": [
+   {
+    "t": "The mesh",
+    "b": [
+     {
+      "table": [
+       [
+        "Part",
+        "Polygons",
+        "Why"
+       ],
+       [
+        "Cup",
+        "1,152",
+        "It is the hero, and its edge must be round"
+       ],
+       [
+        "Table",
+        "1",
+        "It is flat. One is enough"
+       ],
+       [
+        "Wall",
+        "1",
+        "It will be blurred"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The edge of the cup looks like a row of straight lines.",
+       [
+        "Give everything a million polygons",
+        "Add rings only where it curves, and shade it smooth",
+        "Hide it with blur"
+       ],
+       1,
+       "Detail belongs where the eye can see it. A heavy scene is slow, and nobody pays for hidden polygons."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The material",
+    "b": [
+     {
+      "table": [
+       [
+        "Setting",
+        "Clay",
+        "Glazed"
+       ],
+       [
+        "Base colour",
+        "Warm brown",
+        "The same brown"
+       ],
+       [
+        "Roughness",
+        "0.9",
+        "0.2"
+       ],
+       [
+        "Metallic",
+        "0",
+        "0"
+       ]
+      ]
+     },
+     {
+      "why": "Only the roughness changed. A rough surface scatters light, and a smooth one gives you a bright spot. That one number is most of what we call ‘shiny’."
+     }
+    ]
+   },
+   {
+    "t": "The light",
+    "b": [
+     {
+      "table": [
+       [
+        "Light",
+        "Where",
+        "Its job"
+       ],
+       [
+        "Key",
+        "Front left, high",
+        "Shows the shape"
+       ],
+       [
+        "Fill",
+        "Front right, weak",
+        "Opens the shadow"
+       ],
+       [
+        "Rim",
+        "Behind",
+        "Lifts the cup off the background"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The render looks flat, like a sticker.",
+       [
+        "Make every light brighter",
+        "Weaken the fill so one side falls into shadow",
+        "Add a fourth light in front"
+       ],
+       1,
+       "Shape is the difference between light and shadow. More light from the front removes the shadow, and the shape goes with it."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The camera",
+    "b": [
+     {
+      "ul": [
+       "85 mm, so the cup is not stretched.",
+       "The cup sits on the right third, and the empty left side is for words.",
+       "Focus on the front edge. The wall is soft.",
+       "The camera is slightly above, the way you look at a cup when you are about to pick it up."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The movement",
+    "b": [
+     {
+      "p": "One full turn in 6 seconds, at a constant speed. The last frame is one step before the first, so it repeats without a jump."
+     },
+     {
+      "try": [
+       "The turntable slows down at the end of each turn.",
+       [
+        "Make it shorter",
+        "Set the keyframes to linear",
+        "Add more frames"
+       ],
+       1,
+       "Easing makes a single movement feel natural. In a loop it makes the object stop and start again."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The render",
+    "b": [
+     {
+      "table": [
+       [
+        "Version",
+        "Samples",
+        "Time",
+        "Result"
+       ],
+       [
+        "First",
+        "4,096",
+        "21 minutes",
+        "Clean"
+       ],
+       [
+        "Second, with denoise",
+        "256",
+        "2 minutes",
+        "Looks the same"
+       ]
+      ]
+     },
+     {
+      "p": "The turntable has 180 frames: 6 seconds at 30 frames a second. At 2 minutes each it took 6 hours. At 21 minutes it would have taken 63 hours."
+     },
+     {
+      "why": "Those numbers are why artists test before they press the button. The time you save goes into the light."
+     }
+    ]
+   }
+  ]
+ }
+}

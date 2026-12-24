@@ -1,0 +1,374 @@
+{
+ "course": "Cybersecurity Analyst",
+ "slug": "cybersecurity-analyst",
+ "thing": "finished security case",
+ "weeks": 12,
+ "lead": "You start with the end. One night somebody got into a made-up school portal. Open the finished case, read the log like a detective, and decide which line should have woken someone up. Then draw a map of its parts, and build your own safe practice lab.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished case",
+ "need": "A phone is enough for modules 0 and 1. You need a laptop for the rest. Practise only on your own computer and on systems that gave you permission.",
+ "tourIntro": "This is the kind of case you will build. The school, the people and the addresses are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Read the log slowly. Which line worries you most?",
+  "Show the log three ways. What does the attack look like in each one?",
+  "Find the minute it became serious. How long did it take to notice?",
+  "Read the report. Can someone who hates computers understand it?",
+  "Draw your parts map on paper: the network, the log, the rule, the alert, the response, the report, the repair. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You solved the night at the school, and drew a map of the case",
+   "change": "Which single defence would have stopped it?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your own front door in an hour",
+   "done": "Your email has a strong password and a second step, and you checked who is signed in",
+   "change": "Help one other person do the same.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The road",
+   "done": "You can follow a web page from your laptop to a server and back, and name each stop",
+   "change": "Turn off the Wi-Fi. Which step fails first?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The terminal",
+   "done": "You can find one line among thousands without opening the file",
+   "change": "Count how many times one word appears.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The threats",
+   "done": "One page tells a small business its three likeliest attacks, and how each one arrives",
+   "change": "Write the fake message that would fool the owner. Then show how to spot it.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The safe lab",
+   "done": "Network, terminal and threats come together in a practice machine that cannot touch anyone else",
+   "change": "Prove that it is separate.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The locked house",
+   "done": "A checklist is done on your own machine, with proof for every line",
+   "change": "Find one open door that you did not know about.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The broken page",
+   "done": "You attacked a small page that you wrote yourself, then repaired it, and the attack fails",
+   "change": "Explain the repair to a developer in one sentence.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The detector",
+   "done": "A small program reads a log and raises an alert when the numbers look wrong",
+   "change": "It wakes you ten times a night. What do you change?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "From noise to alert",
+   "done": "You made a practice log, attacked it, and your detector found all of it",
+   "change": "Hide one attack better. Does it still work?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The response",
+   "done": "A playbook with first steps, practised once with a clock running",
+   "change": "It is 3 AM and you are alone. Read it aloud. Is it clear?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The toolbox",
+   "done": "You looked at real traffic from your own machine, and gave names to the attacks",
+   "change": "Show the difference between HTTP and HTTPS.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The security case",
+   "done": "Log, detector, playbook and report open from one link",
+   "change": "Tell the story to a head teacher in two minutes.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second case with a different attack, and a better rule",
+   "change": "Someone gives you a log you have never seen. Talk while you think.",
+   "read": [
+    9
+   ],
+   "ideas": "A shop's till, a clinic's booking page, a church's giving page, or a family's shared computer. Always your own copy, never the real one."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The night at the school",
+  "brief": "At 02:14 somebody signed in to the school portal as the bursar. The bursar was asleep. This case shows how it was seen, stopped and explained.",
+  "parts": [
+   {
+    "t": "The log",
+    "b": [
+     {
+      "run": [
+       "Look at the same night three ways",
+       [
+        [
+         "All lines",
+         "02:11:03 LOGIN FAIL bursar  203.0.113.9\n02:11:05 LOGIN FAIL bursar  203.0.113.9\n02:11:06 LOGIN OK   guard   192.0.2.14\n02:11:08 LOGIN FAIL bursar  203.0.113.9\n   ... 37 more failures ...\n02:14:20 LOGIN OK   bursar  203.0.113.9\n02:16:41 EXPORT     fees.csv  bursar"
+        ],
+        [
+         "Failures, counted by address",
+         "40  203.0.113.9\n\nEvery failure came from one address."
+        ],
+        [
+         "Only the bursar",
+         "40 failures in 3 minutes 15 seconds\n 1 success\n 1 file downloaded, 2 minutes later"
+        ]
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Which line should have woken somebody up?",
+       [
+        "The first failure",
+        "The success after 40 failures",
+        "The guard signing in at 02:11"
+       ],
+       1,
+       "One failure is a typing mistake. Forty failures and then a success means that somebody guessed the password."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The rule",
+    "b": [
+     {
+      "code": "if failures from one address >= 5 within 60 seconds:\n    raise alert\n\nif a success follows those failures:\n    raise it to HIGH and call someone"
+     },
+     {
+      "try": [
+       "You set the limit to 2 failures. What happens?",
+       [
+        "We catch more attackers",
+        "Every tired teacher raises an alert, and soon nobody reads them",
+        "Nothing changes"
+       ],
+       1,
+       "An alarm that rings all day is switched off by the people it should protect. Five in a minute is hard to do by accident."
+      ]
+     },
+     {
+      "why": "With this rule the first alert comes at the fifth failure, about ten seconds after the attack begins."
+     }
+    ]
+   },
+   {
+    "t": "The first 30 minutes",
+    "b": [
+     {
+      "table": [
+       [
+        "Time",
+        "What we did"
+       ],
+       [
+        "07:40",
+        "The bursar reports a strange email from the portal"
+       ],
+       [
+        "07:46",
+        "Bursar's account locked, and all its sessions ended"
+       ],
+       [
+        "07:52",
+        "Address 203.0.113.9 blocked"
+       ],
+       [
+        "08:01",
+        "Log copied to a safe place before anything else is changed"
+       ],
+       [
+        "08:10",
+        "Head teacher told, by phone"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "What comes first?",
+       [
+        "Find out who did it",
+        "Lock the account",
+        "Delete the log, because it contains private data"
+       ],
+       1,
+       "Stop the harm, then keep the proof, then ask questions. If the log is deleted, nobody will ever know what was taken."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The names of the attacks",
+    "b": [
+     {
+      "table": [
+       [
+        "What we saw",
+        "Its name in ATT&CK"
+       ],
+       [
+        "40 guesses",
+        "T1110, Brute Force"
+       ],
+       [
+        "Signing in with a real account",
+        "T1078, Valid Accounts"
+       ]
+      ]
+     },
+     {
+      "p": "ATT&CK is a public list that gives each trick a number, so that two teams in two countries mean the same thing."
+     }
+    ]
+   },
+   {
+    "t": "The report",
+    "b": [
+     {
+      "page": "<h3>What happened on Tuesday night</h3><p>Someone guessed the bursar's password and downloaded the list of fees. It has the names of 212 parents and what they owe. It has no bank details.</p><p><b>We noticed after 5 hours and 26 minutes.</b> That is too long.</p><p><b>What we did:</b> closed the account, kept the evidence, and told the parents the same day.</p><p><b>What must change:</b> a second step at login for all staff, and an alert that calls a person.</p>"
+     },
+     {
+      "why": "There is no address and no code on this page. Those are in the appendix, for people who need them."
+     }
+    ]
+   },
+   {
+    "t": "The repairs",
+    "b": [
+     {
+      "table": [
+       [
+        "Repair",
+        "Who",
+        "By"
+       ],
+       [
+        "Second step at login for all staff",
+        "IT",
+        "Friday"
+       ],
+       [
+        "Account pauses for 15 minutes after 5 failures",
+        "Developer",
+        "Friday"
+       ],
+       [
+        "Alert goes to a phone",
+        "IT",
+        "Next week"
+       ],
+       [
+        "Fee list shows only what each person needs",
+        "Developer",
+        "This month"
+       ]
+      ]
+     },
+     {
+      "p": "The bursar was not blamed. The password was a child's name, and the system had allowed it."
+     },
+     {
+      "try": [
+       "Which repair would have stopped this attack, even with the password known?",
+       [
+        "A longer password",
+        "The second step at login",
+        "A new firewall"
+       ],
+       1,
+       "The attacker had the password and did not have the bursar's phone."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

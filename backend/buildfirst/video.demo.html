@@ -1,0 +1,20 @@
+  <style>.nb svg{aspect-ratio:9/12;max-width:330px;margin:0 auto}.nb g[data-s]{display:none}.nb g.on{display:block}.nb .tl{display:flex;gap:2px;height:16px;margin-top:.8rem}.nb .tl i{background:var(--line);border-radius:3px}.nb .tl i.on{background:var(--accent)}</style>
+  <section class="k-demo nb" aria-label="The Night Baker, two cuts">
+  <svg viewBox="0 0 300 400" role="img" aria-label="Drawn scenes from the reel"><rect width="300" height="400" fill="#101a33"/>
+  <g data-s="street"><circle cx="230" cy="70" r="24" fill="#F3E9C6"/><path d="M0 250h70v-70h60v40h70v-90h60v120h40v150H0z" fill="#1d2b52"/><path d="M85 200h14v18H85zM215 150h14v18h-14z" fill="#FFC65C"/></g>
+  <g data-s="arrive"><path d="M90 110h120v220H90z" fill="#5b3a22"/><path d="M104 124h92v206h-92z" fill="#FFC65C"/><circle cx="150" cy="190" r="22" fill="#6b3f24"/><path d="M116 330v-78q34-46 68 0v78z" fill="#fff"/></g>
+  <g data-s="mix"><path d="M0 260h300v140H0z" fill="#7a5233"/><ellipse cx="150" cy="250" rx="86" ry="40" fill="#F4E3C1"/><path d="M60 130l64 96M240 130l-64 96" stroke="#6b3f24" stroke-width="26" stroke-linecap="round"/></g>
+  <g data-s="oven"><rect x="40" y="120" width="220" height="180" rx="16" fill="#3a3f4c"/><rect x="60" y="146" width="180" height="120" rx="8" fill="#FF8A1F"/><path d="M80 252q22-46 44 0zM130 252q22-46 44 0zM180 252q22-46 44 0z" fill="#8a4b16"/></g>
+  <g data-s="bread"><path d="M0 0h300v400H0z" fill="#F0B45B"/><path d="M20 270h260v14H20z" fill="#7a5233"/><path d="M34 270q34-80 68 0zM116 270q34-80 68 0zM198 270q34-80 68 0z" fill="#A65E1E"/></g>
+  <g data-s="smile"><path d="M0 0h300v400H0z" fill="#F7C978"/><circle cx="150" cy="190" r="74" fill="#6b3f24"/><path d="M84 160q66-90 132 0z" fill="#fff"/><path d="M116 206q34 40 68 0" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="124" cy="180" r="6"/><circle cx="176" cy="180" r="6"/></g>
+  <rect id="nbR" y="300" width="300" height="52" fill="#000" opacity=".6"/><text id="nbC" x="150" y="333" text-anchor="middle" font-family="DM Sans,Arial" font-weight="500" font-size="18" fill="#fff"></text></svg>
+  <div class="tl" id="nbT" aria-hidden="true"></div><div class="bar" id="nbB"></div><p id="nbP" role="status">Both cuts play five times faster than real life.</p>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},t,G=document.querySelectorAll(".nb g[data-s]"),
+  C={"Play the rough cut":[["street",18,""],["arrive",22,""],["mix",26,""],["oven",12,""],["bread",10,""],["smile",6,""]],"Play the final cut":[["oven",5,"You were asleep."],["street",2,"2 AM."],["arrive",1,""],["mix",4,"Someone was not."],["bread",5,"This is your breakfast."],["smile",3,"Good morning."]]};
+  function show(s){G.forEach(function(g){g.classList.toggle("on",g.dataset.s===s[0])});$("nbC").textContent=s[2];$("nbR").style.display=s[2]?"":"none"}
+  function play(n){clearTimeout(t);var L=C[n],i=0;$("nbT").textContent="";L.forEach(function(s){var e=document.createElement("i");e.style.flex=s[1];$("nbT").appendChild(e)});
+  (function next(){if(i===L.length){$("nbP").textContent=n.indexOf("rough")>0?"94 seconds, and the oven came after more than a minute.":"20 seconds. The light came first, and every shot moves the story.";return}show(L[i]);$("nbT").children[i].className="on";$("nbP").textContent="Shot "+(i+1)+" of 6, "+L[i][1]+(L[i][1]===1?" second":" seconds");t=setTimeout(next,L[i++][1]*200)})()}
+  Object.keys(C).forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=function(){[].forEach.call($("nbB").children,function(x){x.setAttribute("aria-pressed",x===b)});play(n)};$("nbB").appendChild(b)});show(C["Play the final cut"][0])})();
+  </script>

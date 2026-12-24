@@ -1,0 +1,380 @@
+{
+ "course": "Cloud Architect",
+ "slug": "cloud-architect",
+ "thing": "finished cloud design",
+ "weeks": 10,
+ "lead": "You start with the end. A made-up online shop must stay open when a whole data centre goes dark, and it must not cost too much. Open the finished design, switch things off, and see who still gets served. Then draw a map of its parts, and design your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished cloud design",
+ "need": "A phone is enough for modules 0 to 3. A laptop helps after that. Set a spending alarm before you open any cloud account, and delete what you build.",
+ "tourIntro": "This is the kind of design you will make. The shop and the prices are made up for practice. Real prices change, so always check the calculator.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Send one customer through the design. Name every stop.",
+  "Switch off Zone A, then the main database. What did the customer notice?",
+  "Which part can the internet reach? Which part can it never reach?",
+  "Look at the bill. What would you change first?",
+  "Draw your parts map on paper: door, servers, data, files, keys, spare zone, bill, code. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You broke the finished design in three ways, and drew a map of its parts",
+   "change": "Which single part has no spare?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your safe start in an hour",
+   "done": "A cloud account with a second step at login, a spending alarm, and a daily user that is not the owner",
+   "change": "Explain why the owner account stays locked away.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The words",
+   "done": "You can explain region, zone and shared responsibility with an example from a market",
+   "change": "Choose a region for customers in Lagos. Give two reasons.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The computers",
+   "done": "Three jobs are matched with a machine, a container or a function, each with a reason",
+   "change": "The busiest day brings ten times more people. Does your choice survive?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The network",
+   "done": "A drawing with three rooms, and arrows that show who may talk to whom",
+   "change": "A stranger wants to reach the database. Show where they are stopped.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The first drawing",
+   "done": "Computers and network fit on one page that a non-technical person can follow",
+   "change": "Remove one box. Is it still safe?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The data",
+   "done": "Pictures, orders and sessions each have the right kind of home",
+   "change": "Orders must never be lost. What did you add?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The keys",
+   "done": "One function can do its one job and nothing else, and you proved it",
+   "change": "Ask it to delete something.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The bad day",
+   "done": "Every part has a spare or a plan, and you tested one of them",
+   "change": "Find the part you forgot.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The design that survives",
+   "done": "Drawing, data, keys and spares agree, and each choice has a reason",
+   "change": "Cut the cost by a third. What do you lose?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The bill",
+   "done": "A monthly estimate with today's real prices, and three ways to lower it",
+   "change": "The shop doubles in size. Does the bill double?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The design as code",
+   "done": "One small part is built from a file, checked, and then destroyed",
+   "change": "Change one line. Read the plan before you say yes.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The architecture pack",
+   "done": "Drawing, reasons, risks, bill and one real working piece open from one link",
+   "change": "Defend the most expensive box.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second design with a very different need",
+   "change": "A friend plays a tough client. Answer without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "A radio station that streams, a school with exams twice a year, a clinic with private records, or a small blog that must cost almost nothing."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "A shop that stays open",
+  "brief": "The shop sells clothes across the country. Last December one server failed at 8 PM and nobody could buy for five hours. This design is the answer to that evening.",
+  "parts": [
+   {
+    "t": "Switch things off",
+    "b": [
+     {
+      "run": [
+       "What does a customer see?",
+       [
+        [
+         "A normal day",
+         "Customer -> Load balancer -> Server in Zone A -> Database A\n\nPage opens. Order saved."
+        ],
+        [
+         "Server A stops",
+         "Customer -> Load balancer -> Server in Zone B -> Database A\n\nThe balancer noticed after 30 seconds.\nA few people had to press the button again."
+        ],
+        [
+         "All of Zone A goes dark",
+         "Customer -> Load balancer -> Server in Zone B -> Database B\n\nThe spare database took over in about 1 minute.\nFor that minute people could look, and could not buy."
+        ],
+        [
+         "The whole region goes dark",
+         "Customer -> a simple page kept somewhere else:\n\"We will be back. Your orders are safe.\"\n\nBackups in a second region. We need about 4 hours."
+        ]
+       ]
+      ]
+     },
+     {
+      "why": "The last one is a choice. A full second region would double the bill, and the owner decided that four hours once in many years is acceptable."
+     }
+    ]
+   },
+   {
+    "t": "The network",
+    "b": [
+     {
+      "table": [
+       [
+        "Room",
+        "What is inside",
+        "Who may enter"
+       ],
+       [
+        "Public",
+        "Load balancer",
+        "Everyone, port 443 only"
+       ],
+       [
+        "Private",
+        "Servers",
+        "The load balancer"
+       ],
+       [
+        "Data",
+        "Databases",
+        "The servers"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A developer cannot reach the database from home, and asks you to open it to the internet for one hour.",
+       [
+        "Open it, one hour is short",
+        "Give them a private road in with their own login",
+        "Send them a copy of the data"
+       ],
+       1,
+       "Robots scan the whole internet all day, and an hour is enough for them. A private road leaves the door closed."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The choices",
+    "b": [
+     {
+      "table": [
+       [
+        "Need",
+        "Choice",
+        "Why"
+       ],
+       [
+        "Shop pages, busy all day",
+        "Containers",
+        "Steady work, easy to add more"
+       ],
+       [
+        "Making small pictures",
+        "A function",
+        "It works for seconds, then costs nothing"
+       ],
+       [
+        "Orders",
+        "SQL database",
+        "Money needs exact records"
+       ],
+       [
+        "Sessions",
+        "Key-value store",
+        "Fast, and safe to lose"
+       ],
+       [
+        "Pictures",
+        "Object storage",
+        "Cheap, and it never fills up"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The keys",
+    "b": [
+     {
+      "code": "{\n  \"Effect\": \"Allow\",\n  \"Action\": \"s3:PutObject\",\n  \"Resource\": \"arn:aws:s3:::shop-pictures/*\"\n}"
+     },
+     {
+      "p": "The picture function may put pictures in one place. It cannot list, read or delete anything."
+     },
+     {
+      "try": [
+       "A policy with a star for everything would be quicker.",
+       [
+        "Use the star, and fix it later",
+        "Write only what the job needs",
+        "Give it the owner's key"
+       ],
+       1,
+       "If somebody steals this key, they can add pictures. With a star they could delete the shop."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The bill",
+    "b": [
+     {
+      "table": [
+       [
+        "Part",
+        "A month, practice prices"
+       ],
+       [
+        "Two servers",
+        "₦120,000"
+       ],
+       [
+        "Database and its spare",
+        "₦150,000"
+       ],
+       [
+        "Load balancer",
+        "₦35,000"
+       ],
+       [
+        "Pictures and delivery",
+        "₦25,000"
+       ],
+       [
+        "Logs and alarms",
+        "₦20,000"
+       ],
+       [
+        "Test copy of the shop",
+        "₦90,000"
+       ],
+       [
+        "<b>Total</b>",
+        "<b>₦440,000</b>"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Where do you save first?",
+       [
+        "Remove the spare database",
+        "Turn off the test copy at night and at weekends",
+        "Remove the logs"
+       ],
+       1,
+       "The test copy is used about 50 hours of the 168 in a week. Turning it off saves about ₦63,000 a month, and no customer notices."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The design as code",
+    "b": [
+     {
+      "code": "resource \"aws_s3_bucket\" \"pictures\" {\n  bucket = \"shop-pictures\"\n  tags   = { project = \"shop\", owner = \"team-web\" }\n}"
+     },
+     {
+      "why": "Nobody has to remember what was clicked. The file shows the design, and the history shows who changed it and why."
+     }
+    ]
+   }
+  ]
+ }
+}

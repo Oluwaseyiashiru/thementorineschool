@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The job board, both sides: the finished project · The Mentorine School</title>
+<meta name="description" content="The job board, both sides: the finished practice project for JavaScript Developer.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>The job board, both sides</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">On the left hand is a page. On the right hand is a server. They only know each other through short messages, and here you can read them.</p>
+  <style>.jb form,.jb .it{display:flex;flex-wrap:wrap;gap:.5rem}.jb label{flex:1 1 140px;font-size:.85rem;color:var(--ink-soft)}.jb input,.jb select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:400 1rem 'DM Sans',sans-serif;padding:0 .8rem}.jb .it{justify-content:space-between;align-items:center;border-top:1px solid var(--line-soft);padding:.6rem 0;color:var(--ink)}.jb .it small{display:block;color:var(--ink-soft)}.jb #jbL{margin-top:.9rem}.jb form button{align-self:end}</style>
+  <section class="k-demo jb" aria-label="Practice job board">
+  <form id="jbF" novalidate><label>Job title<input id="jbN" maxlength="40"></label><label>Salary a month, ₦<input id="jbS" inputmode="numeric" maxlength="9"></label><label>Type<select id="jbK"><option>Remote</option><option>Office</option></select></label><button>Post job</button></form>
+  <p id="jbE" role="alert" style="min-height:1.5em"></p>
+  <div class="bar" id="jbB"></div><div id="jbL" aria-live="polite"></div>
+  <p style="font-size:.85rem">Messages between the page and the server</p><pre class="k-code" id="jbM" tabindex="0"></pre>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},id=3,now="All",J=[{id:1,title:"Shop website helper",salary:180000,type:"Remote"},{id:2,title:"Junior web developer",salary:250000,type:"Office"},{id:3,title:"Email page builder",salary:150000,type:"Remote"}],log=[];
+  function el(t,o,to){var e=document.createElement(t);for(var k in o)k==="on"?e.onclick=o[k]:e[k]=o[k];to.appendChild(e);return e}
+  function say(a,b){log.unshift("→ "+a+"\n← "+b);log=log.slice(0,3);$("jbM").textContent=log.join("\n\n")}
+  function draw(){var L=J.filter(function(j){return now==="All"||j.type===now});$("jbL").textContent="";if(!L.length)el("p",{textContent:"No jobs here yet. Post the first one?"},$("jbL"));L.forEach(function(j){var r=el("div",{className:"it"},$("jbL")),d=el("div",{textContent:j.title},r);el("small",{textContent:"₦"+j.salary.toLocaleString("en-NG")+" · "+j.type},d);el("button",{type:"button",textContent:"Delete",ariaLabel:"Delete "+j.title,on:function(){J=J.filter(function(x){return x!==j});say("DELETE /api/jobs/"+j.id,"204 No Content");draw()}},r)});return L.length}
+  ["All","Remote","Office"].forEach(function(t){el("button",{type:"button",textContent:t,on:function(){now=t;[].forEach.call($("jbB").children,function(b){b.setAttribute("aria-pressed",b.textContent===t)});var n=draw();say("GET /api/jobs"+(t==="All"?"":"?type="+t),"200 OK, "+n+(n===1?" job":" jobs"))}},$("jbB"))});$("jbB").firstChild.click();
+  $("jbF").onsubmit=function(e){e.preventDefault();var t=$("jbN").value.trim(),raw=$("jbS").value.replace(/[,\s₦]/g,""),s=+raw,bad=!t?"The job needs a title.":!(s>0)?"The salary must be more than zero.":"",m="POST /api/jobs "+JSON.stringify({title:t,salary:isNaN(s)?raw:s,type:$("jbK").value});$("jbE").textContent=bad;if(bad){say(m,"400 Bad Request: "+bad);return}J.unshift({id:++id,title:t,salary:s,type:$("jbK").value});say(m,"201 Created, id "+id);$("jbN").value=$("jbS").value="";if(now!=="All"&&now!==$("jbK").value){now="All";[].forEach.call($("jbB").children,function(b,i){b.setAttribute("aria-pressed",!i)})}draw()}})();
+  </script>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. The messages</a></li><li><a class="bf-chip" href="#p2">2. The page</a></li><li><a class="bf-chip" href="#p3">3. The server</a></li><li><a class="bf-chip" href="#p4">4. The database</a></li><li><a class="bf-chip" href="#p5">5. When things go wrong</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 5</div><h3>The messages</h3><table class="k-t"><thead><tr><th scope="col">Message</th><th scope="col">Meaning</th><th scope="col">Good answer</th></tr></thead><tbody><tr><td data-l="Message">GET</td><td data-l="Meaning">Give me</td><td data-l="Good answer">200, and the data</td></tr><tr><td data-l="Message">POST</td><td data-l="Meaning">Make a new one</td><td data-l="Good answer">201, and the new thing</td></tr><tr><td data-l="Message">PUT</td><td data-l="Meaning">Change this one</td><td data-l="Good answer">200, and the changed thing</td></tr><tr><td data-l="Message">DELETE</td><td data-l="Meaning">Remove this one</td><td data-l="Good answer">204, and nothing else</td></tr></tbody></table><details><summary>Why it works</summary><p>Four words cover almost everything an app does. Once you know them, you can guess the messages of an app you have never seen.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 5</div><h3>The page</h3><pre class="k-code" tabindex="0">const res = await fetch(&quot;/api/jobs&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify(job)
+});
+if (!res.ok) return showMessage((await res.json()).error);
+jobs.push(await res.json());
+draw();</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>Why does the page wait for the answer before it shows the new job?</h4><div><button type="button" aria-pressed="false">To look slower</button><button type="button" aria-pressed="false">Because the server may refuse it, and gives the job its number</button><button type="button" aria-pressed="false">It does not matter</button></div><p role="status" data-say="If the page showed it first and the server said no, people would see a job that does not exist."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 5</div><h3>The server</h3><pre class="k-code" tabindex="0">app.post(&quot;/api/jobs&quot;, (req, res) =&gt; {
+  const { title, salary } = req.body;
+  if (!title?.trim()) return res.status(400).json({ error: &quot;The job needs a title.&quot; });
+  if (!(salary &gt; 0)) return res.status(400).json({ error: &quot;The salary must be more than zero.&quot; });
+  res.status(201).json(db.addJob(title.trim(), salary));
+});</pre><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The page already checks the salary. Why check it again here?</h4><div><button type="button" aria-pressed="false">It is a habit</button><button type="button" aria-pressed="false">Because anyone can send a message without using the page</button><button type="button" aria-pressed="false">To slow down robots</button></div><p role="status" data-say="The check in the page helps honest people. The check on the server protects the data."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 5</div><h3>The database</h3><pre class="k-code" tabindex="0">INSERT INTO jobs (title, salary, type) VALUES (?, ?, ?);</pre><p>The question marks keep the visitor's words separate from the command. Whatever someone types is stored as text and never obeyed.</p></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 5</div><h3>When things go wrong</h3><table class="k-t"><thead><tr><th scope="col">What happened</th><th scope="col">What the person reads</th></tr></thead><tbody><tr><td data-l="What happened">The server is asleep</td><td data-l="What the person reads">We cannot reach the jobs right now. Try again.</td></tr><tr><td data-l="What happened">Nothing matches</td><td data-l="What the person reads">No jobs here yet. Clear the filter?</td></tr><tr><td data-l="What happened">A field is wrong</td><td data-l="What the person reads">The salary must be more than zero.</td></tr></tbody></table><details><summary>Why it works</summary><p>Each message says what happened, and what to do next. Nobody has to read the word ‘undefined’.</p></details></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"javascript-developer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

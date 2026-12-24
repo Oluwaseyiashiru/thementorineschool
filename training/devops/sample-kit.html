@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twelve minutes: the finished project · The Mentorine School</title>
+<meta name="description" content="Twelve minutes: the finished practice project for DevOps Engineer.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>Twelve minutes</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">A made-up food app used to go live on Friday nights, by hand, with prayers. This line does it many times a week, in the daytime, and nobody holds their breath.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Push a change</a></li><li><a class="bf-chip" href="#p2">2. The box</a></li><li><a class="bf-chip" href="#p3">3. The secrets</a></li><li><a class="bf-chip" href="#p4">4. The dashboard</a></li><li><a class="bf-chip" href="#p5">5. The bad night</a></li><li><a class="bf-chip" href="#p6">6. After the bad night</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>Push a change</h3><div class="k-run"><h4>Choose a change</h4><div><button type="button" aria-pressed="false" data-out="review      1 person said yes
+tests       46 passed
+scan        no known holes
+box         shipit:v42 built
+1 server    errors 0.1%   ok
+all servers errors 0.1%   ok
+
+Live in 12 minutes.">A good change</button><button type="button" aria-pressed="false" data-out="review      1 person said yes
+tests       45 passed, 1 FAILED
+            total should be 5000, was 50000
+
+Stopped after 3 minutes. No customer saw it.">A broken change</button><button type="button" aria-pressed="false" data-out="review      1 person said yes
+tests       46 passed
+scan        no known holes
+box         shipit:v44 built
+1 server    errors 6.8%   TOO HIGH
+
+Went back to v43 by itself.
+A few people saw an error for 2 minutes.">A sneaky change</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div><details><summary>Why it works</summary><p>No single check catches everything. The sneaky change only failed with real people, so real people got it on one server first.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The box</h3><pre class="k-code" tabindex="0">FROM node:22-slim
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+USER node
+CMD [&quot;node&quot;, &quot;server.js&quot;]</pre><p>The list of packages is copied before the code. When only the code changes, the slow step is skipped.</p><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>It works on your laptop, and not on the server.</h4><div><button type="button" aria-pressed="false">Send your laptop to the office</button><button type="button" aria-pressed="false">Run the same box in both places</button><button type="button" aria-pressed="false">Install things on the server until it works</button></div><p role="status" data-say="The box carries everything the app needs. If it works in one place, there is far less left to be different in the other."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The secrets</h3><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>You find the database password in the code, saved last month.</h4><div><button type="button" aria-pressed="false">Delete the line and say nothing</button><button type="button" aria-pressed="false">Change the password first, then move it to a safe place, then remove the line</button><button type="button" aria-pressed="false">Make the repository private</button></div><p role="status" data-say="The old version stays in the history, so the password has to be treated as known. Changing it is the only real repair."></p></div></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The dashboard</h3><table class="k-t"><thead><tr><th scope="col">We watch</th><th scope="col">Normal</th><th scope="col">We ring someone when</th></tr></thead><tbody><tr><td data-l="We watch">Errors</td><td data-l="Normal">0.1%</td><td data-l="We ring someone when">More than 2% for 5 minutes</td></tr><tr><td data-l="We watch">Slow pages</td><td data-l="Normal">300 ms</td><td data-l="We ring someone when">More than 1 second for 10 minutes</td></tr><tr><td data-l="We watch">Orders each minute</td><td data-l="Normal">20 to 60</td><td data-l="We ring someone when">0 for 5 minutes in the daytime</td></tr></tbody></table><p><b>Our promise:</b> the app works 99.5% of the time. In 30 days that leaves 3 hours and 36 minutes for things to go wrong.</p><details><summary>Why it works</summary><p>Nobody is called because a processor is busy. We ring only when a customer can feel it.</p></details></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The bad night</h3><ol><li>Say ‘I have it’ in the group.</li><li>Look at the dashboard. When did it start?</li><li>Did something go live just before? Go back to the version before it.</li><li>Check that the errors are gone.</li><li>Tell people, in one plain sentence.</li><li>Look for the reason tomorrow, with everyone awake.</li></ol><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>The app is down. You are almost sure you can repair the code in ten minutes.</h4><div><button type="button" aria-pressed="false">Repair it now</button><button type="button" aria-pressed="false">Go back to the last good version, then repair it calmly</button><button type="button" aria-pressed="false">Restart everything</button></div><p role="status" data-say="Going back takes two minutes and has been practised. ‘Ten minutes’ at 2 AM can become two hours."></p></div></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>After the bad night</h3><p>We write down what happened, what helped and what we will change. We never write who did it.</p><table class="k-t"><thead><tr><th scope="col">We found</th><th scope="col">We changed</th></tr></thead><tbody><tr><td data-l="We found">The test data had only small orders</td><td data-l="We changed">Added one order with 200 items</td></tr><tr><td data-l="We found">The alert went to a person on holiday</td><td data-l="We changed">The list is checked each Monday</td></tr></tbody></table></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"devops-engineer",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+  <section class="k-demo" aria-label="Kettle Lane logo switcher">
+  <svg id="kl" viewBox="0 0 800 400" role="img" aria-label="The Kettle Lane logo: one line that becomes a kettle, its steam and a winding road">
+    <rect id="klB" width="800" height="400"/>
+    <g id="klG" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <path id="klK" d="M110 262h150c26 0 34-22 30-46-6-36-34-58-72-58s-66 22-72 58c-3 20 0 34 6 46M150 200l-34-26M174 158c4-40 84-40 88 0"/>
+      <path id="klS" d="M104 152c-16-14 10-26-4-42"/>
+      <path id="klL" d="M260 262c70 0 60 44 130 44s70-30 140-30 80 24 200 18"/>
+    </g>
+    <text id="klT" x="350" y="226" font-family="Fraunces,Georgia,serif" font-size="76" font-weight="500">Kettle Lane</text>
+  </svg>
+  <div class="bar" id="klBtn"></div><p id="klP" role="status"></p>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},V=[["On paper","#F6EFE2","#1F4D3A","#C4562E","The full logo. Clay appears once, on the steam."],["At night","#15201B","#F6EFE2","#E9855F","On dark, Milk takes over from Leaf, and Clay gets a little lighter so it can be seen."],["One colour","#FFFFFF","#111111","#111111","For stamps, receipts and boxes. Nothing depends on colour."],["Tiny","#F6EFE2","#1F4D3A","#C4562E","Too small for words, so the symbol stands alone and the lane is dropped."]];
+  V.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.textContent=v[0];b.onclick=function(){[].forEach.call($("klBtn").children,function(x){x.setAttribute("aria-pressed",x===b)});
+  $("klB").setAttribute("fill",v[1]);$("klG").setAttribute("stroke",v[2]);$("klS").setAttribute("stroke",v[3]);$("klT").setAttribute("fill",v[2]);var t=i===3;$("klT").style.display=$("klL").style.display=t?"none":"";$("klG").setAttribute("transform",t?"translate(355 160) scale(.24)":"");$("klG").setAttribute("stroke-width",t?22:13);$("klP").textContent=v[4]};$("klBtn").appendChild(b);if(!i)b.click()})})();
+  </script>

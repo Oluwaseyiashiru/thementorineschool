@@ -1,0 +1,330 @@
+{
+ "course": "Mobile App Developer",
+ "slug": "mobile-developer",
+ "thing": "finished campus market app",
+ "weeks": 12,
+ "lead": "You start with the end. On this made-up campus market you can look, save, add to a cart and sell something, even when the internet leaves you. Open the finished app, switch on airplane mode, and see what a good app does. Then draw a map of its screens, and build your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished app",
+ "need": "You need a laptop, and any phone with the free Expo Go app. A phone alone is enough for module 0.",
+ "tourIntro": "This is the kind of app you will build. The sellers and their things are made up. This copy runs in your browser, and yours will run as a real app.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Buy something. How many taps did it take?",
+  "Switch on airplane mode and pull the list again. What does the app say?",
+  "Try to sell something without a price. Where does the message appear?",
+  "Go to another tab and come back. Is your cart still there?",
+  "Draw your screen map on paper: shop, item, sell, cart, profile, login. Join them with arrows, and mark what comes from the internet."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the finished app and drew a map of its screens",
+   "change": "Find something that would annoy your friend. Improve it on paper.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first app in an hour",
+   "done": "Your name is on your own phone, inside an app that you wrote",
+   "change": "Change a colour, and watch the phone while you save.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The brain",
+   "done": "A small program checks an airtime purchase and says yes or no with a reason",
+   "change": "Ask for more than there is.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The pieces",
+   "done": "Five seller cards come from one piece of code and a list",
+   "change": "Add a sixth without copying anything.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The memory of a screen",
+   "done": "A notes app adds, ticks and filters, and a counter is always right",
+   "change": "Press the button with an empty box.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The first real app",
+   "done": "Pieces, screens and style work together on a small phone and a big one",
+   "change": "Use it with one thumb, standing up.",
+   "read": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The way around",
+   "done": "Tabs, a list and an item page, and the back button does what you expect",
+   "change": "Go to the third screen and back without getting lost.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The phone itself",
+   "done": "Notes survive a restart, and one of them has a photo",
+   "change": "Say no when it asks for the camera. Does the app still work?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The internet",
+   "done": "The list comes from a server, and loading, empty and failed each have a screen",
+   "change": "Turn on airplane mode.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The working market",
+   "done": "People can look, open, save and add to a cart, with real data",
+   "change": "Someone uses it for the first time. Stay silent.",
+   "read": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "t": "The account",
+   "done": "Register, sign in, and stay signed in, and only sellers can sell",
+   "change": "Close the app completely. Open it. Who are you?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "t": "The selling",
+   "done": "A form with a photo puts a new item in the shop",
+   "change": "Lose the internet in the middle of an upload.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The app on a phone",
+   "done": "A friend installs your app from a link and buys something in practice mode",
+   "change": "Watch the first minute. Repair one thing.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second app with the same parts, for people you know",
+   "change": "Add one small feature while a friend waits.",
+   "read": [
+    9
+   ],
+   "ideas": "Church events, a gym diary, a bus timetable, or homework for your younger brother's class."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Campus market",
+  "brief": "Students sell books, fans and shoes to each other. Most of them are on slow internet, on small phones, between two classes. Every screen here was made for that moment.",
+  "parts": [
+   {
+    "t": "The screens",
+    "b": [
+     {
+      "table": [
+       [
+        "Screen",
+        "The one thing it is for"
+       ],
+       [
+        "Shop",
+        "Find something in ten seconds"
+       ],
+       [
+        "Item",
+        "Decide"
+       ],
+       [
+        "Sell",
+        "Put something up in under a minute"
+       ],
+       [
+        "Cart",
+        "Check and pay"
+       ],
+       [
+        "Profile",
+        "My items, and sign out"
+       ]
+      ]
+     },
+     {
+      "why": "Each screen has one job. When a screen has two, people stop to think, and many of them leave."
+     }
+    ]
+   },
+   {
+    "t": "The four moods of a list",
+    "b": [
+     {
+      "table": [
+       [
+        "Mood",
+        "What people see"
+       ],
+       [
+        "Loading",
+        "Grey shapes where the items will be"
+       ],
+       [
+        "Here it is",
+        "The items"
+       ],
+       [
+        "Empty",
+        "‘Nothing here yet. Sell the first one?’"
+       ],
+       [
+        "Failed",
+        "‘No internet. These are the items from 10 minutes ago.’"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The internet is gone and the list was loaded ten minutes ago.",
+       [
+        "Show an error",
+        "Show the old list, and say that it is old",
+        "Show a spinning circle until it returns"
+       ],
+       1,
+       "An old list is still useful. The note keeps it honest, because something may have been sold since."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The code of one card",
+    "b": [
+     {
+      "code": "function ItemCard({ item, onAdd }) {\n  return (\n    <View style={styles.card}>\n      <Text style={styles.name}>{item.name}</Text>\n      <Text>₦{item.price.toLocaleString()}</Text>\n      <Pressable onPress={() => onAdd(item)} style={styles.button}>\n        <Text>Add to cart</Text>\n      </Pressable>\n    </View>\n  );\n}"
+     },
+     {
+      "p": "One card, used for every item. When the button changes, it changes everywhere."
+     }
+    ]
+   },
+   {
+    "t": "The questions an app asks",
+    "b": [
+     {
+      "try": [
+       "When should the app ask to use the camera?",
+       [
+        "When it opens for the first time",
+        "When the person taps ‘Add a photo’",
+        "Never"
+       ],
+       1,
+       "At that moment the reason is obvious. When an app asks at the start, people do not know why, and many say no for ever."
+      ]
+     },
+     {
+      "p": "If the answer is no, the seller can still post without a photo."
+     }
+    ]
+   },
+   {
+    "t": "The account",
+    "b": [
+     {
+      "p": "The phone keeps a key after you sign in. It is stored in the phone's own safe, and never beside the ordinary settings."
+     },
+     {
+      "try": [
+       "Where do you check that only the seller can change a price?",
+       [
+        "In the app, by hiding the button",
+        "On the server",
+        "In both places, and the server has the last word"
+       ],
+       2,
+       "Hiding the button is polite. The server is what stops a person who sends the message without your app."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "On a real phone",
+    "b": [
+     {
+      "ul": [
+       "Buttons are at least 44 points tall.",
+       "Text grows when the phone's text size is set to large.",
+       "The whole app works with one hand.",
+       "It opens in under two seconds on a cheap phone."
+      ]
+     },
+     {
+      "p": "Three students tried it. Two of them looked for ‘Sell’ at the top. It moved to the middle of the bottom bar that same day."
+     }
+    ]
+   }
+  ]
+ }
+}

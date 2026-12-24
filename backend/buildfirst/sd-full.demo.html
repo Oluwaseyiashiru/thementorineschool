@@ -1,0 +1,15 @@
+  <style>.ml .it{border-top:1px solid var(--line-soft);padding:.8rem 0;color:var(--ink)}.ml .rw{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}.ml small{display:block;color:var(--ink-soft)}.ml .pb{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden;margin-top:.7rem}.ml .pb i{display:block;height:100%;background:var(--accent);transition:width .35s}@media(prefers-reduced-motion:reduce){.ml .pb i{transition:none}}</style>
+  <section class="k-demo ml" aria-label="MentorLink practice platform">
+  <h2 style="font-size:1.4rem;margin-bottom:.8rem">Welcome back, Ruth</h2><div id="mlL"></div>
+  <p style="font-size:.85rem">What happens behind the page</p><pre class="k-code" id="mlM" role="status" tabindex="0">Join a course and watch this window.</pre>
+  </section>
+  <script>
+  (function(){var $=function(i){return document.getElementById(i)},C=[["First steps in Python","Beginner",4],["Pages with React","Intermediate",6],["Work with data","Beginner",5]],E={};
+  function el(g,o,to){var e=document.createElement(g);for(var k in o)k==="on"?e.onclick=o[k]:e[k]=o[k];to.appendChild(e);return e}
+  function say(a,b,c){$("mlM").textContent="page      "+a+"\nserver    "+b+"\ndatabase  "+c}
+  function draw(focus){$("mlL").textContent="";C.forEach(function(c,i){var d=el("div",{className:"it"},$("mlL")),r=el("div",{className:"rw"},d),w=el("div",{textContent:c[0]},r),n=E[i],x=n!==undefined;el("small",{textContent:x?n+" of "+c[2]+" lessons"+(n===c[2]?". Finished!":""):c[1]+", "+c[2]+" lessons"},w);var b=el("div",{className:"rw"},r);
+  if(!x||n<c[2])el("button",{type:"button",id:"ml"+i,textContent:x?"Finish lesson "+(n+1):"Join",ariaLabel:(x?"Finish lesson "+(n+1)+" of ":"Join ")+c[0],on:function(){if(!x){E[i]=0;say("POST /api/enrolments { course: "+(i+1)+" }","201 Created","+1 row in enrolments, 0 lessons done")}else{E[i]=n+1;say("PUT /api/courses/"+(i+1)+"/progress","200 OK { done: "+(n+1)+", of: "+c[2]+" }","completed_lessons: "+n+" → "+(n+1))}draw(i)}},b);
+  if(x)el("button",{type:"button",textContent:"Join again",ariaLabel:"Join "+c[0]+" again",on:function(){say("POST /api/enrolments { course: "+(i+1)+" }","409 Conflict: you are already in this course","nothing changed. The pair (user, course) must be unique")}},b);
+  if(x){var p=el("div",{className:"pb"},d);el("i",{},p).style.width=n/c[2]*100+"%"}});if(focus!==undefined&&$("ml"+focus))$("ml"+focus).focus({preventScroll:true})}
+  draw()})();
+  </script>

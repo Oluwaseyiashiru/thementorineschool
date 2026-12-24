@@ -1,0 +1,404 @@
+{
+ "course": "Graphic Designer",
+ "slug": "graphic-designer",
+ "thing": "finished campaign kit",
+ "weeks": 12,
+ "lead": "You start with the end. Corner Grill, a made-up food spot, needs people on a quiet Tuesday. Open the finished kit and repair its poster with four taps, so you can see what good design does. Then draw a map of its parts, and make each one yourself.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished kit",
+ "need": "A phone is enough for modules 0 and 1. A laptop helps from there. Figma, Canva, Inkscape and GIMP all have free versions.",
+ "tourIntro": "This is the kind of kit you will build. The food spot and its people are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Look at the messy poster for three seconds, then look away. What do you remember?",
+  "Tap the four repairs one at a time. Which one helped the most?",
+  "Find the same orange, the same font and the same spacing in three different places.",
+  "Read the print checklist. Which line would have cost the most money to forget?",
+  "Draw your parts map on paper: brief, colour, type, layout, logo, templates, print, rules. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You repaired the poster, and drew a map of the kit's parts",
+   "change": "Undo one repair. Explain what the eye does now.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first poster in an hour",
+   "done": "One sentence, one picture and one instruction fill a page, and a friend understands it in three seconds",
+   "change": "Remove a third of the words.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The eye",
+   "done": "You can point to contrast, alignment, repetition and closeness in five designs from your street",
+   "change": "Break one on purpose, then repair it.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The colour",
+   "done": "Two palettes with a reason for each colour, checked for contrast",
+   "change": "Turn the design grey. Can you still read it?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The type",
+   "done": "Two fonts and five sizes, shown together on one sheet",
+   "change": "Make a design that uses only letters.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "One strong page",
+   "done": "A poster uses your colours, your type and one clear order",
+   "change": "Make a calm version and a lively version of the same poster.",
+   "read": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "t": "The layout",
+   "done": "A grid holds the poster, and the eye goes where you planned",
+   "change": "Turn it into a wide banner without squeezing it.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The tools",
+   "done": "One icon drawn with the pen tool, one photo cleaned, and one template that a beginner can use",
+   "change": "Explain when you need a vector and when you need a photo.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The logo",
+   "done": "A simple mark in colour, in one colour, and on dark",
+   "change": "Print it as small as a coin. Repair what disappears.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The small brand",
+   "done": "Logo, colours, type and poster clearly belong together",
+   "change": "Put them beside a competitor's. What is only yours?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The templates",
+   "done": "Four templates for posts, and someone else can change the words without breaking them",
+   "change": "Type a dish with a very long name. Does the template survive?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The print file",
+   "done": "A flyer ready for the printer, with bleed, the right colours and sharp pictures",
+   "change": "Send it to a print shop and ask what they would change.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The campaign kit",
+   "done": "Brief, brand, poster, templates and print file open from one link",
+   "change": "Show it to an owner in two minutes. Start with the problem.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second kit for a brand with the opposite mood",
+   "change": "Take one instruction from a friend and change the design on the spot.",
+   "read": [
+    9
+   ],
+   "ideas": "A calm clinic, a football viewing centre, a children's library, or a gospel concert."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Corner Grill, Tuesdays",
+  "brief": "Corner Grill is full on Friday and empty on Tuesday. The owner wanted ‘a fine flyer’. This kit gives people a reason to come, and it looks the same everywhere they see it.",
+  "parts": [
+   {
+    "t": "The brief",
+    "b": [
+     {
+      "table": [
+       [
+        "Question",
+        "Answer"
+       ],
+       [
+        "What is the problem?",
+        "Tuesday brings 15 people. Friday brings 90"
+       ],
+       [
+        "Who can fix it?",
+        "Office workers within ten minutes' walk"
+       ],
+       [
+        "What do we offer?",
+        "Two plates for ₦5,000, Tuesdays from 5 PM"
+       ],
+       [
+        "What should they do?",
+        "Come with a friend"
+       ]
+      ]
+     },
+     {
+      "why": "‘A fine flyer’ is a wish. ‘15 people on Tuesday’ is a problem, and a design can be measured against it."
+     }
+    ]
+   },
+   {
+    "t": "The poster",
+    "b": [
+     {
+      "ol": [
+       "Two plates. ₦5,000.",
+       "The picture of the food",
+       "Tuesdays from 5 PM",
+       "Where it is"
+      ]
+     },
+     {
+      "p": "The eye meets them in that order, because each one is clearly smaller than the last."
+     },
+     {
+      "try": [
+       "The owner wants the phone number, the full menu and the history of the shop on the poster.",
+       [
+        "Add everything, smaller",
+        "Ask: ‘What should someone remember while they walk past?’",
+        "Say no"
+       ],
+       1,
+       "A walker gives the poster three seconds. The menu fits better on the table, where people have time."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The colour and the type",
+    "b": [
+     {
+      "table": [
+       [
+        "Piece",
+        "Choice",
+        "Why"
+       ],
+       [
+        "Ember, #D9481C",
+        "One big area",
+        "It looks like heat"
+       ],
+       [
+        "Char, #221B17",
+        "Text",
+        "Softer than black"
+       ],
+       [
+        "Bone, #FFF4E6",
+        "Background",
+        "It lets the food glow"
+       ],
+       [
+        "Headline font",
+        "Heavy and wide",
+        "It can be read across a road"
+       ],
+       [
+        "Text font",
+        "Plain",
+        "Nobody notices it, and that is its job"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The logo",
+    "b": [
+     {
+      "p": "A corner, and a flame inside it. It works in one colour on a paper bag."
+     },
+     {
+      "try": [
+       "You love a drawing with eleven tiny flames. At the size of a coin it turns into a smudge.",
+       [
+        "Keep it, because it looks good on your screen",
+        "Reduce it to one flame",
+        "Use it only on large signs"
+       ],
+       1,
+       "Most people will see it on a phone or a bag. One flame is also easier to remember than eleven."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The templates",
+    "b": [
+     {
+      "table": [
+       [
+        "Template",
+        "Size",
+        "What can change"
+       ],
+       [
+        "This Tuesday",
+        "1080 × 1350",
+        "Photo and price"
+       ],
+       [
+        "A dish",
+        "1080 × 1080",
+        "Photo and name"
+       ],
+       [
+        "Someone said",
+        "1080 × 1080",
+        "One sentence, with permission"
+       ],
+       [
+        "Story",
+        "1080 × 1920",
+        "Photo and time"
+       ]
+      ]
+     },
+     {
+      "why": "The shop's own staff use these. The logo, the colours and the margins are locked, so a busy evening cannot break the brand."
+     }
+    ]
+   },
+   {
+    "t": "The print file",
+    "b": [
+     {
+      "ul": [
+       "3 mm of bleed on every side",
+       "CMYK colours, checked on a printed sample",
+       "Photos at 300 dots per inch at their final size",
+       "Text at least 5 mm from the edge",
+       "Fonts turned into outlines",
+       "One person who did not make it has read every word"
+      ]
+     },
+     {
+      "try": [
+       "The printer says the photo is 72 dots per inch at this size.",
+       [
+        "Print it anyway",
+        "Type 300 into the settings",
+        "Find the original photo from the camera"
+       ],
+       2,
+       "Changing the number does not add any detail. The original file has it."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Did it work?",
+    "b": [
+     {
+      "table": [
+       [
+        "Tuesday",
+        "People"
+       ],
+       [
+        "Before",
+        "15"
+       ],
+       [
+        "Week 1",
+        "24"
+       ],
+       [
+        "Week 2",
+        "31"
+       ],
+       [
+        "Week 4",
+        "45"
+       ]
+      ]
+     },
+     {
+      "p": "The poster by the bus stop brought the most. We asked people at the counter, because that costs nothing."
+     },
+     {
+      "why": "In four weeks 15 became 45. That sentence is worth more in a portfolio than ten beautiful pictures."
+     }
+    ]
+   }
+  ]
+ }
+}

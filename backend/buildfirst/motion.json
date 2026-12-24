@@ -1,0 +1,397 @@
+{
+ "course": "Motion Designer",
+ "slug": "motion-designer",
+ "thing": "finished motion package",
+ "weeks": 10,
+ "lead": "You start with the end. Bright Path is a made-up study app, and its logo comes alive in two seconds. Open the finished package, play the same logo three ways, and feel the difference that timing makes. Then draw a map of its parts, and make your own.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished motion package",
+ "need": "A phone is enough for modules 0 and 1. A laptop is needed after that. DaVinci Resolve, Blender and Canva have free versions.",
+ "tourIntro": "This is the kind of package you will build. The app and the brand are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Play the logo the Flat way, then the Alive way. The path is the same. What changed?",
+  "Play it in slow motion. When does each piece start?",
+  "Read the storyboard and time it with your phone. Is 30 seconds long or short?",
+  "Watch any advert with the sound off. Did you still understand it?",
+  "Draw your parts map on paper: brand, easing, logo, words, storyboard, sound, exports. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You played the finished logo three ways, and drew a map of the package",
+   "change": "Say what ‘ease out’ means, using a bus that stops.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first movement in an hour",
+   "done": "One circle crosses the screen and arrives like something with weight",
+   "change": "Make it feel heavy. Then make it feel light.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The still frame",
+   "done": "Three frames that would look good even if nothing moved",
+   "change": "Remove one element from each.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The ball",
+   "done": "A bouncing ball falls, squashes, stretches and loses energy",
+   "change": "Turn it into a football, then a stone.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The timeline",
+   "done": "A fade, a slide and a pop, two or three seconds each, all with easing",
+   "change": "Take four frames off each one. Is it better?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A small set of moves",
+   "done": "Your brand has a way of arriving and a way of leaving, and you use it every time",
+   "change": "Describe the brand's movement in three words.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The logo",
+   "done": "A logo comes alive in two or three seconds and then holds still",
+   "change": "Make a one-second version for the end of a video.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The words",
+   "done": "One sentence moves with a rhythm, and one word gets the attention",
+   "change": "Read it with the sound off.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The storyboard",
+   "done": "30 seconds are drawn scene by scene, with words, movement and time",
+   "change": "Cut it to 15 seconds. What has to stay?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The rough film",
+   "done": "Boards, logo and words play in the right order with rough timing",
+   "change": "Show it to someone once. Ask what the film was about.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The sound",
+   "done": "Music, three sound effects and clean levels, with movement on the beat",
+   "change": "Take the music away. Do the effects still tell the story?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The social set",
+   "done": "One tall film that works without sound, and one loop with no visible join",
+   "change": "Make the first three seconds stronger.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The motion package",
+   "done": "Logo, film, loop and a 30-second reel open from one link",
+   "change": "A client has ten seconds. What plays first?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second package for a brand that moves in the opposite way",
+   "change": "Take the timing apart, frame by frame, for a friend.",
+   "read": [
+    9
+   ],
+   "ideas": "A slow and quiet hotel, a loud energy drink, a children's story, or a church event."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Bright Path, in motion",
+  "brief": "Bright Path helps students study for ten minutes a day. This package gives the brand a way to move: it rises, it settles, and then it waits for you.",
+  "parts": [
+   {
+    "t": "The way it moves",
+    "b": [
+     {
+      "table": [
+       [
+        "Rule",
+        "What it means"
+       ],
+       [
+        "We rise",
+        "Things arrive from below, never from the side"
+       ],
+       [
+        "We settle",
+        "A tiny overshoot, then stillness"
+       ],
+       [
+        "We wait",
+        "The last half second is always still"
+       ],
+       [
+        "We are quick",
+        "Arriving takes 12 to 18 frames at 30 frames a second"
+       ]
+      ]
+     },
+     {
+      "why": "These four lines keep ten different videos in one family. A new designer can follow them on the first day."
+     }
+    ]
+   },
+   {
+    "t": "The logo, frame by frame",
+    "b": [
+     {
+      "table": [
+       [
+        "Time",
+        "What happens"
+       ],
+       [
+        "0.0 s",
+        "The hill rises"
+       ],
+       [
+        "0.3 s",
+        "The path draws itself"
+       ],
+       [
+        "0.8 s",
+        "The sun pops up, a little too high, and settles"
+       ],
+       [
+        "1.2 s",
+        "The name fades in"
+       ],
+       [
+        "1.5 to 2.5 s",
+        "Nothing moves"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "All the parts arrive at the same moment, and it feels like a slide show.",
+       [
+        "Add more effects",
+        "Start each part a few frames after the last one",
+        "Make everything slower"
+       ],
+       1,
+       "When the starts are spread out, the eye is led from one part to the next. This is called staggering."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The words",
+    "b": [
+     {
+      "p": "‘Ten minutes. <b>Every</b> day.’"
+     },
+     {
+      "p": "‘Ten minutes’ arrives on the first beat. ‘Every’ lands on the third, bigger and in orange. ‘day’ follows quietly."
+     },
+     {
+      "try": [
+       "A sentence of 14 words has to be on screen. For how long?",
+       [
+        "1 second",
+        "As long as it takes to read it aloud, and a little more",
+        "10 seconds"
+       ],
+       1,
+       "You already know the words, so it always feels long to you. Read it aloud with a timer."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The storyboard",
+    "b": [
+     {
+      "table": [
+       [
+        "Time",
+        "Picture",
+        "Words"
+       ],
+       [
+        "0 to 3",
+        "A phone lights up in a dark room. 11 PM",
+        "You said you would study"
+       ],
+       [
+        "3 to 9",
+        "A mountain of books grows until it fills the screen",
+        "It feels like too much"
+       ],
+       [
+        "9 to 14",
+        "The mountain shrinks to a small hill. The path appears",
+        "So take ten minutes"
+       ],
+       [
+        "14 to 24",
+        "Three quick screens: choose, study, done",
+        "One topic. One question. Done."
+       ],
+       [
+        "24 to 30",
+        "The logo. Then stillness",
+        "Bright Path. Start tonight."
+       ]
+      ]
+     },
+     {
+      "why": "The problem comes in the first three seconds, and the logo waits until the end. People care about their own problem before they care about a brand."
+     }
+    ]
+   },
+   {
+    "t": "The sound",
+    "b": [
+     {
+      "table": [
+       [
+        "Moment",
+        "Sound"
+       ],
+       [
+        "Phone lights up",
+        "A soft click"
+       ],
+       [
+        "Mountain grows",
+        "A low sound that rises"
+       ],
+       [
+        "Mountain shrinks",
+        "Silence for half a second"
+       ],
+       [
+        "Sun pops up",
+        "One warm note"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The music hides the voice.",
+       [
+        "Make the voice louder until it cracks",
+        "Lower the music while someone speaks",
+        "Remove the voice"
+       ],
+       1,
+       "This is called ducking. The music steps back for the voice and returns when it stops."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The files",
+    "b": [
+     {
+      "table": [
+       [
+        "For",
+        "Shape",
+        "Notes"
+       ],
+       [
+        "Reels and TikTok",
+        "1080 × 1920",
+        "Words stay out of the bottom 400 pixels"
+       ],
+       [
+        "YouTube",
+        "1920 × 1080",
+        "The full 30 seconds"
+       ],
+       [
+        "App loading screen",
+        "Square loop",
+        "No sound, and the last frame meets the first"
+       ]
+      ]
+     },
+     {
+      "p": "For people who switch off movement on their phone, the logo is simply there, complete and still."
+     }
+    ]
+   }
+  ]
+ }
+}

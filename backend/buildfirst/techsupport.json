@@ -1,0 +1,360 @@
+{
+ "course": "Technical Support Specialist",
+ "slug": "technical-support",
+ "thing": "finished tech support toolkit",
+ "weeks": 8,
+ "lead": "You start with the end. A customer of Shelfwise, a made-up stock app, cannot upload pictures, and shouting has started. Open the finished toolkit, run the checks yourself, and find the cause before the page tells you. Then draw a map of its parts, and make each one.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished toolkit",
+ "need": "A phone is enough for modules 0 to 3. A laptop with Chrome helps when you reach the tools.",
+ "tourIntro": "This is the kind of toolkit you will build. The app, the customers and the fault are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Read only the customer's message. What would you ask first?",
+  "Run the four checks. After which one did you know?",
+  "Compare the message to the customer with the report to the engineers. What is in one and not in the other?",
+  "Follow the help article on your own phone. Did you ever feel lost?",
+  "Draw your parts map on paper: message, questions, checks, cause, reply, report, article. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You solved the picture problem, and drew a map of the parts",
+   "change": "Change one fact in the story. What would the cause be now?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first repair in an hour",
+   "done": "You helped a real person with a small phone or computer problem, and wrote down each step",
+   "change": "Do it again without touching their device.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The role",
+   "done": "You can say in three sentences what this job is, and why kindness and method need each other",
+   "change": "Say it to someone who thinks it is ‘just answering calls’.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "How the app works",
+   "done": "One drawing shows the phone, the internet, the server and the data, and where things break",
+   "change": "Explain ‘cache’ using a kitchen.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The method",
+   "done": "A page with your order of questions and checks, used on two problems",
+   "change": "The customer says ‘nothing works’. Write your first two questions.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The first solved ticket",
+   "done": "One problem goes from message to cause, with every step written down",
+   "change": "Which check could you have skipped?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The words",
+   "done": "Three fix guides that your aunt could follow, and one message about a known fault",
+   "change": "Remove every technical word from one of them.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The kinds of problems",
+   "done": "A table of the five common families, with likely causes and first checks",
+   "change": "Put ten real complaints into the right family.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The tools",
+   "done": "You can open a browser's console and network page, and find one failed request",
+   "change": "Say what 401, 404 and 500 mean, using a hotel.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "A day on the desk",
+   "done": "You answer eight practice tickets in two hours, sorted by what hurts most",
+   "change": "Two urgent tickets arrive together. Who waits, and what do you tell them?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The handover to engineers",
+   "done": "A fault report that an engineer can repeat in five minutes",
+   "change": "Hide the title. Is it still clear?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The help article",
+   "done": "One article answers one question, and a stranger follows it without help",
+   "change": "Find three ways people would search for it.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The tech support toolkit",
+   "done": "Method, guides, table, report and article open from one link",
+   "change": "A manager reads for two minutes. What do they see first?",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second toolkit for an app you use every day",
+   "change": "Take a call from a friend who acts angry, without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "A school portal, a banking app, a church live stream, or the printer at a cyber cafe. Never ask anyone for a password or a PIN."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The picture problem",
+  "brief": "Shelfwise helps shops keep track of what they sell. On Wednesday morning a customer wrote in capital letters. This toolkit follows that message to the end.",
+  "parts": [
+   {
+    "t": "The message",
+    "b": [
+     {
+      "chat": [
+       [
+        "Mrs Hart",
+        "YOUR APP IS BROKEN. I cannot add pictures and my sale starts at NOON",
+        false
+       ],
+       [
+        "You",
+        "Mrs Hart, your sale starts at noon, so we will sort the pictures first. What do you see on the screen when you add one? A screenshot is perfect.",
+        true
+       ],
+       [
+        "Mrs Hart",
+        "It just says ‘Upload failed’. My son's phone works!!",
+        false
+       ],
+       [
+        "You",
+        "That helps a lot. Which phone is yours, and which is your son's?",
+        true
+       ]
+      ]
+     },
+     {
+      "why": "The first line repeats what she needs and when. Now she knows that somebody has read it. The questions come one at a time."
+     }
+    ]
+   },
+   {
+    "t": "The checks",
+    "b": [
+     {
+      "p": "Change one thing at a time, and write down what happens."
+     },
+     {
+      "run": [
+       "Run the checks",
+       [
+        [
+         "Her pictures, her phone",
+         "Upload failed\nfile: IMG_2041.HEIC\nsize: 2.1 MB"
+        ],
+        [
+         "Her pictures, son's phone",
+         "Upload failed\nfile: IMG_2041.HEIC\nsize: 2.1 MB"
+        ],
+        [
+         "Son's pictures, her phone",
+         "Uploaded\nfile: photo_88.jpg\nsize: 3.4 MB"
+        ],
+        [
+         "Yesterday's picture, her phone",
+         "Uploaded on Monday, before the update\nfile: IMG_1990.HEIC\nsize: 2.0 MB"
+        ]
+       ]
+      ]
+     },
+     {
+      "try": [
+       "What is the cause?",
+       [
+        "Her phone is too old",
+        "Her pictures are too big",
+        "The app stopped accepting HEIC pictures after the update"
+       ],
+       2,
+       "The fault follows the picture and not the phone. The one that works is bigger, so size is not the reason. An HEIC picture worked on Monday, and the update came on Tuesday."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The reply",
+    "b": [
+     {
+      "p": "‘Mrs Hart, I found it. Your phone saves pictures in a newer format, and our update on Tuesday stopped reading it. That is our fault, and our engineers have it now."
+     },
+     {
+      "p": "To be ready by noon: open Settings, Camera, Formats, and choose <b>Most Compatible</b>. New pictures will work straight away. Send me the old ones here and I will change them for you. I will write again at 11:30.’"
+     },
+     {
+      "try": [
+       "The engineers have no date for the repair. What do you tell the customer?",
+       [
+        "‘It will be ready tomorrow’",
+        "‘I do not have a date yet. I will write to you on Thursday at 10, even if nothing has changed’",
+        "Nothing, until there is news"
+       ],
+       1,
+       "A promise you cannot keep is worse than no date. A time for the next message is a promise you can keep."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The fault report",
+    "b": [
+     {
+      "table": [
+       [
+        "Field",
+        "What we wrote"
+       ],
+       [
+        "Title",
+        "HEIC pictures fail to upload since Tuesday's update"
+       ],
+       [
+        "Steps",
+        "1. Open any item. 2. Tap Add picture. 3. Choose a .HEIC file"
+       ],
+       [
+        "Expected",
+        "The picture appears"
+       ],
+       [
+        "What happens",
+        "‘Upload failed’. The server answers 415"
+       ],
+       [
+        "Who",
+        "9 customers since Tuesday. All use HEIC"
+       ],
+       [
+        "Until it is fixed",
+        "Set the camera to Most Compatible"
+       ]
+      ]
+     },
+     {
+      "why": "An engineer can repeat it in one minute. 415 means the server does not accept this kind of file, and that points straight to the cause."
+     }
+    ]
+   },
+   {
+    "t": "The kinds of problems",
+    "b": [
+     {
+      "table": [
+       [
+        "Family",
+        "First check"
+       ],
+       [
+        "I cannot get in",
+        "Right email? Is Caps Lock on? Does it work in a private window?"
+       ],
+       [
+        "It is slow",
+        "One person or everyone? Another network?"
+       ],
+       [
+        "It shows an error",
+        "The exact words, and the time"
+       ],
+       [
+        "My data is wrong",
+        "Who changed it last? Never guess"
+       ],
+       [
+        "It does not talk to my other app",
+        "Has a key or a password changed?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The help article",
+    "b": [
+     {
+      "page": "<h3>My picture will not upload</h3><p>If you see <b>Upload failed</b>, your phone may be saving pictures in a new format called HEIC.</p><ol><li>Open <b>Settings</b>.</li><li>Tap <b>Camera</b>, then <b>Formats</b>.</li><li>Choose <b>Most Compatible</b>. A tick appears beside it.</li><li>Take the picture again and add it.</li></ol><p>Still not working? Send us a screenshot and we will take it from there.</p>"
+     },
+     {
+      "why": "The title is what people type, not what engineers call it. Each step is one action, and step 3 says what they will see."
+     }
+    ]
+   }
+  ]
+ }
+}

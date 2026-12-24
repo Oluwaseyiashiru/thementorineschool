@@ -1,0 +1,444 @@
+{
+ "course": "Time Management",
+ "slug": "time-management",
+ "thing": "finished productivity system",
+ "weeks": 4,
+ "lead": "You start with the end. Grace has a job, a family, and a course to finish, and for months there was no time left. Open Grace's finished system, find the hours that were hiding, and draw a map of its parts. Then build a system for your own life, one page at a time.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open Grace's system",
+ "need": "A phone or a notebook is enough for this whole path. No paid app is needed.",
+ "tourIntro": "This is the kind of system you will have by the end. Grace is made up for practice, and the numbers are Grace's own.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Add up Grace's week before you read the answer. Where did the hours go?",
+  "Read the five things on Tuesday's list. Which one would you do first?",
+  "Read the two ‘if, then’ plans. Which one would help you tonight?",
+  "Find one thing Grace said no to.",
+  "Draw your parts map on paper: hours, goals, lists, week, focus, habits, rest. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You read Grace's system and drew a map of its parts",
+   "change": "Find one thing in it that would not work for you, and say why.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first honest day",
+   "done": "You wrote down what you did today, hour by hour, without judging it",
+   "change": "Circle one hour you want back.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Where the hours go",
+   "done": "Your week adds up to 168 hours, and you know your three biggest leaks",
+   "change": "Check your phone's screen time. Were you right?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "What matters",
+   "done": "Two goals for 90 days, and your tasks sorted by important and urgent",
+   "change": "Cross out one thing that belongs to someone else.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "One place for everything",
+   "done": "Every task in your head is now on a list, and each one starts with a verb",
+   "change": "Turn ‘visa’ into the next small action.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A clear head",
+   "done": "Hours, goals and lists agree, and nothing important is only in your memory",
+   "change": "Someone gives you a new task. Where does it go?",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The week",
+   "done": "Next week has three big things in the calendar, and some empty space",
+   "change": "Something goes wrong on Tuesday. Move two blocks.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The focus",
+   "done": "Five days of 25-minute sessions, counted, with your phone in another room",
+   "change": "Do one at your worst hour. What was different?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The thing you avoid",
+   "done": "You did 25 minutes on the task you have been avoiding longest",
+   "change": "Say what you were afraid of. Did it happen?",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "A real week",
+   "done": "You lived one week on your plan, and wrote down what broke",
+   "change": "Repair one thing only.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The routines",
+   "done": "A short morning, a shutdown and a weekly review, followed for seven days",
+   "change": "Make each one half as long.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The rest",
+   "done": "Your working hours are written down, and somebody else knows them",
+   "change": "Say no to something small, kindly.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "My productivity system",
+   "done": "Two or three pages hold the whole system, and your scores are compared with day one",
+   "change": "Which page have you not opened? Remove it.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild for someone else",
+   "done": "You helped one person set up a system that fits their life",
+   "change": "Explain yours in two minutes, without notes.",
+   "read": [
+    9
+   ],
+   "ideas": "A parent with small children, a student before exams, someone who sells at the market, or your own next season of life."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4,
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9,
+   10
+  ],
+  [
+   11,
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "Grace's system",
+  "brief": "Grace works from nine to five, leads a choir, has two children, and wanted to finish a course. ‘There is no time’ was true for months. Then Grace counted.",
+  "parts": [
+   {
+    "t": "Where the hours go",
+    "b": [
+     {
+      "table": [
+       [
+        "In one week",
+        "Before",
+        "After"
+       ],
+       [
+        "Sleep",
+        "56",
+        "56"
+       ],
+       [
+        "Work",
+        "40",
+        "40"
+       ],
+       [
+        "Food and home",
+        "21",
+        "21"
+       ],
+       [
+        "Family and church",
+        "14",
+        "14"
+       ],
+       [
+        "Travel",
+        "10",
+        "10"
+       ],
+       [
+        "Phone",
+        "21",
+        "14"
+       ],
+       [
+        "Study",
+        "0",
+        "8"
+       ],
+       [
+        "Free",
+        "6",
+        "5"
+       ],
+       [
+        "<b>Total</b>",
+        "<b>168</b>",
+        "<b>168</b>"
+       ]
+      ]
+     },
+     {
+      "p": "Grace did not sleep less. One hour a day moved from the phone, and most of it became study."
+     },
+     {
+      "why": "Everyone gets 168. Once the week adds up, ‘I have no time’ becomes ‘I have not chosen yet’."
+     }
+    ]
+   },
+   {
+    "t": "What matters",
+    "b": [
+     {
+      "p": "<b>In 90 days:</b> finish the course, and walk three times a week."
+     },
+     {
+      "table": [
+       [
+        "",
+        "Urgent",
+        "Can wait"
+       ],
+       [
+        "Important",
+        "Child's school form, today",
+        "Study, health"
+       ],
+       [
+        "Less important",
+        "Most calls",
+        "Scrolling, some meetings"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "It is Tuesday, 6 PM. There is one free hour. What does Grace do?",
+       [
+        "Clear 30 small messages",
+        "Study, as planned",
+        "Tidy the kitchen first, then see"
+       ],
+       1,
+       "Study is important and never urgent, so it always loses unless it has its own time. The messages will still be there."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The lists",
+    "b": [
+     {
+      "table": [
+       [
+        "List",
+        "What is on it"
+       ],
+       [
+        "Inbox",
+        "Anything new, for one day at most"
+       ],
+       [
+        "Next",
+        "Things I can do now. Each starts with a verb"
+       ],
+       [
+        "Waiting",
+        "What I asked for, from whom, and when"
+       ],
+       [
+        "Someday",
+        "Learn to swim"
+       ]
+      ]
+     },
+     {
+      "p": "‘Passport’ sat on the list for five months. ‘Take two passport photos on Saturday’ was done in one day."
+     },
+     {
+      "why": "A noun is a worry. A verb is something you can do."
+     }
+    ]
+   },
+   {
+    "t": "The week",
+    "b": [
+     {
+      "table": [
+       [
+        "Day",
+        "Big thing"
+       ],
+       [
+        "Monday",
+        "Study, 8 to 9 PM"
+       ],
+       [
+        "Tuesday",
+        "Study, 6 to 7 PM. Choir list"
+       ],
+       [
+        "Wednesday",
+        "Nothing. On purpose"
+       ],
+       [
+        "Thursday",
+        "Study, 8 to 10 PM"
+       ],
+       [
+        "Friday",
+        "Weekly review, 15 minutes at lunch"
+       ],
+       [
+        "Saturday",
+        "Study, 6 to 10 AM, while the house sleeps"
+       ],
+       [
+        "Sunday",
+        "Church. Family. No list"
+       ]
+      ]
+     },
+     {
+      "why": "Wednesday is empty because something always goes wrong. When it does, there is somewhere to put it."
+     }
+    ]
+   },
+   {
+    "t": "The focus",
+    "b": [
+     {
+      "ol": [
+       "Phone in the kitchen.",
+       "One page open.",
+       "Timer on 25 minutes.",
+       "Stand up for five."
+      ]
+     },
+     {
+      "try": [
+       "Ten minutes in, Grace remembers an unpaid bill.",
+       [
+        "Pay it quickly",
+        "Write ‘pay light bill’ on paper, and go back",
+        "Stop, because the focus is gone"
+       ],
+       1,
+       "The paper keeps it safe. The bill takes three minutes, and coming back from it can take much longer."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The plans for bad days",
+    "b": [
+     {
+      "ul": [
+       "If I am too tired to study, then I do ten minutes and stop.",
+       "If I pick up my phone in bed, then I put it in the kitchen and say good night to it."
+      ]
+     },
+     {
+      "try": [
+       "Grace missed three days. What now?",
+       [
+        "Start again next month, properly",
+        "Study for four hours tonight to catch up",
+        "Do ten minutes today"
+       ],
+       2,
+       "Missing a day is normal. Ten minutes brings the habit back without asking for a perfect day."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The rest",
+    "b": [
+     {
+      "p": "Work messages stop at 6 PM. The team knows, and so do the children."
+     },
+     {
+      "p": "<b>Grace said no to:</b> planning the office party. ‘I cannot take this on this month. I can share last year's list.’"
+     }
+    ]
+   },
+   {
+    "t": "Before and after",
+    "b": [
+     {
+      "table": [
+       [
+        "Question, out of 10",
+        "Day 1",
+        "Day 30"
+       ],
+       [
+        "I know what to do next",
+        "3",
+        "8"
+       ],
+       [
+        "I finish what I plan",
+        "4",
+        "7"
+       ],
+       [
+        "I rest without guilt",
+        "2",
+        "6"
+       ]
+      ]
+     },
+     {
+      "why": "None of them is a 10. Grace still has bad weeks, and now there is a way back."
+     }
+    ]
+   }
+  ]
+ }
+}

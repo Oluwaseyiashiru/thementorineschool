@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A shop that stays open: the finished project · The Mentorine School</title>
+<meta name="description" content="A shop that stays open: the finished practice project for Cloud Architect.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+<style>
+.k-part{max-width:820px;margin:0 0 1rem;padding:1.3rem 1.3rem 1rem;scroll-margin-top:1rem}.k-part>*+*{margin-top:.8rem!important}.k-part h4{font:500 1rem 'DM Sans',sans-serif;color:var(--ink)}
+.k-part ul,.k-part ol{padding-left:1.2rem;color:var(--ink-soft);line-height:1.6;font-size:.95rem}.k-part li+li{margin-top:.3rem}.k-part b{color:var(--ink);font-weight:500}
+.k-t{width:100%;border-collapse:collapse;font-size:.93rem}.k-t th{font-weight:500;font-size:.82rem;color:var(--ink-soft)}.k-t th,.k-t td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink);line-height:1.5}
+@media(max-width:640px){.k-t thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.k-t tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--line-soft)}.k-t td{display:block;border:0;padding:.15rem 0}.k-t td::before{content:attr(data-l);display:block;font-size:.78rem;color:var(--ink-soft)}.k-t td:first-child{font-weight:500}.k-t td:first-child::before{display:none}}
+.k-chat{display:grid;gap:.6rem}.bf .k-chat p{background:var(--paper-2);color:var(--ink);border-radius:14px 14px 14px 4px;padding:.7rem 1rem;max-width:88%;justify-self:start;font-size:.95rem}.bf .k-chat p.me{background:var(--bf-green-wash);border-radius:14px 14px 4px 14px;justify-self:end}.k-chat b{display:block;font-size:.78rem;color:var(--ink-soft)!important}
+.k-page{border:1px solid var(--line);border-radius:12px;padding:1.2rem;background:var(--paper)}.k-page>*+*{margin-top:.7rem!important}.k-page h3{font-size:1.45rem!important}
+.k-part summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--bf-link);font-weight:500;font-size:.93rem}.k-part summary::before{content:"+";margin-right:.5rem}.k-part details[open] summary::before{content:"\2212"}
+.k-try{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--bf-green-wash);border-radius:12px;padding:1rem}.k-try>div{display:grid;gap:.5rem;margin:.7rem 0 0}.bf .k-try p:not(:empty){margin-top:.7rem;color:var(--ink)}
+.k-try button{min-height:46px;text-align:left;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .95rem/1.4 'DM Sans',sans-serif;cursor:pointer}.k-try button[aria-pressed=true]{border:2px solid var(--ink)}.k-try button.ok{border:2px solid var(--accent);font-weight:500}
+.k-code{margin:0;padding:.9rem 1rem;border-radius:10px;background:#0F1A13;color:#DDF3E4;font:400 .84rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.k-run>div{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.k-run button,.k-demo button{min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 .92rem 'DM Sans',sans-serif;cursor:pointer}.k-run button[aria-pressed=true],.k-demo button[aria-pressed=true]{border:2px solid var(--accent)}
+.k-demo{max-width:820px;margin:0 0 1.6rem;border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card)}.k-demo .bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.bf .k-demo p{margin:.7rem 0 0;color:var(--ink)}.k-demo svg,.k-demo canvas{display:block;width:100%;height:auto;border-radius:10px}
+</style>
+</head>
+<body class="bf">
+<main class="wrap" style="padding-top:1rem;padding-bottom:3rem">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem"><a class="bf-link-arrow" href="buildfirst.html">← Back to Build First</a><button class="theme-btn" aria-label="Toggle theme">◐</button></div>
+  <div class="kicker">The finished project · made up for practice</div>
+  <h1>A shop that stays open</h1>
+  <p style="margin:.8rem 0 1.4rem;max-width:60ch">The shop sells clothes across the country. Last December one server failed at 8 PM and nobody could buy for five hours. This design is the answer to that evening.</p>
+
+  <ul class="bf-jump" aria-label="Parts" style="margin:0 0 1.4rem"><li><a class="bf-chip" href="#p1">1. Switch things off</a></li><li><a class="bf-chip" href="#p2">2. The network</a></li><li><a class="bf-chip" href="#p3">3. The choices</a></li><li><a class="bf-chip" href="#p4">4. The keys</a></li><li><a class="bf-chip" href="#p5">5. The bill</a></li><li><a class="bf-chip" href="#p6">6. The design as code</a></li></ul>
+  <section class="bf-card k-part" id="p1"><div class="bf-step-label">Part 1 of 6</div><h3>Switch things off</h3><div class="k-run"><h4>What does a customer see?</h4><div><button type="button" aria-pressed="false" data-out="Customer -&gt; Load balancer -&gt; Server in Zone A -&gt; Database A
+
+Page opens. Order saved.">A normal day</button><button type="button" aria-pressed="false" data-out="Customer -&gt; Load balancer -&gt; Server in Zone B -&gt; Database A
+
+The balancer noticed after 30 seconds.
+A few people had to press the button again.">Server A stops</button><button type="button" aria-pressed="false" data-out="Customer -&gt; Load balancer -&gt; Server in Zone B -&gt; Database B
+
+The spare database took over in about 1 minute.
+For that minute people could look, and could not buy.">All of Zone A goes dark</button><button type="button" aria-pressed="false" data-out="Customer -&gt; a simple page kept somewhere else:
+&quot;We will be back. Your orders are safe.&quot;
+
+Backups in a second region. We need about 4 hours.">The whole region goes dark</button></div><pre class="k-code" role="status" tabindex="0">Tap a button.</pre></div><details><summary>Why it works</summary><p>The last one is a choice. A full second region would double the bill, and the owner decided that four hours once in many years is acceptable.</p></details></section><section class="bf-card k-part" id="p2"><div class="bf-step-label">Part 2 of 6</div><h3>The network</h3><table class="k-t"><thead><tr><th scope="col">Room</th><th scope="col">What is inside</th><th scope="col">Who may enter</th></tr></thead><tbody><tr><td data-l="Room">Public</td><td data-l="What is inside">Load balancer</td><td data-l="Who may enter">Everyone, port 443 only</td></tr><tr><td data-l="Room">Private</td><td data-l="What is inside">Servers</td><td data-l="Who may enter">The load balancer</td></tr><tr><td data-l="Room">Data</td><td data-l="What is inside">Databases</td><td data-l="Who may enter">The servers</td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>A developer cannot reach the database from home, and asks you to open it to the internet for one hour.</h4><div><button type="button" aria-pressed="false">Open it, one hour is short</button><button type="button" aria-pressed="false">Give them a private road in with their own login</button><button type="button" aria-pressed="false">Send them a copy of the data</button></div><p role="status" data-say="Robots scan the whole internet all day, and an hour is enough for them. A private road leaves the door closed."></p></div></section><section class="bf-card k-part" id="p3"><div class="bf-step-label">Part 3 of 6</div><h3>The choices</h3><table class="k-t"><thead><tr><th scope="col">Need</th><th scope="col">Choice</th><th scope="col">Why</th></tr></thead><tbody><tr><td data-l="Need">Shop pages, busy all day</td><td data-l="Choice">Containers</td><td data-l="Why">Steady work, easy to add more</td></tr><tr><td data-l="Need">Making small pictures</td><td data-l="Choice">A function</td><td data-l="Why">It works for seconds, then costs nothing</td></tr><tr><td data-l="Need">Orders</td><td data-l="Choice">SQL database</td><td data-l="Why">Money needs exact records</td></tr><tr><td data-l="Need">Sessions</td><td data-l="Choice">Key-value store</td><td data-l="Why">Fast, and safe to lose</td></tr><tr><td data-l="Need">Pictures</td><td data-l="Choice">Object storage</td><td data-l="Why">Cheap, and it never fills up</td></tr></tbody></table></section><section class="bf-card k-part" id="p4"><div class="bf-step-label">Part 4 of 6</div><h3>The keys</h3><pre class="k-code" tabindex="0">{
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Action&quot;: &quot;s3:PutObject&quot;,
+  &quot;Resource&quot;: &quot;arn:aws:s3:::shop-pictures/*&quot;
+}</pre><p>The picture function may put pictures in one place. It cannot list, read or delete anything.</p><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>A policy with a star for everything would be quicker.</h4><div><button type="button" aria-pressed="false">Use the star, and fix it later</button><button type="button" aria-pressed="false">Write only what the job needs</button><button type="button" aria-pressed="false">Give it the owner's key</button></div><p role="status" data-say="If somebody steals this key, they can add pictures. With a star they could delete the shop."></p></div></section><section class="bf-card k-part" id="p5"><div class="bf-step-label">Part 5 of 6</div><h3>The bill</h3><table class="k-t"><thead><tr><th scope="col">Part</th><th scope="col">A month, practice prices</th></tr></thead><tbody><tr><td data-l="Part">Two servers</td><td data-l="A month, practice prices">₦120,000</td></tr><tr><td data-l="Part">Database and its spare</td><td data-l="A month, practice prices">₦150,000</td></tr><tr><td data-l="Part">Load balancer</td><td data-l="A month, practice prices">₦35,000</td></tr><tr><td data-l="Part">Pictures and delivery</td><td data-l="A month, practice prices">₦25,000</td></tr><tr><td data-l="Part">Logs and alarms</td><td data-l="A month, practice prices">₦20,000</td></tr><tr><td data-l="Part">Test copy of the shop</td><td data-l="A month, practice prices">₦90,000</td></tr><tr><td data-l="Part"><b>Total</b></td><td data-l="A month, practice prices"><b>₦440,000</b></td></tr></tbody></table><div class="k-try" data-ok="1"><span class="bf-step-label">What would you do?</span><h4>Where do you save first?</h4><div><button type="button" aria-pressed="false">Remove the spare database</button><button type="button" aria-pressed="false">Turn off the test copy at night and at weekends</button><button type="button" aria-pressed="false">Remove the logs</button></div><p role="status" data-say="The test copy is used about 50 hours of the 168 in a week. Turning it off saves about ₦63,000 a month, and no customer notices."></p></div></section><section class="bf-card k-part" id="p6"><div class="bf-step-label">Part 6 of 6</div><h3>The design as code</h3><pre class="k-code" tabindex="0">resource &quot;aws_s3_bucket&quot; &quot;pictures&quot; {
+  bucket = &quot;shop-pictures&quot;
+  tags   = { project = &quot;shop&quot;, owner = &quot;team-web&quot; }
+}</pre><details><summary>Why it works</summary><p>Nobody has to remember what was clicked. The file shows the design, and the history shows who changed it and why.</p></details></section>
+  <p style="margin-top:1.6rem"><a class="btn" href="buildfirst.html#start">Now draw your parts map</a></p>
+</main>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"cloud-architect",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script>
+document.querySelectorAll(".k-try").forEach(function(t){var B=[].slice.call(t.querySelectorAll("button")),ok=+t.dataset.ok,p=t.querySelector("p");
+B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute("aria-pressed",x===b);x.className=j===ok?"ok":""});p.textContent=(i===ok?"Yes. ":"The kit chose the green one. ")+p.dataset.say}})});
+document.querySelectorAll(".k-run").forEach(function(t){var B=t.querySelectorAll("button"),p=t.querySelector("pre");B.forEach(function(b){b.onclick=function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});p.textContent=b.dataset.out}})});
+</script>
+</body>
+</html>

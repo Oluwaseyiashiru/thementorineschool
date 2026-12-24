@@ -1,0 +1,379 @@
+{
+ "course": "Software Development (Full)",
+ "slug": "software-development-full",
+ "thing": "finished learning platform",
+ "weeks": 24,
+ "lead": "You start with the end. MentorLink is the platform you will build: people join, choose a course, finish lessons and see how far they are. Use the finished one, watch what happens behind each tap, and draw a map of its parts. Then build it, one part at a time, in two languages.",
+ "sample": "sample-kit.html",
+ "sampleCta": "Open the finished platform",
+ "need": "A phone is enough for module 0. You need a laptop for the rest. Every tool in this path is free.",
+ "tourIntro": "This is the platform you will build in this course. The courses and people inside are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Join a course and finish two lessons. What changed, and where?",
+  "Watch the small window under the app. Which part spoke, and which part answered?",
+  "Join the same course again. Why is that refused?",
+  "Look at the four tables. Where is your progress kept?",
+  "Draw your parts map on paper: page, style, logic, server, database, login, tests, live address. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You used the finished platform and drew a map of its parts",
+   "change": "Mark the parts that a visitor never sees.",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first program in an hour",
+   "done": "Two languages say hello from your own terminal",
+   "change": "Make one of them ask for your name.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The face",
+   "done": "A page that looks planned on a phone and on a laptop",
+   "change": "Move the menu without touching the HTML.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The logic",
+   "done": "You wrote a program with choices, loops and functions, without copying",
+   "change": "Explain it aloud, line by line, to a chair.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The history",
+   "done": "Your work is on GitHub, and your page is live at a public address",
+   "change": "Break it on purpose. Go back.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "join": 1,
+   "t": "The page that is alive",
+   "done": "A small app keeps your data, reads from the internet, and is live",
+   "change": "Close the browser. Is your work still there?",
+   "read": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "t": "The components",
+   "done": "The same app built in React, and you can say what became easier",
+   "change": "Add a filter in ten minutes.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The second language",
+   "done": "A Python program reads a file and answers three questions about it",
+   "change": "Do one of them in JavaScript too.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The server",
+   "done": "An API that lists, adds, changes and refuses politely",
+   "change": "Send it nonsense.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 2,
+   "t": "The full stack",
+   "done": "Page, server and database work together, and nothing is lost after a restart",
+   "change": "Follow one tap from the screen to the table and back.",
+   "read": [
+    8,
+    9
+   ]
+  },
+  {
+   "t": "The proof",
+   "done": "Tests catch a bug that you put in, and you found another with a debugger",
+   "change": "Write the test before the repair.",
+   "read": [
+    10
+   ]
+  },
+  {
+   "t": "The live system",
+   "done": "Your app is on the internet, and your two languages talk to each other there",
+   "change": "Read the log while a friend uses it.",
+   "read": [
+    11,
+    12
+   ]
+  },
+  {
+   "join": 3,
+   "t": "MentorLink",
+   "done": "The platform is live: join, enrol, learn, see progress, sign out",
+   "change": "Someone you do not know signs up. What confused them?",
+   "read": [
+    13
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second product from an empty folder, and a portfolio that shows both",
+   "change": "A friend plays the interviewer. Explain one hard decision.",
+   "read": [
+    14
+   ],
+   "ideas": "A clinic diary, a church school, a football league, or a small shop. Use the same parts, and none of the old code for the first day."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "MentorLink",
+  "brief": "People join, choose a course and keep going. It is small enough for one person to build in this course, and it has every part that a big product has.",
+  "parts": [
+   {
+    "t": "The parts",
+    "b": [
+     {
+      "table": [
+       [
+        "Part",
+        "Made with",
+        "Where you learn it"
+       ],
+       [
+        "Face",
+        "HTML, CSS, JavaScript or React",
+        "Parts 2, 5 and 6"
+       ],
+       [
+        "Server",
+        "Node.js and Express",
+        "Part 8"
+       ],
+       [
+        "Memory",
+        "SQLite",
+        "Part 9"
+       ],
+       [
+        "Login",
+        "Scrambled passwords and sessions",
+        "Part 13"
+       ],
+       [
+        "Proof",
+        "Tests that run on every push",
+        "Parts 10 and 11"
+       ],
+       [
+        "Live address",
+        "A server on the internet",
+        "Part 11"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The tables",
+    "b": [
+     {
+      "code": "users        id, name, email (unique), password_hash\ncourses      id, title, level, lessons\nenrolments   id, user_id -> users, course_id -> courses,\n             completed_lessons,  UNIQUE (user_id, course_id)"
+     },
+     {
+      "try": [
+       "Someone taps ‘Join’ twice, very fast. What stops two enrolments?",
+       [
+        "The button goes grey",
+        "The database refuses the same person and course twice",
+        "Nothing"
+       ],
+       1,
+       "The grey button helps, and it can be too slow. The rule in the database holds even when two messages arrive at the same moment."
+      ]
+     },
+     {
+      "why": "Progress belongs to a person in a course, so it lives in the table that joins them. It would fit in neither of the others."
+     }
+    ]
+   },
+   {
+    "t": "One tap, all the way",
+    "b": [
+     {
+      "ol": [
+       "You tap ‘Finish lesson’.",
+       "The page sends: finish one lesson in course 2.",
+       "The server asks: who are you, and did you join course 2?",
+       "The database adds one, and never more than the course has.",
+       "The server answers with the new number.",
+       "The page moves the bar."
+      ]
+     },
+     {
+      "try": [
+       "The page could move the bar at once, before the server answers. Is that good?",
+       [
+        "Never",
+        "Yes, if it goes back and says so when the server refuses",
+        "Always, nobody will notice"
+       ],
+       1,
+       "It feels faster, and most of the time the server agrees. What matters is being honest the one time that it does not."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The login",
+    "b": [
+     {
+      "try": [
+       "How do you store a password?",
+       [
+        "As it is, in a safe table",
+        "Scrambled, so that nobody can read it, not even you",
+        "In the browser"
+       ],
+       1,
+       "When the person signs in, you scramble what they typed and compare the two. If the table is stolen, the passwords are not simply lying there."
+      ]
+     },
+     {
+      "p": "When someone gets it wrong, the page says ‘Email or password is not right’. It does not say which one, so nobody can use it to find out who has an account."
+     }
+    ]
+   },
+   {
+    "t": "The proof",
+    "b": [
+     {
+      "table": [
+       [
+        "Test",
+        "Result"
+       ],
+       [
+        "You cannot join twice",
+        "Pass"
+       ],
+       [
+        "Progress never goes above 100%",
+        "Pass"
+       ],
+       [
+        "You cannot see another person's progress",
+        "Pass"
+       ],
+       [
+        "Signed out means signed out",
+        "Pass"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Two languages, one product",
+    "b": [
+     {
+      "p": "The page and the server speak JavaScript. A small Python program reads the enrolments each night and writes one line for the owner:"
+     },
+     {
+      "code": "23 people learned today. 4 have been away for 7 days."
+     },
+     {
+      "why": "They never share code. They share a table and an agreed shape for the data, and that is how big companies join hundreds of programs."
+     }
+    ]
+   }
+  ]
+ }
+}
