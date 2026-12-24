@@ -1,0 +1,76 @@
+"""python3 backend/build_buildfirst.py     Writes the Build First page of every course in backend/buildfirst/<folder>.json
+to training/<folder>/buildfirst.html, and puts a card linking to it on training/<folder>/index.html.
+The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
+import glob, json, os, re
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = f'{R}/training'
+base = open(f'{T}/fullstack/buildfirst.html').read(); head = base[:base.index('<main')]
+ico = lambda n: f'<span class="bf-ico" aria-hidden="true"><svg><use href="#i-{n}"/></svg></span>'
+
+def page(folder, c):
+    M = c['modules']; n = sum('join' not in m for m in M); joins = len(M) - n; name = c['course']
+    # Every module must be in the pace once and in order, and every lesson link must open a real page.
+    assert [i for w in c['pace'] for i in w] == list(range(len(M))) and len(c['pace']) == c['weeks'], folder
+    for p in [f'part{r}.html' for m in M for r in m['read']] + [c['sample']]: assert os.path.exists(f'{T}/{folder}/{p}'), (folder, p)
+    num = 0; mods = []; label = []
+    for i, m in enumerate(M):
+        j = m.get('join'); k = f'Join<b>{j}</b>' if j else num; label.append(f'Join {j}: ' if j else f'Module {num}: '); num += not j
+        read = ''.join(f'<a href="./part{r}.html">Part {r}</a>' for r in m['read'])
+        idea = f'<p class="bf-try"><b>Ideas:</b> {m["ideas"]}</p>' if 'ideas' in m else ''
+        mods.append(f'''        <li class="bf-mod{' join' if j else ''}"><span class="bf-num">{k}</span><div><h3>{m['t']}</h3><p class="done">{m['done']}</p>{idea}<p class="bf-try"><b>Change it:</b> {m['change']}</p><div class="bf-read">Read: {read}</div><label class="bf-tick"><input type="checkbox" data-m="{i}"> I can show, say and change it</label></div></li>''')
+    weeks = ''.join(f'<div class="bf-card bf-week"><div class="wk"><span>Week</span><b>{w}</b></div><ul>' + ''.join(f'<li{" class=j" if "join" in M[i] else ""}>{label[i]}{M[i]["t"]}</li>' for i in ids) + '</ul></div>' for w, ids in enumerate(c['pace'], 1))
+    h = re.sub(r'<title>.*?</title>', f'<title>Build First: {name} · The Mentorine School</title>', head)
+    h = re.sub(r'(<meta name="description" content=")[^"]*', rf'\g<1>Build First, {name}: start from the {c["thing"]}, split it into parts, build each part and join them.', h)
+    return h + f'''<main id="main">
+  <section class="bf-hero"><div class="wrap">
+    <div class="kicker">Build First · {name}</div>
+    <h1>Start with the <em class="ac">{c['thing']}</em>. Then build it yourself.</h1>
+    <p class="lead">{c['lead']}</p>
+    <div class="bf-cta"><a class="btn" href="./{c['sample']}">{c['sampleCta']} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="bf-link-arrow" href="#start">Start the day-one tour</a></div>
+    <ul class="bf-facts" aria-label="The path at a glance"><li><b>{n}</b><span>modules</span></li><li><b>{joins}</b><span>join days</span></li><li><b>~{c['weeks']}</b><span>weeks, at your pace</span></li><li><b id="bfDone">0/{len(M)}</b><span>steps you have finished</span></li></ul>
+    <ul class="bf-jump" aria-label="On this page"><li><a class="bf-chip" href="#start">Day one</a></li><li><a class="bf-chip" href="#modules">Modules</a></li><li><a class="bf-chip" href="#check">Finishing a module</a></li><li><a class="bf-chip" href="#weeks">Pace</a></li></ul>
+    <div class="bf-note">{ico('clock')}<p>{c['need']}</p></div>
+    <div class="bf-note" id="bfClass" hidden>{ico('chat')}<p><span></span> <a target="_blank" rel="noopener"></a></p></div>
+  </div></section>
+
+  <section class="section bf-alt" id="start"><div class="wrap">
+    <div class="section-head"><div class="kicker">Module 0 · Day-one tour</div><h2>Use the finished project first.</h2><p>{c['tourIntro']}</p></div>
+    <ol class="bf-steps">{''.join(f'<li>{s}</li>' for s in c['tour'])}</ol>
+  </div></section>
+
+  <section class="section" id="modules"><div class="wrap">
+    <div class="section-head"><div class="kicker">The modules</div><h2>Build one part at a time.</h2><p>Each module makes one part. On join days you put your parts together. Open the lessons listed under a module when you need them.</p></div>
+    <ol class="bf-path">
+{chr(10).join(mods)}
+    </ol>
+  </div></section>
+
+  <section class="section bf-alt" id="check"><div class="wrap">
+    <div class="section-head"><div class="kicker">Finishing a module</div><h2>Show it, say it, change it.</h2><p>Check yourself, or ask a friend to check you. When you can do all three, tick the module. Your ticks are saved on this phone or laptop.</p></div>
+    <div class="bf-grid c3"><div class="bf-card">{ico('show')}<h3>Show it</h3><p>Open your part and use it in front of someone.</p></div><div class="bf-card">{ico('say')}<h3>Say it</h3><p>Explain how it works in your own words, without notes.</p></div><div class="bf-card">{ico('change')}<h3>Change it</h3><p>Do the small change written under the module, without help.</p></div></div>
+  </div></section>
+
+  <section class="section" id="weeks"><div class="wrap">
+    <div class="section-head"><div class="kicker">Suggested pace</div><h2>About {c['weeks']} weeks.</h2><p>Go faster or slower. The order matters more than the speed.</p></div>
+    <div class="bf-grid c4">{weeks}</div>
+  </div></section>
+</main>
+
+<footer class="footer" data-live="off"><div class="wrap"><span>Build First · {name}</span><span>&copy; 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={{course:"{c['slug']}",home:"../../"}};</script>
+<script src="../../assets/gate.js"></script>
+<script src="../../assets/buildfirst-course.js"></script>
+<script>BF.path("{c['slug']}");</script>
+<script>window.LIVELINESS={{accent:"#0D8C4F",distance:14,duration:900}};</script>
+<script src="../../assets/liveliness.js" defer></script>
+</body>
+</html>
+'''
+
+for f in sorted(glob.glob(f'{R}/backend/buildfirst/*.json')):
+    folder = os.path.basename(f)[:-5]; c = json.load(open(f)); open(f'{T}/{folder}/buildfirst.html', 'w').write(page(folder, c))
+    p = f'{T}/{folder}/index.html'; s = re.sub(r'<!--BF-->.*?<!--/BF-->\n', '', open(p).read(), flags=re.S); at = '    <div class="stat-strip"'
+    assert s.count(at) == 1, p
+    card = f'''<!--BF--><a class="part-card" href="./buildfirst.html" style="display:block;margin:0 0 1.6rem;border-color:var(--accent)"><div class="pc-kicker">BUILD FIRST</div><h3>See the {c['thing']}, then build it yourself</h3><p>A guided path through these lessons. Use the finished project on day one, then make it one part at a time.</p></a><!--/BF-->\n'''
+    open(p, 'w').write(s.replace(at, card + at)); print(folder)
