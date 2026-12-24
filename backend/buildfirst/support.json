@@ -1,0 +1,66 @@
+{
+ "course": "Customer Support", "slug": "customer-support",
+ "thing": "finished support portfolio", "weeks": 6,
+ "lead": "You start with the end. BrightCart is a practice online shop with late parcels and tired customers. Open the finished portfolio of the person who answers them. Then make each piece yourself, join them, and finish with a portfolio you can send with a job application.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished portfolio",
+ "need": "A phone is enough for this whole path. A laptop helps in module 7. Every tool in this path has a free version.",
+ "tourIntro": "This is the kind of portfolio you will build. The shop, the customers and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished portfolio</a>. Read the cold reply and the warm reply. Which words made the difference?",
+  "Follow the broken blender from the first message to the last. Count how many times the customer had to ask for news.",
+  "Read the angry message. Write your own first two sentences before you look at the reply.",
+  "Use the help article as if you had forgotten your password. Is any step missing?",
+  "Draw your parts map on paper: the replies, the full ticket, the channels, the hard talks, the help article, the saved replies, the quality check. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You read the finished portfolio and drew a map of its parts", "change": "Take one reply and make it two sentences shorter.", "read": [0]},
+  {"t": "Your first good reply", "done": "You rewrote one cold message so that the customer feels heard and knows what happens next", "change": "The customer is now a first-time buyer. What changes?", "read": [2]},
+  {"t": "What good support feels like", "done": "One page on a good and a bad experience you had, with the reason for each", "change": "Turn the bad one into three rules for yourself.", "read": [1]},
+  {"t": "The reply showcase", "done": "Five before-and-after replies, each with one line on why the new one is better", "change": "Rewrite one for a customer who reads English slowly.", "read": [2]},
+  {"t": "The full ticket", "done": "One problem written from first message to follow-up, with no silence longer than a day", "change": "The replacement is out of stock. Write what you say now.", "read": [3]},
+  {"join": 1, "t": "Ten tickets in a row", "done": "You answer ten practice messages in one sitting, and every customer knows their next step", "change": "Sort them by urgency first, then do it again.", "read": [2, 3]},
+  {"t": "One problem, three channels", "done": "The same answer written for email, live chat and a public comment", "change": "Move the public one to private without sounding as if you are hiding it.", "read": [4]},
+  {"t": "The hard talks", "done": "Your replies to a furious customer, a request you must refuse and a rude message", "change": "Take out every ‘unfortunately’ and see what you say in its place.", "read": [5]},
+  {"t": "The help article", "done": "One article that a friend can follow to the end without asking you", "change": "Test it with someone older than you. Fix the step where they stopped.", "read": [6]},
+  {"join": 2, "t": "A day at the desk", "done": "Twenty mixed tickets answered with your replies, your article and your notes", "change": "Three tickets asked the same thing. Suggest how to stop that question.", "read": [5, 6, 7]},
+  {"t": "The saved replies", "done": "Eight replies with blank spaces to fill, and none of them sounds copied", "change": "Read one aloud. Change any line you would not say to someone's face.", "read": [7]},
+  {"t": "The quality check", "done": "You scored your own past replies with the checklist and can explain the main numbers", "change": "Find your lowest score and rewrite that reply.", "read": [8]},
+  {"join": 3, "t": "The portfolio", "done": "All the pieces are in one document that opens from a link, with your best reply first", "change": "Someone has 30 seconds. Move the piece they must see to the top.", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second set for a different business, or for a real one you helped", "change": "Explain how you handled the hardest message, in three minutes, without notes.", "read": [9], "ideas": "A bank app, a clinic, a school office, or a friend's online shop. Take out names, phone numbers and order numbers."}
+ ],
+ "pace": [[0, 1, 2], [3, 4, 5], [6, 7], [8, 9], [10, 11], [12, 13]],
+ "kit": {
+  "title": "The support portfolio",
+  "brief": "BrightCart sells kitchen things online. Some parcels are late, some arrive broken, and one customer is shouting. This portfolio shows how a support specialist looks after them.",
+  "parts": [
+   {"t": "My way of working", "b": [
+    {"ol": ["Make sure the person feels heard before I offer the answer.", "Say what happens next, and when.", "Stay with the problem until it is solved, even after I pass it on."]}]},
+   {"t": "Cold reply, warm reply", "b": [
+    {"p": "<b>The message:</b> ‘I paid on Monday and there is still no tracking number.’"},
+    {"chat": [["Before", "Dear customer, tracking numbers are sent when the item is dispatched. Kindly exercise patience.", 0], ["After", "Hello Daniel, I understand why you are worried. You paid three days ago and heard nothing. I checked: your parcel was packed this morning and leaves today. You will have the tracking number by 6 PM. If it has not come by then, reply here and it reaches me.", 1]]},
+    {"why": "The new reply uses his name, says back what he said, shows that someone looked, and gives a time. The old one tells him to wait and does not say how long."}]},
+   {"t": "One ticket, start to finish", "b": [
+    {"table": [["When", "What I did", "What the customer knew"], ["Mon 9:10", "Reply: sorry, and one request for a photo", "Someone is on it"], ["Mon 11:30", "Photo shows a cracked jar. Replacement approved", "A new one is coming, and she need not return the old one"], ["Tue 10:00", "The store has no jars until Thursday. I told her before she asked", "The new date is Thursday, or a refund today if she prefers"], ["Thu 16:00", "Sent the tracking number", "It arrives on Friday"], ["Sat 10:00", "Asked if the blender works", "We did not forget her"]]},
+    {"why": "Tuesday matters most. There was bad news, and the customer heard it from us first, with a choice."}]},
+   {"t": "One problem, three channels", "b": [
+    {"table": [["Channel", "The reply"], ["Email", "Hello Ruth, thank you for telling us. The blue kettle you ordered came in red, and that is our mistake. The blue one leaves tomorrow. Please keep the red one packed, and our rider will collect it when he brings yours. You pay nothing for this."], ["Live chat", "That is our mistake, sorry Ruth. The blue one leaves tomorrow, and the rider will collect the red one. Is your address still the same?"], ["Public comment", "Sorry about this, Ruth. We sent the wrong colour. Please check your messages. I have written to you so that we can fix it today."]]},
+    {"why": "The facts stay the same. The length changes, and the public reply keeps the address private."}]},
+   {"t": "The hard talks", "b": [
+    {"chat": [["Customer", "THIS IS THE THIRD TIME!! You people are thieves. I want my money NOW.", 0], ["Me", "Three times is too many, and I would be angry too. I am looking at all three orders now. I can send your money back today, and it should reach your bank in three to five working days. I will write to you again before 5 PM to confirm that it has gone.", 1]]},
+    {"h": "Saying no"},
+    {"chat": [["Customer", "I bought this four months ago. I want to return it.", 0], ["Me", "I cannot take it back, because returns close after 30 days. I can do this: tell me what is wrong with it. If it is a fault, the one-year guarantee covers the repair.", 1]]},
+    {"why": "The first reply does not argue about ‘thieves’. It deals with the money. The second says no in one sentence and gives the reason, then offers what is possible."}]},
+   {"t": "The help article", "b": [
+    {"page": "<h3>How do I reset my password?</h3><ol><li>Open the BrightCart app and tap <b>Log in</b>.</li><li>Tap <b>Forgot password</b> under the box.</li><li>Type the email you signed up with. Tap <b>Send</b>.</li><li>Open the email from BrightCart and tap the link. It works for one hour.</li><li>Type your new password twice. Tap <b>Save</b>.</li></ol><p><b>No email after five minutes?</b> Look in your spam folder. If it is not there, you may have used another email address. Write to us and we will help you find it.</p>"},
+    {"why": "The title is the question as a customer would type it. Each step is one action. The last lines answer the next question before anyone asks it."}]},
+   {"t": "The saved replies", "b": [
+    {"table": [["Use it for", "The reply"], ["Late parcel", "Hello [name], your [item] should have reached you by [date], and I am sorry it has not. I have asked the delivery company, and I will write to you by [time] with what they say."], ["Refund sent", "Hello [name], I sent your refund of [amount] today. Banks usually take [days]. If it is not there by [date], reply here."], ["I need to ask", "Hello [name], I want to get this right. When [problem] happens, what do you see on the screen?"]]},
+    {"p": "I change at least one sentence every time I use one."}]},
+   {"t": "The quality check", "b": [
+    {"table": [["Number", "What it tells me"], ["CSAT", "How many customers said they were happy with the help"], ["First response time", "How long people wait before anyone answers"], ["Resolution time", "How long until the problem is over"], ["First contact resolution", "How many problems end with one reply"]]},
+    {"h": "Before I press send"},
+    {"ul": ["Did I use the name and the real problem?", "Is the answer correct? Did I check?", "Does the customer know what happens next, and when?", "Would I like to receive this?"]},
+    {"why": "Fast replies look good in a report. If the problem is not solved, the customer writes again and both of us lose time. That is why I read the numbers together."}]}
+  ]
+ }
+}

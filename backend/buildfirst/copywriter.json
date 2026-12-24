@@ -1,0 +1,62 @@
+{
+ "course": "Copywriter", "slug": "copywriter",
+ "thing": "finished copy portfolio", "weeks": 7,
+ "lead": "You start with the end. NightLamp is a practice product: a rechargeable reading lamp for students who study when the light goes. Open the finished portfolio, from the research to the sales page. Then write each piece yourself, join them, and finish with a portfolio for a product you choose.",
+ "sample": "sample-kit.html", "sampleCta": "Open the finished portfolio",
+ "need": "A phone is enough for this whole path. A laptop helps in module 7, the long page. Google Docs is all you need, and it is free.",
+ "tourIntro": "This is the kind of portfolio you will write. The lamp and its price are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished portfolio</a>. Read the reader's own words in the research. Underline the ones you hear people say.",
+  "Read the ten headlines. Choose the one that would stop you. Say why.",
+  "Read the sales page once, quickly. Where did you want to stop? Mark the line.",
+  "Find three sentences in the sales page that came straight from the research.",
+  "Draw your parts map on paper: the research, the message, the headlines, the benefits, the short pieces, the sales page, the other formats, the edit. Join them with arrows."
+ ],
+ "modules": [
+  {"t": "Day-one tour", "done": "You read the finished portfolio and drew a map of its parts", "change": "Rewrite the headline you liked least.", "read": [0]},
+  {"t": "Your first line that sells", "done": "One plain sentence about something you own that makes a friend ask to see it", "change": "Say the same thing without any adjective.", "read": [1]},
+  {"t": "The research", "done": "One page on your reader: what they want, what they fear and ten lines in their own words", "change": "Cross out every line you guessed. Ask a real person in its place.", "read": [2]},
+  {"t": "The message", "done": "One sentence that says why this reader should want this product", "change": "Write it for a parent who will pay for it.", "read": [2]},
+  {"t": "The headlines", "done": "Twenty headlines, your best three, and one line on why each works", "change": "Take your best one and make it five words long.", "read": [3]},
+  {"join": 1, "t": "The first screen", "done": "A headline, two sentences and a button that match your research", "change": "Show it for five seconds, then hide it. Ask what is being sold.", "read": [2, 3]},
+  {"t": "The benefits", "done": "Five features, each followed by what it does and what that means for the reader", "change": "Remove any benefit that every rival could also claim.", "read": [4]},
+  {"t": "The short pieces", "done": "One PAS, one AIDA and one BAB piece for the same product", "change": "Cut each one by a third.", "read": [5]},
+  {"t": "The sales page", "done": "A full page: headline, problem, answer, benefits, proof, price, doubts and one clear action", "change": "Read it aloud. Rewrite every sentence that made you breathe twice.", "read": [6]},
+  {"join": 2, "t": "The page that holds together", "done": "Every claim on the page points back to the research, and one action repeats to the end", "change": "Remove one whole section. Does the page still sell?", "read": [4, 5, 6]},
+  {"t": "The other formats", "done": "An ad, a product description, an email and a WhatsApp message that say the same thing in four sizes", "change": "Write the ad again for people who already know the product.", "read": [7]},
+  {"t": "The edit", "done": "One before-and-after edit, and one paragraph written in two different voices", "change": "Edit something you wrote in module 1.", "read": [8]},
+  {"join": 3, "t": "The portfolio", "done": "Your best pieces are in one document that opens from a link, with the sales page first", "change": "Remove your weakest piece.", "read": [9]},
+  {"t": "Rebuild on your own", "done": "A second set for a different product, or for a real business that said yes", "change": "Explain every choice in your sales page in three minutes, without notes.", "read": [9], "ideas": "A friend's food business, a church event, a local tailor, or a course you believe in. Never invent a customer's words or a result."}
+ ],
+ "pace": [[0, 1, 2], [3, 4], [5, 6], [7], [8, 9], [10, 11], [12, 13]],
+ "kit": {
+  "title": "The copy portfolio",
+  "brief": "NightLamp is a small rechargeable lamp for students who read at night. These are the words that sell it, from the research to the last edit. The product, its price and the research quotes are practice examples.",
+  "parts": [
+   {"t": "The research", "b": [
+    {"p": "<b>The reader:</b> Peace, 19, in her second year. She reads best after 9 PM, and that is when the light goes."},
+    {"table": [["She wants", "She fears", "She says"], ["To finish the chapter tonight", "Falling behind again", "‘Once NEPA takes the light, my night is over.’"], ["To keep her phone for calls", "A dead phone in the morning", "‘My phone torch finishes my battery.’"], ["Something that lasts", "Wasting money on a fake one", "‘I bought one last year. It worked for two weeks.’"]]},
+    {"p": "<b>The message:</b> When the light goes, your night of reading does not have to go with it."},
+    {"why": "The third column does most of the work. The best lines on the sales page come from it, almost word for word."}]},
+   {"t": "The headlines", "b": [
+    {"ol": ["The light went. You kept reading.", "Your night is not over when the light goes.", "Finish the chapter tonight.", "Eight hours of reading light. No generator. No phone torch.", "Stop reading by phone torch.", "For the student who reads best after 9 PM.", "What will you do when the light goes tonight?", "Your phone is for calls. This is for reading.", "One lamp. Eight hours. The whole chapter.", "The exam will not wait for the light."]},
+    {"p": "<b>Chosen: number 1.</b> It tells a whole story in six words, and she is the one who wins."},
+    {"why": "Number 4 is clearer, so it became the line under the headline. A good second choice often finds a home somewhere else."}]},
+   {"t": "From feature to feeling", "b": [
+    {"table": [["Feature", "What it does", "What it means for Peace"], ["8-hour battery", "Lasts from 9 PM to 5 AM", "She stops when she is finished, and the lamp does not decide for her"], ["Charges by USB", "Uses the charger she has", "One less thing to buy"], ["Clip", "Holds on to a book or a bed", "Both hands free, and her roommate can sleep"], ["12-month guarantee", "We replace it if it fails", "She is not fooled a second time"]]}]},
+   {"t": "One product, three shapes", "b": [
+    {"table": [["Shape", "The piece"], ["PAS: problem, push, answer", "The light goes at 9:20. You try your phone torch, and by midnight the phone is dead and the chapter is not finished. NightLamp gives you eight hours of reading light on one charge."], ["AIDA: attention, interest, desire, action", "The light went. You kept reading. NightLamp clips to your book and lasts until morning. Finish the chapter while everyone else waits for the light. Order yours today."], ["BAB: before, after, bridge", "Before: you plan to read and end up sleeping at 9:30. After: you close the book because you have finished it. The bridge is a lamp that weighs less than your phone."]]},
+    {"why": "The facts are the same each time. PAS starts with the pain, AIDA with the hook and BAB with the change. Choose by how much the reader already feels the problem."}]},
+   {"t": "The sales page", "b": [
+    {"page": "<h3>The light went. You kept reading.</h3><p>Eight hours of reading light on one charge. No generator. No phone torch.</p><p><b>Order NightLamp, ₦9,500</b></p><h4>You know this night</h4><p>You planned to finish the chapter. At 9:20 the light went. You used your phone torch until the battery turned red. Then you slept, and you told yourself you would wake at four.</p><p>You did not wake at four.</p><h4>A lamp that stays up with you</h4><p>NightLamp clips to your book or your bed. Charge it with the same charger as your phone, and it lasts from nine in the evening to five in the morning.</p><ul><li>Your hands are free to write.</li><li>Your phone stays charged for the morning.</li><li>Your roommate can sleep, because the light stays on your page.</li></ul><h4>‘I bought one before, and it stopped working’</h4><p>That is why this one has a 12-month guarantee. If it stops, send it back and we will send you another.</p><h4>What students say</h4><p><i>[Real words from real customers go here. Until you have them, show the lamp working for eight hours on video.]</i></p><h4>₦9,500, with delivery</h4><p>It costs the same today, tomorrow and next week. But the light may go tonight.</p><p><b>Order NightLamp, ₦9,500</b></p>"},
+    {"why": "The page answers her biggest doubt before the price. The proof is left empty because there are no customers yet, and made-up praise is a lie. The last lines create hurry without a false countdown."}]},
+   {"t": "Four sizes", "b": [
+    {"table": [["Format", "The copy"], ["Ad", "The light went. You kept reading. Eight hours on one charge. ₦9,500 with delivery."], ["Product description", "A clip-on reading lamp that lasts eight hours on one USB charge. Bright on your page, dark for your roommate. 12-month guarantee."], ["Email subject and first line", "<b>9:20 PM.</b> The light goes, and you still have eleven pages. What do you usually do?"], ["WhatsApp message", "Good evening Peace. You asked about the lamp. It lasts 8 hours, costs ₦9,500 with delivery, and we replace it if it fails within 12 months. Shall I send one to your hostel?"]]}]},
+   {"t": "The edit", "b": [
+    {"chat": [["Before, 37 words", "Our revolutionary NightLamp is an innovative and high-quality lighting solution that has been specially designed in order to help students to be able to read comfortably during the night whenever there is no electricity in the area.", 0], ["After, 12 words", "NightLamp gives students eight hours of reading light when the power goes.", 1]]},
+    {"h": "The same idea in two voices"},
+    {"table": [["A playful brand", "A serious brand"], ["NEPA did its thing. You did yours. Page 84, thank you.", "Dependable light for eight hours of study, whatever the supply."]]},
+    {"why": "The edit removed every word that praises the lamp and added the one fact that proves something: eight hours."}]}
+  ]
+ }
+}
