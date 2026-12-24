@@ -70,6 +70,8 @@ def build(c, parts):
     road = [[x['when'].capitalize(), f'Part {i} · {x["title"]}', x['blurb'], x['mile']] for i, x in enumerate(parts) if 0 < i < 10]
     s = read('syllabus/copywriter/index.html'); old = 'Write headlines, sales pages and copy that moves readers to act. Free 12-part syllabus, 6–9 weeks, capstone and certificate. Start free for 7 days.'
     a, b = '<script type="application/ld+json">', '</script>'; i = s.index(a) + len(a); ld = json.loads(s[i:s.index(b, i)]); g = ld['@graph']; g[0].update(name=name, keywords=f'{name} course, ' + ', '.join(x['title'] for x in parts[2:5]), syllabusSections=[{'@type': 'Syllabus', 'name': m['title']} for m in mods]); g[0]['hasCourseInstance']['courseWorkload'] = f'{c["weeks"]} weeks'
+    app = read('assets/app.js'); fid, flabel = re.findall(r'id: "(\w+)", label: "([^"]+)"', app[:app.index(f'{{ slug: "{c["after"]}"')])[-1]
+    g[1]['itemListElement'][1].update(name=flabel, item=f'https://thementorineschool.com/field.html?cat={fid}')
     s = between(s, a, b, json.dumps(ld, ensure_ascii=False)); s = s.replace(old, c['desc']).replace('Write words that sell', c['tag'])
     s = re.sub(r'(<p id="sylSub">).*?</p>', lambda m: m[1] + c['subtitle'] + '</p>', s); s = s.replace('The 16-Week Fast-Track Roadmap', 'The roadmap, week by week')
     s = between(s, '<div id="modules">', '</div>\n', ''.join(f'<details class="module"{"" if k else " open"}><summary><h3>{m["title"]}</h3></summary><ul>' + ''.join(f'<li>{t}</li>' for t in m['items']) + '</ul></details>' for k, m in enumerate(mods)))
