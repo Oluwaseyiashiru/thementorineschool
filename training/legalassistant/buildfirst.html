@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build First: Legal Assistant · The Mentorine School</title>
+<meta name="description" content="Build First, Legal Assistant: start from the finished Case File, split it into parts, build each part and join them.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/buildfirst.css">
+</head>
+<body class="bf">
+<a class="bf-skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7"/><path d="M14 17.5h7"/></symbol>
+    <symbol id="i-join" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8 4 2-4 2Z"/></symbol>
+    <symbol id="i-say" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+    <symbol id="i-change" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" data-live="off" aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" href="../../index.html">
+      <img class="mark" src="../../assets/logo.svg" alt="The Mentorine School mark" width="32" height="32">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.4rem">
+      <a class="bf-navlink" href="index.html">My lessons</a>
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="bf-hero"><div class="wrap">
+    <div class="kicker">Build First · Legal Assistant</div>
+    <h1>Start with the <em class="ac">finished Case File</em>. Then build it yourself.</h1>
+    <p class="lead">You start with the end. Alder Row is a made-up law office with one lawyer, Nora Porter. Mr Cole slipped in a shop, hurt his wrist, and wants to hear from you that he will win. Take the call, and help him without giving advice. Then open the finished file: intake, conflict check, dates, index, letter and time. Draw a map of its parts, and build your own.</p>
+    <div class="bf-cta"><a class="btn" href="./sample-kit.html">Open the finished file <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="bf-link-arrow" href="#start">Start the day-one tour</a></div>
+    <ul class="bf-facts" aria-label="The path at a glance"><li><b>11</b><span>modules</span></li><li><b>3</b><span>join days</span></li><li><b>~9</b><span>weeks, at your pace</span></li><li><b id="bfDone">0/14</b><span>steps you have finished</span></li></ul>
+    <ul class="bf-jump" aria-label="On this page"><li><a class="bf-chip" href="#start">Day one</a></li><li><a class="bf-chip" href="#modules">Modules</a></li><li><a class="bf-chip" href="#check">Finishing a module</a></li><li><a class="bf-chip" href="#weeks">Pace</a></li></ul>
+    <div class="bf-note"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><p>You need Google Docs, Sheets and Calendar, and a few friends who will play callers. Everything is invented. Never use a real person’s case, and give nobody legal advice.</p></div>
+    <div class="bf-note" id="bfClass" hidden><span class="bf-ico" aria-hidden="true"><svg><use href="#i-chat"/></svg></span><p><span></span> <a target="_blank" rel="noopener"></a></p></div>
+  </div></section>
+
+  <section class="section bf-alt" id="start"><div class="wrap">
+    <div class="section-head"><div class="kicker">Module 0 · Day-one tour</div><h2>Use the finished project first.</h2><p>This is the kind of file you will keep. The office, the people and the counting rule are made up for practice. It is not legal advice.</p></div>
+    <ol class="bf-steps"><li>Open the <a href="./sample-kit.html">finished project</a>. Take Mr Cole’s call. Then do it again, and look for the sentence that would have been advice.</li><li>Find each place in the file where Nora must say yes.</li><li>Count the deadline yourself before you look.</li><li>Find the two papers that are missing.</li><li>Draw your parts map on paper: call, conflict check, intake, dates, file, letter, time, closing. Join them with arrows.</li></ol>
+  </div></section>
+
+  <section class="section" id="modules"><div class="wrap">
+    <div class="section-head"><div class="kicker">The modules</div><h2>Build one part at a time.</h2><p>Each module makes one part. On join days you put your parts together. Open the lessons listed under a module when you need them.</p></div>
+    <ol class="bf-path">
+        <li class="bf-mod"><span class="bf-num">0</span><div><h3>Day-one tour</h3><p class="done">You took Mr Cole’s call and drew a map of the parts</p><p class="bf-try"><b>Change it:</b> Which part would do the most harm if it were missing?</p><div class="bf-read">Read: <a href="./part0.html">Part 0</a></div><label class="bf-tick"><input type="checkbox" data-m="0"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">1</span><div><h3>Your first note in an hour</h3><p class="done">Half a page after a 15-minute call with a friend, with the nearest date on top</p><p class="bf-try"><b>Change it:</b> Cut it to five lines.</p><div class="bf-read">Read: <a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="1"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">2</span><div><h3>The map of a case</h3><p class="done">Seven steps, each with paper, person and date</p><p class="bf-try"><b>Change it:</b> Do it for a tenant.</p><div class="bf-read">Read: <a href="./part1.html">Part 1</a></div><label class="bf-tick"><input type="checkbox" data-m="2"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">3</span><div><h3>The line</h3><p class="done">Five dangerous questions, five kind answers, one conflict form</p><p class="bf-try"><b>Change it:</b> The caller is your own cousin.</p><div class="bf-read">Read: <a href="./part2.html">Part 2</a></div><label class="bf-tick"><input type="checkbox" data-m="3"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">4</span><div><h3>The intake</h3><p class="done">Three notes with facts, source, papers, dates and gaps</p><p class="bf-try"><b>Change it:</b> The caller changes the story. What do you write?</p><div class="bf-read">Read: <a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="4"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>1</b></span><div><h3>Safe to begin</h3><p class="done">Map, line and note agree, and the lawyer has all she needs to decide</p><p class="bf-try"><b>Change it:</b> The name shows up in the old client list.</p><div class="bf-read">Read: <a href="./part1.html">Part 1</a><a href="./part2.html">Part 2</a><a href="./part3.html">Part 3</a></div><label class="bf-tick"><input type="checkbox" data-m="5"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">5</span><div><h3>The clock</h3><p class="done">Five dates counted twice, four alarms, a column for who confirmed</p><p class="bf-try"><b>Change it:</b> A public holiday falls on the last day.</p><div class="bf-read">Read: <a href="./part4.html">Part 4</a></div><label class="bf-tick"><input type="checkbox" data-m="6"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">6</span><div><h3>The file</h3><p class="done">Twelve papers with sorted names, and an index with two gaps</p><p class="bf-try"><b>Change it:</b> A friend looks for one paper. Ten seconds.</p><div class="bf-read">Read: <a href="./part5.html">Part 5</a></div><label class="bf-tick"><input type="checkbox" data-m="7"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">7</span><div><h3>The letters</h3><p class="done">Three drafts marked DRAFT, and versions with clear names</p><p class="bf-try"><b>Change it:</b> Take out every old-fashioned word.</p><div class="bf-read">Read: <a href="./part6.html">Part 6</a></div><label class="bf-tick"><input type="checkbox" data-m="8"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>2</b></span><div><h3>Ready to send</h3><p class="done">Dates, papers and letter fit together, and nothing leaves without a yes</p><p class="bf-try"><b>Change it:</b> The lawyer is on a plane today.</p><div class="bf-read">Read: <a href="./part4.html">Part 4</a><a href="./part5.html">Part 5</a><a href="./part6.html">Part 6</a></div><label class="bf-tick"><input type="checkbox" data-m="9"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">8</span><div><h3>The research note</h3><p class="done">One question, two official sources, exact words</p><p class="bf-try"><b>Change it:</b> Ask an AI the same, and check each of its sources.</p><div class="bf-read">Read: <a href="./part7.html">Part 7</a></div><label class="bf-tick"><input type="checkbox" data-m="10"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">9</span><div><h3>The time</h3><p class="done">Five days in tenths of an hour, one clear sentence each</p><p class="bf-try"><b>Change it:</b> Which line would a client question?</p><div class="bf-read">Read: <a href="./part8.html">Part 8</a></div><label class="bf-tick"><input type="checkbox" data-m="11"> I can show, say and change it</label></div></li>
+        <li class="bf-mod join"><span class="bf-num">Join<b>3</b></span><div><h3>The Case File</h3><p class="done">One matter from first call to closing letter, in one link, with nobody real in it</p><p class="bf-try"><b>Change it:</b> Use it to write to one office today.</p><div class="bf-read">Read: <a href="./part9.html">Part 9</a></div><label class="bf-tick"><input type="checkbox" data-m="12"> I can show, say and change it</label></div></li>
+        <li class="bf-mod"><span class="bf-num">10</span><div><h3>Rebuild on your own</h3><p class="done">A second file for a very different matter, in half the time</p><p class="bf-try"><b>Ideas:</b> A tenant and a broken heater, a small company and an unpaid bill, a family buying a flat, a will. All invented.</p><p class="bf-try"><b>Change it:</b> Present it in three minutes to someone who plays the lawyer.</p><div class="bf-read">Read: <a href="./part9.html">Part 9</a></div><label class="bf-tick"><input type="checkbox" data-m="13"> I can show, say and change it</label></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section bf-alt" id="check"><div class="wrap">
+    <div class="section-head"><div class="kicker">Finishing a module</div><h2>Show it, say it, change it.</h2><p>Check yourself, or ask a friend to check you. When you can do all three, tick the module. Your ticks are saved on this phone or laptop.</p></div>
+    <div class="bf-grid c3"><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-show"/></svg></span><h3>Show it</h3><p>Open your part and use it in front of someone.</p></div><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-say"/></svg></span><h3>Say it</h3><p>Explain how it works in your own words, without notes.</p></div><div class="bf-card"><span class="bf-ico" aria-hidden="true"><svg><use href="#i-change"/></svg></span><h3>Change it</h3><p>Do the small change written under the module, without help.</p></div></div>
+  </div></section>
+
+  <section class="section" id="weeks"><div class="wrap">
+    <div class="section-head"><div class="kicker">Suggested pace</div><h2>About 9 weeks.</h2><p>Go faster or slower. The order matters more than the speed.</p></div>
+    <div class="bf-grid c4"><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>1</b></div><ul><li>Module 0: Day-one tour</li><li>Module 1: Your first note in an hour</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>2</b></div><ul><li>Module 2: The map of a case</li><li>Module 3: The line</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>3</b></div><ul><li>Module 4: The intake</li><li class=j>Join 1: Safe to begin</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>4</b></div><ul><li>Module 5: The clock</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>5</b></div><ul><li>Module 6: The file</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>6</b></div><ul><li>Module 7: The letters</li><li class=j>Join 2: Ready to send</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>7</b></div><ul><li>Module 8: The research note</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>8</b></div><ul><li>Module 9: The time</li><li class=j>Join 3: The Case File</li></ul></div><div class="bf-card bf-week"><div class="wk"><span>Week</span><b>9</b></div><ul><li>Module 10: Rebuild on your own</li></ul></div></div>
+  </div></section>
+</main>
+
+<footer class="footer" data-live="off"><div class="wrap"><span>Build First · Legal Assistant</span><span>&copy; 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="../../assets/app.js"></script>
+<script>MS.initTheme();</script>
+<script>window.MS_GATE={course:"legal-assistant",home:"../../"};</script>
+<script src="../../assets/gate.js"></script>
+<script src="../../assets/buildfirst-course.js"></script>
+<script>BF.path("legal-assistant");</script>
+<script>window.LIVELINESS={accent:"#0D8C4F",distance:14,duration:900};</script>
+<script src="../../assets/liveliness.js" defer></script>
+</body>
+</html>

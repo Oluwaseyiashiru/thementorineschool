@@ -1,0 +1,500 @@
+{
+ "course": "Customer Success Manager",
+ "slug": "customer-success-manager",
+ "thing": "finished Success Plan",
+ "weeks": 8,
+ "lead": "You start with the end. Tidy Shift is a made-up app that plans staff hours for cafés. Peter from Harbour Bakes has just rung, and he wants to cancel. Hold the call, and find out what is behind it. Then open the finished plan: goal, first 30 days, health, rescue, review and renewal. Draw a map of its parts, and build your own.",
+ "sampleCta": "Open the finished plan",
+ "need": "You need Google Sheets, Google Slides and two or three friends who will play customers. Invent all customers. Never use data from a real company.",
+ "tourIntro": "This is the kind of plan you will build. The app, the cafés and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Take Peter’s call. Then do it again, and only listen for what he does not say directly.",
+  "Find the goal, and check whether it comes back in the review.",
+  "Score Two Spoons yourself before you look at the colour.",
+  "Tap through the message to the quiet customer. Which step makes it easy to answer?",
+  "Draw your parts map on paper: goal, first 30 days, check-ins, health, rescue, review, renewal, numbers. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You held the call with Peter and drew a map of the parts",
+   "change": "Which part would have prevented this call?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first win in an hour",
+   "done": "A message to a quiet customer with one fact and one easy step",
+   "change": "Write it in under 40 words.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "Stay or go",
+   "done": "A line from buying to renewing, with the points where people fall off",
+   "change": "Do it for an app that you left yourself.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The goal",
+   "done": "Five lines, one number, one date, in the customer’s words",
+   "change": "The customer says ‘I just want it to work’. What do you ask?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The first 30 days",
+   "done": "A plan with five days, and two steps crossed out",
+   "change": "The owner has only ten minutes a week.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "join": 1,
+   "t": "A good start",
+   "done": "Call, goal and 30 days fit together for one invented customer",
+   "change": "Their manager leaves in week two.",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "The check-ins",
+   "done": "Three calls, and three notes with two promises each",
+   "change": "Do one call without the word ‘okay’.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The health sheet",
+   "done": "Ten customers in three colours, and a Monday list",
+   "change": "Which sign would you throw out?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The rescue",
+   "done": "One page, and an angry friend who ended up calm",
+   "change": "It was your company’s mistake. Say it.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "join": 2,
+   "t": "From quiet to safe",
+   "done": "Sheet, call and rescue bring one red customer back to yellow",
+   "change": "The customer still wants to leave. Say a good goodbye.",
+   "read": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "t": "The review",
+   "done": "Five slides without the word ‘logins’",
+   "change": "Tell it with no slides.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "t": "The renewal and the numbers",
+   "done": "90 days, a price talk, and three numbers with one sentence each",
+   "change": "The price goes up by a tenth.",
+   "read": [
+    7,
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Success Plan",
+   "done": "One customer from first day to renewal, in one link",
+   "change": "Use it to write to one company today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second plan for a very different customer, in half the time",
+   "change": "Present it in three minutes to someone who plays the head of the team.",
+   "read": [
+    9
+   ],
+   "ideas": "A school with a timetable app, a gym, a dentist, a delivery firm or a choir. All invented."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Success Plan",
+  "brief": "Customers of Tidy Shift, a made-up app that plans staff hours for cafés. It costs $50 a month.",
+  "parts": [
+   {
+    "t": "The goal",
+    "b": [
+     {
+      "table": [
+       [
+        "Copper Cup",
+        ""
+       ],
+       [
+        "Goal",
+        "Sunday plan in 30 minutes, not two hours"
+       ],
+       [
+        "By",
+        "Sunday 28 March"
+       ],
+       [
+        "We know because",
+        "Helen times it"
+       ],
+       [
+        "Risk",
+        "Two waiters have old phones"
+       ]
+      ]
+     },
+     {
+      "p": "<b>In her words:</b> ‘Half an hour. And dinner.’"
+     }
+    ]
+   },
+   {
+    "t": "The first 30 days",
+    "b": [
+     {
+      "table": [
+       [
+        "Day",
+        "What happens",
+        "Who"
+       ],
+       [
+        "1",
+        "Saturday planned together, in the first call",
+        "You and Helen"
+       ],
+       [
+        "3",
+        "Staff see the plan on their phones",
+        "Jack"
+       ],
+       [
+        "7",
+        "What was annoying?",
+        "You"
+       ],
+       [
+        "14",
+        "Helen plans alone",
+        "Helen"
+       ],
+       [
+        "30",
+        "Sunday timed",
+        "Both"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Helen wants to choose the colours and upload a logo first. What do you say?",
+       [
+        "‘Later. Let us plan Saturday now, it takes ten minutes’",
+        "‘Of course, take your time’",
+        "‘Colours are not important’"
+       ],
+       0,
+       "She bought a free Sunday evening, and Saturday’s plan is the first step to it. The logo can wait, and you say so kindly."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The health sheet",
+    "b": [
+     {
+      "table": [
+       [
+        "Café",
+        "Use",
+        "People",
+        "Goal",
+        "Mood",
+        "Bill",
+        "Sum"
+       ],
+       [
+        "Copper Cup",
+        "2",
+        "2",
+        "1",
+        "2",
+        "2",
+        "9 green"
+       ],
+       [
+        "Two Spoons",
+        "2",
+        "0",
+        "1",
+        "1",
+        "2",
+        "6 yellow"
+       ],
+       [
+        "Harbour Bakes",
+        "0",
+        "1",
+        "0",
+        "1",
+        "2",
+        "4 red"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "It is Monday, 9:00. Whom do you ring first?",
+       [
+        "Copper Cup, they are nice",
+        "Two Spoons",
+        "Harbour Bakes"
+       ],
+       2,
+       "Red, silent for nine days, and 60 days before the renewal. Two Spoons comes this week, because everything depends on one person."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The message to a quiet customer",
+    "b": [
+     {
+      "run": [
+       "Build the message",
+       [
+        [
+         "A fact",
+         "Hi Peter, your bakery has not planned a week since 3 March."
+        ],
+        [
+         "+ care",
+         "Did something get in the way, on our side or yours?"
+        ],
+        [
+         "+ a head start",
+         "I have put next week in for you as a draft, from your last plan: [link]."
+        ],
+        [
+         "+ an easy yes",
+         "Or I ring for ten minutes tomorrow at 14:00, after the ovens. Just answer ‘yes’."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The review",
+    "b": [
+     {
+      "page": "<h3>Copper Cup, 12 weeks</h3><p><b>You wanted:</b> Sunday in 30 minutes.</p><p><b>You are at:</b> 30 minutes. It used to be two hours.</p><p><b>That gave you:</b> 1.5 hours a week, 18 hours in all. At the $20 an hour that you named, about $360. You paid $150.</p><p><b>Still annoying:</b> Jack’s paper copy.</p><p><b>Next:</b> holidays in the plan, by June.</p>"
+     },
+     {
+      "try": [
+       "Where does the $20 an hour come from?",
+       [
+        "From our advertising",
+        "From Helen herself",
+        "From the internet"
+       ],
+       1,
+       "She named it, so she believes the sum. With a number of our own it would only be advertising."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The numbers",
+    "b": [
+     {
+      "table": [
+       [
+        "One quarter, 100 customers",
+        ""
+       ],
+       [
+        "Left",
+        "6, so 6%"
+       ],
+       [
+        "Money that stayed, without growth",
+        "47,500 of 50,000, so 95%"
+       ],
+       [
+        "With growth",
+        "51,000 of 50,000, so 102%"
+       ]
+      ]
+     },
+     {
+      "p": "<b>To the boss:</b> four of the six who left had never planned a second week. Next quarter I ring each new café on day 7."
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "🎧 Peter, Harbour Bakes",
+   "meter": "Trust",
+   "who": "Peter",
+   "open": "Hello? I want to cancel. How do I do that?",
+   "steps": [
+    [
+     [
+      "I will help you with that, and it will not be complicated. May I ask what happened?",
+      2,
+      "What happened! On Saturday nobody was in the bakery at five. Nobody!"
+     ],
+     [
+      "But you still have 60 days in your contract.",
+      -2,
+      "I do not care! On Saturday nobody was in the bakery at five!"
+     ],
+     [
+      "Oh no, please stay!",
+      -1,
+      "Why? On Saturday nobody was in the bakery at five!"
+     ]
+    ],
+    [
+     [
+      "At five, with the ovens cold. How did you get through the day?",
+      2,
+      "My brother came in his pyjamas. We opened at eight. The regulars were gone."
+     ],
+     [
+      "Did you save the plan correctly?",
+      -2,
+      "Now it is my fault? My brother came in his pyjamas, and we opened at eight."
+     ],
+     [
+      "Our app has a new design now.",
+      -2,
+      "I do not need a design. I need bakers at five."
+     ]
+    ],
+    [
+     [
+      "I am sorry. Who usually makes the plan?",
+      2,
+      "Anna. But she left three weeks ago. I tried it myself, and I did not see that you must press ‘send’."
+     ],
+     [
+      "That has never happened to anyone else.",
+      -2,
+      "Well, it happened to me. Anna used to do it, and she left three weeks ago."
+     ],
+     [
+      "I will open a ticket for you.",
+      -1,
+      "A ticket. Since Anna left, nobody here knows how it works."
+     ]
+    ],
+    [
+     [
+      "So you were left alone with it, and we did not notice. We should have rung.",
+      2,
+      "Yes. That would have been nice. And now?"
+     ],
+     [
+      "Then you need the big package with training.",
+      -3,
+      "You want to sell me something? Now?"
+     ],
+     [
+      "You will find a video on our help page.",
+      -1,
+      "I get up at three. When should I watch videos?"
+     ]
+    ],
+    [
+     [
+      "Today at two we plan this Saturday together, ten minutes. If you still want to leave after it, I will do it for you.",
+      2,
+      "Today at two. Okay. After the ovens."
+     ],
+     [
+      "I will give you three months for free.",
+      -1,
+      "Free does not help me if nobody comes at five."
+     ],
+     [
+      "Think about it again.",
+      -2,
+      "I have thought about it."
+     ]
+    ]
+   ],
+   "win": [
+    "At two, then. And thank you for not arguing.",
+    "He did not want to leave. He wanted somebody to notice that Anna had gone. Now build the plan that would have noticed."
+   ],
+   "mid": [
+    "Hm. Ring me tomorrow again.",
+    "He has not hung up. Look for the sentence where you defended the app instead of asking about his Saturday."
+   ],
+   "lose": [
+    "Just send me the form.",
+    "He told you three times what was wrong. Try again, and leave contract, design and packages out of it."
+   ],
+   "again": "Take the call again"
+  }
+ },
+ "sample": "sample-kit.html"
+}

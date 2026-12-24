@@ -1,0 +1,471 @@
+{
+ "course": "Paid Ads Specialist",
+ "slug": "paid-ads-specialist",
+ "thing": "finished Ad Lab",
+ "weeks": 9,
+ "lead": "You start with the end. Little Fern is a made-up shop that delivers house plants. Oliver once spent $200 on a boosted post and got 900 likes and no sale. Hold the talk with him, and win back his trust without promising anything. Then open the finished campaign: sums, offer, ads, plan, test and report. Draw a map of its parts, and build your own.",
+ "sampleCta": "Open the finished campaign",
+ "need": "You need Google Sheets and a free look into the Meta Ad Library. You can finish everything without spending money. Never publish a campaign until a spending limit is set.",
+ "tourIntro": "This is the kind of campaign you will plan. The shop, the people and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Talk to Oliver. Then do it again, and count how often you could have promised something.",
+  "Find the one number that decides everything else in the campaign.",
+  "Tap through the ad. At which step would you have stopped scrolling?",
+  "Decide about the test yourself before you look at our answer.",
+  "Draw your parts map on paper: sums, people, offer, ads, campaign, page, test, report. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You held the talk with Oliver and drew a map of the parts",
+   "change": "Which part would cost Oliver the most money if it were missing?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first ad in an hour",
+   "done": "One ad for a real shop near you, with a first line taken from a real review",
+   "change": "Write the same ad without an adjective.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The sums",
+   "done": "A sheet that turns five numbers into yes or no",
+   "change": "Delivery gets $4 dearer. What may a sale cost now?",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "People and worries",
+   "done": "20 real sentences, sorted into three worries",
+   "change": "Which worry would your competitor never mention?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The offer",
+   "done": "Four lines, and every word is true",
+   "change": "Take away the discount. Is it still a reason to buy?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "join": 1,
+   "t": "Ready to write",
+   "done": "Sums, worry and offer fit together in three sentences",
+   "change": "The price rises by a fifth. What changes?",
+   "read": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": "Nine ads",
+   "done": "Three ideas in three versions, and a friend can say whom each is for",
+   "change": "Show them without sound.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The Meta draft",
+   "done": "Three floors with a limit, unpublished, and a reason for each choice",
+   "change": "You have only $5 a day. What goes?",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The search plan",
+   "done": "Three groups, 30 searches, 15 negative words, three ads",
+   "change": "Which negative word saves the most?",
+   "read": [
+    5
+   ]
+  },
+  {
+   "join": 2,
+   "t": "From view to sale",
+   "done": "Ads, plan and page say the same sentence, and the test order is planned",
+   "change": "The page loses half of the visitors. Where do you look?",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The test",
+   "done": "One question, one difference, one rule written before the start",
+   "change": "Your favourite ad loses. What do you write?",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The report",
+   "done": "Five lines for a good week and five for a bad one",
+   "change": "Tell the bad week on the phone, in 30 seconds.",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Ad Lab",
+   "done": "A complete campaign in one link, clearly marked as practice",
+   "change": "Use it to write to one shop today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second campaign for a very different business, in half the time",
+   "change": "Present it in three minutes to someone who has lost money on ads.",
+   "read": [
+    9
+   ],
+   "ideas": "A dentist, a tailor, a language school, a food truck or a repair shop. Not for miracle cures, loans or bets."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Ad Lab",
+  "brief": "One campaign for Little Fern, a made-up shop that delivers easy house plants. Starter box: $60. Budget: $20 a day.",
+  "parts": [
+   {
+    "t": "The sums",
+    "b": [
+     {
+      "table": [
+       [
+        "One box",
+        "$"
+       ],
+       [
+        "Price",
+        "60"
+       ],
+       [
+        "Plants, pot, box, delivery, card fee",
+        "32"
+       ],
+       [
+        "Left before adverts",
+        "28"
+       ],
+       [
+        "So one sale may cost at most",
+        "28"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Last week a sale cost $20. How much does Oliver keep from each box?",
+       [
+        "$8",
+        "$40",
+        "$60"
+       ],
+       0,
+       "28 − 20 = 8. The other $52 went to plants, post, the bank and the adverts."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The worry and the offer",
+    "b": [
+     {
+      "table": [
+       [
+        "They write",
+        "We answer"
+       ],
+       [
+        "‘I kill everything green’",
+        "Three plants that forgive you"
+       ],
+       [
+        "‘I never know when to water’",
+        "We text you"
+       ],
+       [
+        "‘It arrived half dead’",
+        "A new one if it dies in 30 days"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Reason for today:</b> order by Thursday, plant on Saturday. It is true, so we may say it."
+     }
+    ]
+   },
+   {
+    "t": "The ad",
+    "b": [
+     {
+      "run": [
+       "Build the ad",
+       [
+        [
+         "First line",
+         "‘I kill everything green.’"
+        ],
+        [
+         "+ promise",
+         "‘I kill everything green.’ Good. We picked three plants that forgive you."
+        ],
+        [
+         "+ proof",
+         "We text you when to water. If one dies in 30 days, we send a new one."
+        ],
+        [
+         "+ reason",
+         "Order by Thursday, plant on Saturday. $60, delivery included."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The plan",
+    "b": [
+     {
+      "table": [
+       [
+        "Where",
+        "Who",
+        "What they see",
+        "Per day"
+       ],
+       [
+        "Instagram and Facebook",
+        "One country, adults, wide",
+        "Three ads, three ideas",
+        "$14"
+       ],
+       [
+        "Google",
+        "Search ‘easy plants dark room’",
+        "Plants for Dark Rooms",
+        "$6"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Not for:</b> free, plastic, drawing, tattoo, jobs. <b>Limit:</b> the account stops at $600."
+     }
+    ]
+   },
+   {
+    "t": "The test",
+    "b": [
+     {
+      "table": [
+       [
+        "Ad",
+        "Spent",
+        "Sales",
+        "Per sale"
+       ],
+       [
+        "‘I kill everything green’",
+        "$200",
+        "11",
+        "$18.18"
+       ],
+       [
+        "The pretty photo",
+        "$200",
+        "5",
+        "$40.00"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "The rule said: above $28 after $200, we stop. What do we do?",
+       [
+        "Wait another month",
+        "Raise both budgets",
+        "Stop the photo, and make a second version of the winner"
+       ],
+       2,
+       "The rule was written on a calm day. The photo lost $12 on each sale, however pretty it is."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The report",
+    "b": [
+     {
+      "page": "<h3>Little Fern, first 25 days</h3><p>Spent $500, sold $1,500 (25 boxes).</p><p>One sale cost $20. You keep about $8 of each, $200 in total.</p><p><b>Learned:</b> ‘I kill everything green’ beats the pretty photo.</p><p><b>Next:</b> the same idea as a video.</p><p><b>I need:</b> ten seconds of you opening a box, by Tuesday.</p>"
+     },
+     {
+      "try": [
+       "Oliver asks: ‘So if I spend ten times as much, I earn ten times as much?’",
+       [
+        "Yes, exactly",
+        "No. The next people are harder to win, so we go up in steps",
+        "No, ads never grow"
+       ],
+       1,
+       "A sale could soon cost $30, and then he loses. Up by a fifth, wait, look, go on."
+      ]
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "🎧 Oliver, Little Fern",
+   "meter": "Trust",
+   "who": "Oliver",
+   "open": "I spent $200 on ads. 900 likes, no sale. You people are all the same.",
+   "steps": [
+    [
+     [
+      "That is annoying. May I ask what you told the system to look for?",
+      2,
+      "I pressed ‘boost’. It said ‘more engagement’."
+     ],
+     [
+      "With me you will sell out in a week.",
+      -2,
+      "The last one said that too. All I did was press ‘boost’, for ‘more engagement’."
+     ],
+     [
+      "900 likes is not bad!",
+      -1,
+      "I cannot pay the rent with likes. I pressed ‘boost’, for ‘engagement’."
+     ]
+    ],
+    [
+     [
+      "Then it found people who like pictures. What is left from one box, before ads?",
+      2,
+      "Hm. Nobody has asked me that. About $28."
+     ],
+     [
+      "So you did it wrong.",
+      -2,
+      "Thank you very much. I have $28 left from a box, and no money for lessons."
+     ],
+     [
+      "What is your budget?",
+      0,
+      "First tell me what I get. I have $28 left from each box."
+     ]
+    ],
+    [
+     [
+      "So a sale may cost $28 at most. If it costs more, we stop.",
+      2,
+      "You would stop? Even if you earn less?"
+     ],
+     [
+      "$28 is a lot, that will be easy.",
+      -2,
+      "Easy. I have heard that before. And if it does not work?"
+     ],
+     [
+      "We will see how it goes.",
+      -1,
+      "And when do we stop? When I am broke?"
+     ]
+    ],
+    [
+     [
+      "Yes. The rule is in writing before we start, and I ring you the same day.",
+      2,
+      "Good. And how many sales do you promise me?"
+     ],
+     [
+      "We never need to stop.",
+      -3,
+      "Aha. And how many sales do you promise me?"
+     ],
+     [
+      "You decide that yourself.",
+      0,
+      "I am asking you. So how many sales do you promise me?"
+     ]
+    ],
+    [
+     [
+      "None. I promise the sums, an honest number each week, and a stop.",
+      2,
+      "That is the first answer I believe."
+     ],
+     [
+      "At least 50 in the first month.",
+      -3,
+      "From where do you know that?"
+     ],
+     [
+      "That depends on many factors.",
+      -1,
+      "That is what they always say."
+     ]
+    ]
+   ],
+   "win": [
+    "All right. $20 a day, and you ring me if it goes wrong.",
+    "You promised nothing, and that is why he said yes. Now build the sums that you talked about."
+   ],
+   "mid": [
+    "Send me something in writing first.",
+    "He is still listening. Look for the moment where you talked about yourself and not about his $28."
+   ],
+   "lose": [
+    "No, thank you. I will hand out flyers.",
+    "He heard a promise again, or a lecture. Try once more, and ask first what is left from a box."
+   ],
+   "again": "Talk to him again"
+  }
+ },
+ "sample": "sample-kit.html"
+}

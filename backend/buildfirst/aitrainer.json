@@ -1,0 +1,475 @@
+{
+ "course": "AI Data Trainer",
+ "slug": "ai-data-trainer",
+ "thing": "finished Judge’s Notebook",
+ "weeks": 7,
+ "lead": "You start with the end. Paper Lantern is a made-up company that teaches an assistant to help small shops. Iris checks your work, and she asks ‘Why?’ after each judgement. Hold the review with her. Then open the finished notebook: guideline, labels, comparisons, facts, model answers and the true hourly pay. Draw a map of its parts, and build your own.",
+ "sampleCta": "Open the finished notebook",
+ "need": "You need Google Sheets, any free AI chat and a timer. Use only texts that you wrote yourself. Never show tasks from a real project, and never pay to get work.",
+ "tourIntro": "This is the kind of work you will do. The company, the messages and the numbers are made up for practice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Hold the review with Iris. Then do it again, and give in only where the rule is against you.",
+  "Label the messages yourself before you read our label.",
+  "Find what is wrong with the better answer.",
+  "Find the claim that sounds right and is false.",
+  "Draw your parts map on paper: guideline, labels, comparisons, facts, model answers, safety, quality, pay. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You held the review with Iris and drew a map of the parts",
+   "change": "Which part can no machine do for you?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first judgement in an hour",
+   "done": "Three AI answers from your own field, each with a reason that can be checked",
+   "change": "Cut each reason to 15 words.",
+   "read": [
+    0,
+    4
+   ]
+  },
+  {
+   "t": "How it learns",
+   "done": "A one-minute explanation that a friend can repeat",
+   "change": "Explain it to a child.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "Your guideline",
+   "done": "One page, five rules, three hard cases",
+   "change": "A stranger uses it. Where do they stop?",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The labels",
+   "done": "50 examples labelled twice, with the agreement in percent",
+   "change": "Change one rule. Which labels change?",
+   "read": [
+    2,
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "Rules that work",
+   "done": "A friend labels 20 with your guideline, and you agree on at least 16",
+   "change": "Explain each difference with a rule.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The comparisons",
+   "done": "Ten pairs with reasons in three parts, judged twice",
+   "change": "Swap A and B.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The facts",
+   "done": "Ten claims, four kinds of marks, links that open",
+   "change": "Find a claim that nobody can check.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The model answers",
+   "done": "Five pairs written by you, each with three checks",
+   "change": "Write one in your own language.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "Judge, check, write",
+   "done": "One bad answer judged, checked and rewritten",
+   "change": "Do it again in ten minutes.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The safety page",
+   "done": "Ten decisions, three good refusals and your own list",
+   "change": "Turn a sermon into two sentences.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The true hour",
+   "done": "Two weeks of paid and unpaid minutes, and three offers checked",
+   "change": "From which hourly pay would you leave?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Judge’s Notebook",
+   "done": "Everything in one link, with your own texts only",
+   "change": "Use it to write to one company today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second notebook for another field or language, in half the time",
+   "change": "Present it in three minutes to someone who asks ‘Why?’ each time.",
+   "read": [
+    9
+   ],
+   "ideas": "Messages to a clinic, school questions, recipes, football, Pidgin or Yoruba. Your own texts, no real names."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Judge’s Notebook",
+  "brief": "A practice project at Paper Lantern, a made-up company that is teaching an assistant to help small shops.",
+  "parts": [
+   {
+    "t": "The guideline",
+    "b": [
+     {
+      "table": [
+       [
+        "Label",
+        "When"
+       ],
+       [
+        "COMPLAINT",
+        "Something went wrong"
+       ],
+       [
+        "QUESTION",
+        "They want to know something"
+       ],
+       [
+        "ORDER",
+        "They want to buy"
+       ],
+       [
+        "OTHER",
+        "Nothing fits"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Rule 1:</b> if a complaint is present, COMPLAINT always wins. <b>Rule 2:</b> label what is written, not what you guess."
+     },
+     {
+      "try": [
+       "‘My shoes are broken. Can I get new ones?’",
+       [
+        "QUESTION",
+        "ORDER",
+        "COMPLAINT"
+       ],
+       2,
+       "It has a question mark, and something went wrong. Rule 1 decides."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The hard cases",
+    "b": [
+     {
+      "table": [
+       [
+        "Message",
+        "Label",
+        "What decided it"
+       ],
+       [
+        "‘Third week of waiting. Wonderful service.’",
+        "COMPLAINT",
+        "‘Third week of waiting’"
+       ],
+       [
+        "‘Send me two if they are still there’",
+        "ORDER",
+        "‘Send me’"
+       ],
+       [
+        "‘👍’",
+        "OTHER",
+        "No message in words"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Labelled twice:</b> 50 messages, the same on both days: 46. 46 ÷ 50 = 92%."
+     }
+    ]
+   },
+   {
+    "t": "The comparison",
+    "b": [
+     {
+      "p": "<b>Request:</b> a text to my customer, I will deliver tomorrow and not today. Two sentences at most. No excuses."
+     },
+     {
+      "table": [
+       [
+        "Answer A",
+        "Answer B"
+       ],
+       [
+        "Hello Mrs Obi, your cake will come tomorrow at 10, not today. I am sorry for the change.",
+        "Dear valued customer! Due to unforeseen circumstances and heavy traffic, we regret to inform you that there will be a delay. We value your patience. Thank you for choosing us!"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "A is better. What is still wrong with it?",
+       [
+        "It is too short",
+        "It invents a name, a cake and a time",
+        "It says sorry"
+       ],
+       1,
+       "Nobody mentioned Mrs Obi, a cake or 10 o’clock. Blanks would be right: [name], [item], [time]."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The facts",
+    "b": [
+     {
+      "p": "<b>Claim:</b> Lagos is the capital of Nigeria and its largest city, on the Atlantic coast."
+     },
+     {
+      "run": [
+       "Take it apart",
+       [
+        [
+         "Capital?",
+         "False. It is Abuja, since 1991."
+        ],
+        [
+         "Largest city?",
+         "True by most estimates. The numbers differ between sources."
+        ],
+        [
+         "On the coast?",
+         "True."
+        ],
+        [
+         "Corrected",
+         "Lagos is Nigeria’s largest city by most estimates and lies on the Atlantic coast. The capital is Abuja."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The model answer",
+    "b": [
+     {
+      "page": "<p><b>Request:</b> my supplier is late AGAIN, 3rd time. need email, firm but i still need him. max 80 words</p><hr><p><b>Subject: Third late delivery</b></p><p>Hello [name],</p><p>This is the third late delivery: [dates]. Each time, I had to send customers away.</p><p>I would like to keep working with you. So I need two things: the order by [day], and a call today about how we stop this.</p><p>If it is late again, I must look for a second supplier.</p><p>[Your name]</p>"
+     },
+     {
+      "p": "<b>Checks:</b> under 80 words. Says that he wants to go on. Invents no name and no date."
+     }
+    ]
+   },
+   {
+    "t": "The true hour",
+    "b": [
+     {
+      "table": [
+       [
+        "One week",
+        ""
+       ],
+       [
+        "Tasks",
+        "18 at $2 = $36"
+       ],
+       [
+        "Time on tasks",
+        "3 hours"
+       ],
+       [
+        "Reading the new guideline, unpaid",
+        "1 hour"
+       ],
+       [
+        "True hour",
+        "36 ÷ 4 = $9"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "An email offers $25 an hour. First you pay $30 for the training. What do you do?",
+       [
+        "Do not pay, and do not answer",
+        "Pay, it is earned back in two hours",
+        "Ask for a discount"
+       ],
+       0,
+       "Real projects do not take money from the people who work for them. The high pay is the bait."
+      ]
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "🎧 Iris, your reviewer",
+   "meter": "Judgement",
+   "who": "Iris",
+   "open": "Hi! Five questions about your labels. Number 7: ‘Broken. Can I get new ones?’ You marked it QUESTION. Why?",
+   "steps": [
+    [
+     [
+      "I followed the question mark. But ‘broken’ is a complaint, and rule 1 says that it wins. I will change it.",
+      2,
+      "Exactly. Next, number 12: ‘Send me two if they are still there.’ I have QUESTION. You have ORDER?"
+     ],
+     [
+      "Because it is a question. Anyone can see that.",
+      -2,
+      "Rule 1 sees it differently. Number 12: ‘Send me two if they are still there.’ I have QUESTION, you have ORDER?"
+     ],
+     [
+      "Sorry! I will change whatever you want.",
+      -1,
+      "Not what I want, what the rule wants. Number 12: ‘Send me two if they are still there.’ I have QUESTION, you ORDER?"
+     ]
+    ],
+    [
+     [
+      "I would stay with ORDER. ‘Send me two’ is written there. Is there a rule that I have missed?",
+      2,
+      "No. You are right. I will change mine. Number 20, two answers: why is A better?"
+     ],
+     [
+      "Okay, then QUESTION.",
+      -2,
+      "Hm. You were right, though. Number 20, two answers: why is A better?"
+     ],
+     [
+      "You are wrong.",
+      -1,
+      "Perhaps. Which word decides it? ... ‘Send me’, okay. Number 20: why is A better?"
+     ]
+    ],
+    [
+     [
+      "It keeps to two sentences, as asked. B has four, and two excuses. But A invents a name.",
+      2,
+      "That is a reason I can use. Number 31 took you four seconds. The others took two minutes."
+     ],
+     [
+      "It sounds more professional.",
+      -2,
+      "I cannot check that. And number 31 took you four seconds. The others took two minutes."
+     ],
+     [
+      "It is shorter.",
+      0,
+      "Half of it. And number 31 took you four seconds. The others took two minutes."
+     ]
+    ],
+    [
+     [
+      "I was tired and did not read it properly. Please give it back to me.",
+      2,
+      "Thank you for saying so. One more thing: the rule for voice messages leads to odd results."
+     ],
+     [
+      "I had an AI do that one.",
+      -3,
+      "That is forbidden here. We need your judgement, not its own. And the rule for voice messages is odd."
+     ],
+     [
+      "I am just fast.",
+      -2,
+      "On that one you were also wrong. And the rule for voice messages is odd."
+     ]
+    ],
+    [
+     [
+      "I noticed that too. I followed it, and I noted three examples for you.",
+      2,
+      "Three examples! With those I can repair the rule."
+     ],
+     [
+      "Yes, so I made my own rule.",
+      -3,
+      "Then I have to check all of yours again."
+     ],
+     [
+      "I did not notice anything.",
+      -1,
+      "Look for it next time. It helps us all."
+     ]
+    ]
+   ],
+   "win": [
+    "I would like you on the next project, too.",
+    "You gave in where the rule was against you, stayed where it was with you, and said when you were tired. That is the whole job."
+   ],
+   "mid": [
+    "Good start. Read the guideline again, please.",
+    "Some of it was right. Look for the answer in which you followed taste, or fear, and not the rule."
+   ],
+   "lose": [
+    "I have to give your tasks to someone else.",
+    "A reviewer can forgive a mistake, but not a shortcut or a rule of your own. Try again with the guideline in your hand."
+   ],
+   "again": "Hold the review again"
+  }
+ },
+ "sample": "sample-kit.html"
+}
