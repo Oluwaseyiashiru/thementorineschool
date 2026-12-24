@@ -1,0 +1,8 @@
+// node shoot.js <durations.json> <out dir> <worker> <workers>   |   node shoot.js <durations.json> <out dir> at 1.5 9 20
+const {chromium}=require('playwright'),fs=require('fs');const [D,out,w,...r]=process.argv.slice(2),F=30;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.log('ERROR',e.message);process.exit(1)});
+await p.goto('file://'+__dirname+'/chat.html');await p.evaluate(async()=>{await Promise.all([...document.fonts].map(f=>f.load()));});
+const I=await p.evaluate(d=>{init(d);return{T,D,END,CUT,N:Math.round(END*30),items:IT.map(m=>[m.at,m.cls])}},JSON.parse(fs.readFileSync(D)));await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())));
+fs.mkdirSync(out,{recursive:true});if(w==='0'||w==='at')console.log(JSON.stringify(I));
+const fr=w==='at'?r.map(x=>Math.round(x*F)):[...Array(I.N).keys()].filter(i=>i%r[0]==w);
+for(const i of fr){await p.evaluate(t=>seek(t),i/F);await p.screenshot({path:`${out}/${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}await b.close()})();
