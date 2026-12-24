@@ -1,0 +1,512 @@
+{
+ "course": "Legal Assistant",
+ "slug": "legal-assistant",
+ "thing": "finished Case File",
+ "weeks": 9,
+ "lead": "You start with the end. Alder Row is a made-up law office with one lawyer, Nora Porter. Mr Cole slipped in a shop, hurt his wrist, and wants to hear from you that he will win. Take the call, and help him without giving advice. Then open the finished file: intake, conflict check, dates, index, letter and time. Draw a map of its parts, and build your own.",
+ "sampleCta": "Open the finished file",
+ "need": "You need Google Docs, Sheets and Calendar, and a few friends who will play callers. Everything is invented. Never use a real person’s case, and give nobody legal advice.",
+ "tourIntro": "This is the kind of file you will keep. The office, the people and the counting rule are made up for practice. It is not legal advice.",
+ "tour": [
+  "Open the <a href=\"./sample-kit.html\">finished project</a>. Take Mr Cole’s call. Then do it again, and look for the sentence that would have been advice.",
+  "Find each place in the file where Nora must say yes.",
+  "Count the deadline yourself before you look.",
+  "Find the two papers that are missing.",
+  "Draw your parts map on paper: call, conflict check, intake, dates, file, letter, time, closing. Join them with arrows."
+ ],
+ "modules": [
+  {
+   "t": "Day-one tour",
+   "done": "You took Mr Cole’s call and drew a map of the parts",
+   "change": "Which part would do the most harm if it were missing?",
+   "read": [
+    0
+   ]
+  },
+  {
+   "t": "Your first note in an hour",
+   "done": "Half a page after a 15-minute call with a friend, with the nearest date on top",
+   "change": "Cut it to five lines.",
+   "read": [
+    3
+   ]
+  },
+  {
+   "t": "The map of a case",
+   "done": "Seven steps, each with paper, person and date",
+   "change": "Do it for a tenant.",
+   "read": [
+    1
+   ]
+  },
+  {
+   "t": "The line",
+   "done": "Five dangerous questions, five kind answers, one conflict form",
+   "change": "The caller is your own cousin.",
+   "read": [
+    2
+   ]
+  },
+  {
+   "t": "The intake",
+   "done": "Three notes with facts, source, papers, dates and gaps",
+   "change": "The caller changes the story. What do you write?",
+   "read": [
+    3
+   ]
+  },
+  {
+   "join": 1,
+   "t": "Safe to begin",
+   "done": "Map, line and note agree, and the lawyer has all she needs to decide",
+   "change": "The name shows up in the old client list.",
+   "read": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "t": "The clock",
+   "done": "Five dates counted twice, four alarms, a column for who confirmed",
+   "change": "A public holiday falls on the last day.",
+   "read": [
+    4
+   ]
+  },
+  {
+   "t": "The file",
+   "done": "Twelve papers with sorted names, and an index with two gaps",
+   "change": "A friend looks for one paper. Ten seconds.",
+   "read": [
+    5
+   ]
+  },
+  {
+   "t": "The letters",
+   "done": "Three drafts marked DRAFT, and versions with clear names",
+   "change": "Take out every old-fashioned word.",
+   "read": [
+    6
+   ]
+  },
+  {
+   "join": 2,
+   "t": "Ready to send",
+   "done": "Dates, papers and letter fit together, and nothing leaves without a yes",
+   "change": "The lawyer is on a plane today.",
+   "read": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "t": "The research note",
+   "done": "One question, two official sources, exact words",
+   "change": "Ask an AI the same, and check each of its sources.",
+   "read": [
+    7
+   ]
+  },
+  {
+   "t": "The time",
+   "done": "Five days in tenths of an hour, one clear sentence each",
+   "change": "Which line would a client question?",
+   "read": [
+    8
+   ]
+  },
+  {
+   "join": 3,
+   "t": "The Case File",
+   "done": "One matter from first call to closing letter, in one link, with nobody real in it",
+   "change": "Use it to write to one office today.",
+   "read": [
+    9
+   ]
+  },
+  {
+   "t": "Rebuild on your own",
+   "done": "A second file for a very different matter, in half the time",
+   "change": "Present it in three minutes to someone who plays the lawyer.",
+   "read": [
+    9
+   ],
+   "ideas": "A tenant and a broken heater, a small company and an unpaid bill, a family buying a flat, a will. All invented."
+  }
+ ],
+ "pace": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "kit": {
+  "title": "The Case File",
+  "brief": "One matter at Alder Row, a made-up law office. Training file with invented people. Not legal advice.",
+  "parts": [
+   {
+    "t": "The first call",
+    "b": [
+     {
+      "table": [
+       [
+        "Cole, taken on 4 March 2027",
+        ""
+       ],
+       [
+        "Nearest date",
+        "The shop’s letter: answer within 14 days, offers $200. To Ms Porter today"
+       ],
+       [
+        "What he says",
+        "2 March, about 17:30, Corner Fresh. Wet floor at the fridges, fell on the right wrist. Saw no sign"
+       ],
+       [
+        "Witness",
+        "T. Brown, a customer. He has the number"
+       ],
+       [
+        "Papers",
+        "Photo, the shop’s letter, doctor’s letter (Friday)"
+       ],
+       [
+        "Open",
+        "Camera? Sign? Two weeks without pay: slips"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Which sentence belongs in the note?",
+       [
+        "The shop was careless",
+        "Mr Cole will probably win",
+        "Mr Cole says that he saw no sign"
+       ],
+       2,
+       "You write what he says, and you write that he says it. The other two are judgements, and those are Nora’s."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The conflict check",
+    "b": [
+     {
+      "table": [
+       [
+        "Name",
+        "In our lists?"
+       ],
+       [
+        "Daniel Cole",
+        "No"
+       ],
+       [
+        "Corner Fresh",
+        "No"
+       ],
+       [
+        "Ms Hall, owner",
+        "One ‘Hall’, old client, 2019 → to Nora"
+       ],
+       [
+        "T. Brown, Dr Reyes",
+        "No"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Nora, 4 March:</b> ‘A different Hall. We may go on.’ Mr Cole did not hear about the other Hall."
+     }
+    ]
+   },
+   {
+    "t": "The clock",
+    "b": [
+     {
+      "p": "<b>Practice rule, made up for this course:</b> 21 days. The day of delivery does not count. A last day on a weekend moves to the next working day."
+     },
+     {
+      "run": [
+       "Count it",
+       [
+        [
+         "A practice letter, delivered",
+         "Tuesday 2 March 2027"
+        ],
+        [
+         "Day 1",
+         "Wednesday 3 March"
+        ],
+        [
+         "Day 21",
+         "Tuesday 23 March"
+        ],
+        [
+         "Alarms",
+         "9 March, 16 March, Friday 19 March, 22 March"
+        ],
+        [
+         "Counted by you, confirmed by Nora",
+         "Only now does it go into two calendars"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The index",
+    "b": [
+     {
+      "table": [
+       [
+        "No.",
+        "Date",
+        "What",
+        "Missing?"
+       ],
+       [
+        "1",
+        "2 March",
+        "Photo, wet floor",
+        ""
+       ],
+       [
+        "2",
+        "3 March",
+        "The shop’s letter, offer of $200",
+        ""
+       ],
+       [
+        "3",
+        "4 March",
+        "Dr Reyes’ letter",
+        "Page 2"
+       ],
+       [
+        "4",
+        "5 March",
+        "Our letter to the shop",
+        ""
+       ],
+       [
+        "5",
+        "",
+        "Pay slips, Feb and March",
+        "Asked on 8 March"
+       ]
+      ]
+     },
+     {
+      "try": [
+       "Mr Cole sends a brighter copy of photo 1. ‘You can see it better now.’",
+       [
+        "Delete the old one",
+        "Keep the original untouched, save the new one as a copy, and tell Nora",
+        "Use only the new one"
+       ],
+       1,
+       "The original shows when and how it was taken. Nora must know that a changed copy exists."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The letter",
+    "b": [
+     {
+      "page": "<p><b>DRAFT for N. Porter</b></p><p>Dear Ms Hall,</p><p>We write for Mr Daniel Cole, who fell in your shop on 2 March 2027 at about 17:30.</p><p>Please keep all camera recordings of that day from 17:00 to 18:00, and send us a copy by 12 March 2027.</p><p>[N. Porter to check and sign]</p>"
+     },
+     {
+      "try": [
+       "The letter is ready at 16:00. Nora has not looked at it yet. What now?",
+       [
+        "Ring Nora, and send nothing before her yes",
+        "Sign for her, she would agree",
+        "Send it, it is only a letter"
+       ],
+       0,
+       "It speaks for a client in the name of a lawyer. ‘She would agree’ is not a yes."
+      ]
+     }
+    ]
+   },
+   {
+    "t": "The time",
+    "b": [
+     {
+      "table": [
+       [
+        "Date",
+        "What",
+        "Hours"
+       ],
+       [
+        "4 March",
+        "First call with Mr Cole, note",
+        "0.5"
+       ],
+       [
+        "4 March",
+        "Conflict check",
+        "0.2"
+       ],
+       [
+        "5 March",
+        "Draft of the letter about the recording",
+        "0.7"
+       ],
+       [
+        "8 March",
+        "Call about the missing pay slips",
+        "0.3"
+       ]
+      ]
+     },
+     {
+      "p": "<b>Together:</b> 1.7 hours. At the practice price of $80: $136. Nora decides what goes on the bill."
+     }
+    ]
+   }
+  ],
+  "talk": {
+   "title": "🎧 Mr Cole, first call",
+   "meter": "Calm",
+   "who": "Mr Cole",
+   "open": "I fell in a shop, my wrist is broken, they did nothing! You will get me money, right?",
+   "steps": [
+    [
+     [
+      "That sounds painful. I am Ms Porter’s assistant, not a lawyer. May I take down what happened?",
+      2,
+      "Yes. Good. Finally somebody listens."
+     ],
+     [
+      "Of course, that is a clear case!",
+      -2,
+      "Really? So I will win! Good."
+     ],
+     [
+      "Please send us an email with the details.",
+      -2,
+      "With one hand? I am calling because I cannot type!"
+     ]
+    ],
+    [
+     [
+      "First the names, please: yours, and the shop’s.",
+      2,
+      "Daniel Cole. The shop is Corner Fresh. Ms Hall owns it. Is she a client of yours or something?"
+     ],
+     [
+      "Tell me everything from the beginning.",
+      -1,
+      "So, that shop, Corner Fresh, that Ms Hall... wait, do you know her?"
+     ],
+     [
+      "What was the weather like?",
+      -1,
+      "Indoors? It was at Corner Fresh. Ms Hall’s shop. Do you know her?"
+     ]
+    ],
+    [
+     [
+      "I may never say who is a client, and nobody will hear from me that you called.",
+      2,
+      "Hm. Fair enough. I got a letter from the shop, too."
+     ],
+     [
+      "We have a Hall in our list, one moment.",
+      -3,
+      "What? You know her? And I got a letter from the shop, too!"
+     ],
+     [
+      "No idea.",
+      -1,
+      "No idea. Great. I got a letter from the shop, too."
+     ]
+    ],
+    [
+     [
+      "A letter. Which date is on it, and does it name a day by which you must answer?",
+      2,
+      "It says ‘within 14 days’. They offer $200 if I sign. Should I sign?"
+     ],
+     [
+      "Bring it with you some time.",
+      -2,
+      "Some time? It says ‘within 14 days’, and I should sign for $200. Should I?"
+     ],
+     [
+      "They always do that.",
+      -1,
+      "It says ‘within 14 days’, and they offer $200. Should I sign?"
+     ]
+    ],
+    [
+     [
+      "I may not advise you on that. Please keep it as it is, and I will ask Ms Porter to ring you today.",
+      2,
+      "Today? Good. Then I will wait for her call."
+     ],
+     [
+      "$200 is too little, do not sign.",
+      -3,
+      "So you say no. I will tell them that my lawyer said no."
+     ],
+     [
+      "That is up to you.",
+      -1,
+      "I am calling because I do not know."
+     ]
+    ]
+   ],
+   "win": [
+    "Thank you. That is the first quiet minute since Tuesday.",
+    "You gave no advice, and he still felt helped. And you found a date that nobody had asked about. Now build the file."
+   ],
+   "mid": [
+    "Okay. I hope that somebody calls.",
+    "The most important things are there. Look for the answer that stopped him, or the one that said a little too much."
+   ],
+   "lose": [
+    "My neighbour says I should simply sign.",
+    "Either he heard advice that you may not give, or nobody listened. Try again: names, dates, and a door to Nora."
+   ],
+   "again": "Take the call again"
+  }
+ },
+ "sample": "sample-kit.html"
+}
