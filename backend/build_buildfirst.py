@@ -1,5 +1,5 @@
 """python3 backend/build_buildfirst.py     Writes the Build First page of every course in backend/buildfirst/<folder>.json
-to training/<folder>/buildfirst.html, and puts a card linking to it on training/<folder>/index.html.
+to training/<folder>/buildfirst.html, puts a card linking to it on training/<folder>/index.html, and adds the Build First part to its page in syllabus/.
 A course with a "kit" also gets its finished sample, training/<folder>/sample-kit.html, with backend/buildfirst/<folder>.demo.html
 or the conversation in kit.talk (talk.template.html) at the top. The head, icons and menu come from the Full-Stack page (training/fullstack/buildfirst.html), which is written by hand."""
 import glob, json, os, re, html
@@ -138,6 +138,34 @@ def kit(folder, c):
 </html>
 '''
 
+FULLSTACK = dict(thing='finished sign-up site', weeks=6, need='A phone is enough to look around. You need a laptop to build.', modules=[
+  dict(t='The shop window', done='Your home page, live on the internet and shown on a phone', join=1),
+  dict(t='Working sign-up', done='A friend signs up on your live site and the row appears in your sheet', join=2),
+  dict(t='The full site', done='A visitor signs up and you approve them on your admin page, all live', join=3),
+  dict(t='Rebuild on your own', done='A second live project with the same parts, for a new purpose you choose')])  # that page is written by hand
+
+def syllabus(slug, folder, c):  # the Build First part of the public syllabus page. Every lesson already on the page stays.
+    f = f'{R}/syllabus/{slug}/index.html'; s = re.sub(r'<!--BF-->.*?<!--/BF-->\n', '', open(f).read(), flags=re.S); M = c['modules']; n = 13 if folder == 'fullstack' else len(M)
+    assert os.path.exists(f'{R}/assets/buildfirst/{folder}.jpg'), f'node backend/shoot_buildfirst.js {folder}'
+    end = lambda t: t if t[-1] in '.!?' else t + '.'
+    li = ''.join(f'<li><b>{m["t"]}</b><span>{end(m["done"])}</span></li>' for m in [m for m in M if 'join' in m] + [M[-1]])
+    b = f'''<!--BF-->
+  <section class="bfs" aria-labelledby="bfsH">
+    <div class="kicker">Build First</div>
+    <h2 id="bfsH">Start with the <em class="ac">{c["thing"]}</em>. Then build it yourself.</h2>
+    <div class="bfs-g">
+      <figure><img src="assets/buildfirst/{folder}.jpg" width="780" height="840" loading="lazy" alt="Part of the {c["thing"]}"><figcaption>Part of the {c["thing"]}, made up for practice. You use it on day one.</figcaption></figure>
+      <div><h3>What you will have by the end</h3><ul>{li}</ul></div>
+    </div>
+    <dl><div><dt>Show it</dt><dd>Use your part in front of someone.</dd></div><div><dt>Say it</dt><dd>Explain it without notes.</dd></div><div><dt>Change it</dt><dd>Make one small change without help.</dd></div></dl>
+    <p class="bfs-n">{n} steps, about {c["weeks"]} weeks. Go faster or slower. {c["need"]}</p>
+  </section>
+<!--/BF-->
+'''
+    at = '  <div id="roadmapWrap"'; assert s.count(at) == 1, slug
+    s = re.sub(r'(<div class="kicker">)(The 16-Week Fast-Track Roadmap|The roadmap, week by week)<', r'\1Week by week<', s).replace('<div class="kicker">Modules</div>', '<div class="kicker">The lessons behind each part</div>')
+    open(f, 'w').write(s.replace(at, b + at))
+
 if __name__ == '__main__':
   for f in sorted(glob.glob(f'{R}/backend/buildfirst/*.json')):
       folder = os.path.basename(f)[:-5]; c = json.load(open(f))
@@ -147,3 +175,5 @@ if __name__ == '__main__':
       assert s.count(at) == 1, p
       card = f'''<!--BF--><a class="part-card" href="./buildfirst.html" style="display:block;margin:0 0 1.6rem;border-color:var(--accent)"><div class="pc-kicker">BUILD FIRST</div><h3>See the {c['thing']}, then build it yourself</h3><p>A guided path through these lessons. Use the finished project on day one, then make it one part at a time.</p></a><!--/BF-->\n'''
       open(p, 'w').write(s.replace(at, card + at)); print(folder)
+  tracks = re.findall(r'slug: "([^"]+)"[^}]*?training: "training/([^/]+)/', open(f'{R}/assets/app.js').read()); assert len(tracks) == 62, len(tracks)
+  for slug, folder in tracks: syllabus(slug, folder, FULLSTACK if folder == 'fullstack' else json.load(open(f'{R}/backend/buildfirst/{folder}.json')))
