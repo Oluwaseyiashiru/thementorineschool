@@ -224,22 +224,21 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 /* static course grid (tumble on hover, but no auto-scroll) */
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
 @media (prefers-reduced-motion: reduce){.cm-row{animation:none}}
-/* partners: all six in view, straight on the page; a soft light visits each one in turn */
+/* partners: all in view, straight on the page; a soft light visits each one in turn */
 .partners{padding:3.2rem 0 3.6rem;border-top:1px solid var(--line)}
 .partners .section-head{margin-bottom:1.4rem}
-.pt-grid{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
-.pt-grid li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2rem 1rem 1.6rem;text-align:center}
-.pt-grid li::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);opacity:0;animation:pt-glow 12s ease-in-out var(--d) infinite}
-.pt-mark{position:relative;height:104px;display:flex;align-items:center;justify-content:center;animation:pt-lift 12s ease-in-out var(--d) infinite}
+.pt-grid{display:flex;flex-wrap:wrap;justify-content:center;list-style:none}
+.pt-grid li{flex:0 0 33.333%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2rem 1rem 1.6rem;text-align:center}
+.pt-grid li::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);opacity:0;animation:pt-glow 10s ease-in-out var(--d) infinite}
+.pt-mark{position:relative;height:104px;display:flex;align-items:center;justify-content:center;animation:pt-lift 10s ease-in-out var(--d) infinite}
 .pt-mark img{display:block;max-width:min(100%,210px);max-height:104px;object-fit:contain}
-.pt-word{font-size:clamp(1.7rem,6.4vw,2.3rem);font-weight:500;letter-spacing:-.03em;line-height:1}
 .pt-name{position:relative;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
 html[data-theme="day"] .pt-white{filter:brightness(0) opacity(.88)}
 html[data-theme="night"] .pt-copper{filter:brightness(1.45)}
 html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
 @keyframes pt-glow{0%,22%,100%{opacity:0}10%{opacity:1}}
 @keyframes pt-lift{0%,22%,100%{transform:none}10%{transform:translateY(-5px) scale(1.08)}}
-@media (max-width:700px){.pt-grid{grid-template-columns:repeat(2,1fr)}.pt-grid li{padding:1.4rem .5rem 1.1rem}.pt-mark{height:88px}.pt-mark img{max-width:min(100%,150px);max-height:88px}}
+@media (max-width:700px){.pt-grid li{flex-basis:50%;padding:1.4rem .5rem 1.1rem}.pt-mark{height:88px}.pt-mark img{max-width:min(100%,150px);max-height:88px}}
 @media (prefers-reduced-motion:reduce){.pt-grid li::before,.pt-mark{animation:none}}
 
 /* nav dropdown: Career & Skill Tracks */
@@ -584,7 +583,6 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
       <li style="--d:4s"><span class="pt-mark"><img class="pt-white" src="assets/partners/cities-of-refuge.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Cities of Refuge Campaign</span></li>
       <li style="--d:6s"><span class="pt-mark"><img class="pt-white" src="assets/partners/country-ministries.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Country Ministries International</span></li>
       <li style="--d:8s"><span class="pt-mark"><img class="pt-white" src="assets/partners/atinglez-cakes.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Atinglez Cakes</span></li>
-      <li style="--d:10s"><span class="pt-mark"><span class="pt-word">Bootcamp</span></span></li>
     </ul>
   </div>
 </section>
