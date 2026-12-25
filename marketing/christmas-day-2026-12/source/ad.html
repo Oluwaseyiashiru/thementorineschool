@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><title>Merry Christmas. Here is your gift.</title><style>
+@font-face{font-family:Fr;src:url(fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}:root{--green:#0D8C4F;--leaf:#A8E07F;--gold:#F3CF7A;--paper:#FAF8F4;--ink:#1A1814;--soft:#57524A;--red:#C41E3A}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font:500 44px/1.35 DM;color:#fff;background:#7E1023}
+.bg{position:absolute;inset:0}.r{background:radial-gradient(900px 800px at 50% 38%,#B51F38,transparent),radial-gradient(900px 900px at 90% 100%,#4d0716,transparent),#7E1023}.g{background:radial-gradient(900px 800px at 50% 30%,#12734a,transparent),radial-gradient(900px 900px at 90% 100%,#0a4d57,transparent),#06331f}.n{background:radial-gradient(900px 800px at 50% 30%,#1d3a5c,transparent),#0b1626}
+#snow i{position:absolute;border-radius:50%;background:#fff;opacity:.45;z-index:1}
+.lg{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:99px;padding:10px 32px 10px 22px;font:600 31px Fr;white-space:nowrap;z-index:9}.lg img{height:58px}
+.hd{position:absolute;top:208px;left:40px;right:40px;height:200px;display:grid;place-content:center;text-align:center;font:600 84px/1.08 Fr;letter-spacing:-1px;white-space:pre-line;z-index:8}.hd i{color:var(--leaf)}.r2 i{color:var(--gold)}
+.win{position:absolute;left:100px;top:440px;width:880px;height:1150px;overflow:hidden;border-radius:38px;z-index:3;background:#F9F7F2}.win img{position:absolute;left:0;top:0;width:880px;display:block}
+#tap{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;background:rgba(26,24,20,.26);border:6px solid #fff;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:7}#rip{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;border:8px solid var(--red);z-index:7}
+.sc{position:absolute;left:60px;right:60px;top:430px;height:1180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;text-align:center;z-index:5}
+.card{background:var(--paper);color:var(--ink);border-radius:34px;padding:40px 52px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.p{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}@keyframes pop{from{opacity:0;transform:scale(.7)}}.a{animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}@keyframes up{from{opacity:0;transform:translateY(46px)}}
+.l{animation:l .45s cubic-bezier(.2,1.1,.3,1) both;animation-delay:var(--d)}@keyframes l{from{opacity:0;transform:translateX(900px) rotate(6deg)}}.f{animation:f .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}@keyframes f{from{opacity:0;transform:translateY(-500px) rotate(-14deg)}}
+.lid{animation:lid .9s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d);transform-origin:20% 90%;transform-box:fill-box}@keyframes lid{to{transform:translate(-30px,-95px) rotate(-14deg)}}
+.out{animation:out .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--d) + .35s)}@keyframes out{from{transform:translateY(120px);opacity:0}}
+.btn{background:var(--green);color:#fff;font-weight:700;font-size:54px;padding:32px 60px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.url{font-weight:700;font-size:41px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}.chips span{background:var(--paper);color:var(--ink);border-radius:99px;padding:18px 36px;font-weight:700;font-size:44px}
+.bl{display:grid;grid-template-columns:repeat(5,150px);gap:18px;justify-content:center}.bl s{height:170px;border-radius:26px;box-shadow:inset 0 0 0 5px #ffffff40;text-decoration:none}.bl b{height:170px;border-radius:26px;display:grid;place-content:center;font:600 116px/1 Fr;background:var(--paper);color:var(--green);box-shadow:0 18px 40px rgba(0,0,0,.3)}.bl b.k{background:var(--leaf);color:#06331f}
+.st{width:860px;height:172px;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28);flex:none}.st img{width:860px;display:block}.kc{width:640px;border-radius:30px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);flex:none}.kc img{width:100%;display:block}
+.tk{position:relative;width:820px;background:#fff;border-radius:26px;padding:22px 40px;box-shadow:0 14px 34px rgba(0,0,0,.3)}.tk img{display:block;width:100%}.tk img+img{position:absolute;left:40px;top:22px;width:740px}
+.tm{position:absolute;top:1520px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);border-radius:99px;padding:18px 46px;font-weight:700;font-size:50px;z-index:6;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+#cover{position:absolute;inset:0;z-index:20;display:none}.cv .lg,.cv #cover{display:flex}.cv>:not(#cover):not(.lg):not(#snow):not(#red){display:none}
+#cover{flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:150px 60px 230px;text-align:center}#cover h1{font:600 158px/1 Fr;letter-spacing:-4px}#cover h2{font:italic 600 88px/1.1 Fr;color:var(--gold)}
+</style><body><div class="bg g"></div><div class="bg n" id="nite"></div><div class="bg r" id="red"></div><div id="snow"></div><div class="lg"><img src="/assets/logo-christmas.svg">The Mentorine School</div><div id="hds"></div><div id="wins"></div><div id="tap"></div><div id="rip"></div><div id="tms"></div><div id="scs"></div><div id="cover"></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>(x=cl(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const gift=(h,d)=>`<svg viewBox="-20 -110 300 370" style="height:${h}px;overflow:visible"><g class="out" style="--d:${d}s"><rect x="40" y="-40" width="180" height="130" rx="14" fill="#FAF8F4"/><text x="130" y="12" text-anchor="middle" font-family="DM" font-weight="700" font-size="22" fill="#57524A">any one course</text><text x="130" y="66" text-anchor="middle" font-family="Fr" font-style="italic" font-size="54" fill="#0D8C4F">2027</text></g><rect x="12" y="76" width="236" height="170" rx="14" fill="#0D8C4F" stroke="#A8E07F" stroke-width="3"/><rect x="113" y="76" width="34" height="170" fill="#C41E3A"/><g class="lid" style="--d:${d}s"><rect x="0" y="36" width="260" height="50" rx="12" fill="#0FA05B"/><rect x="113" y="36" width="34" height="50" fill="#D32543"/><path d="M130 36C108-8 52-10 52 14s46 24 78 22zM130 36c22-44 78-46 78-22s-46 24-78 22z" fill="#C41E3A"/><circle cx="130" cy="34" r="14" fill="#9E1530"/></g></svg>`;
+const N=['Virtual Assistant','Bookkeeper','Customer Support','Data Analyst','Social Media Manager','Copywriter','Graphic Designer','Video Editor','Shopify Assistant','AI Agent Creation'];
+// [line, from, to (part of that line), pictures, heading, taps inside the shot]
+const SH=[[2,0,.4,'va','Virtual\n<i>Assistant</i>'],[2,.4,.6,'bookkeeping','Book<i>keeper</i>'],[2,.6,1,'support','Customer\n<i>Support</i>'],
+ [3,0,.32,'dataanalyst','Data\n<i>Analyst</i>',1],[3,.32,.72,'socialmedia','Social Media\n<i>Manager</i>'],[3,.72,1,'copywriter','Copy<i>writer</i>'],
+ [4,0,.31,'graphic','Graphic\n<i>Designer</i>'],[4,.31,.56,'video','Video\n<i>Editor</i>'],[4,.56,.76,'shopify','Shopify\n<i>Assistant</i>'],[4,.76,1,'aiagentcreation','AI Agent\n<i>Creation</i>'],
+ [6,0,1,'dataanalyst','Start with the\n<i>finished work.</i>',[.42,.68]],
+ [9,0,.38,'pace-0','Your own\n<i>pace.</i>','Before work'],[9,.38,.68,'pace-1','Your own\n<i>pace.</i>','On your break'],[9,.68,1,'pace-2','Your own\n<i>pace.</i>','At night']];
+const X={0:.5,4:1.9,7:.9,8:.3}; // a little extra time after these lines
+let T,D,END,S;const W=880,H=1150,L=11;
+const flakes=()=>{let s='';for(let i=0;i<38;i++)s+=`<i style="width:${6+i%5*3}px;height:${6+i%5*3}px;left:${i*137%1080}px;top:${i*229%1920}px"></i>`;snow.innerHTML=s};
+window.cov=()=>{flakes();cover.innerHTML='<h1>Merry<br>Christmas</h1><h2>Here is your gift</h2>'+gift(560,-9)+'<div class="card" style="font-size:54px;padding:26px 50px"><b>Any one course for 2027</b></div>';document.body.className='cv';document.getAnimations().forEach(a=>a.finish())};
+window.init=(dur,shots)=>{D=dur;T=[];let t=0;D.forEach((d,i)=>{T.push(t);t+=.2+d+.36+(X[i]||0)});END=t+1.3;T.push(END);flakes();
+ S=SH.map(([l,a,b,f,h,tp])=>{const at=x=>T[l]+(x?.2:0)+D[l]*x+(x==1?.36:0),s={t0:at(a),t1:at(b),l,f,h};if(/pace/.test(f)){s.st=[{h:470/390}];s.im=[f];s.tm=tp;s.tp=[]}else{const n=l==6?3:Math.min(2,shots[f].length);s.st=shots[f].slice(0,n);s.im=s.st.map((x,i)=>f+'-'+i);s.tp=(Array.isArray(tp)?tp:[.44]).slice(0,n-1).map(x=>s.t0+(s.t1-s.t0)*x)}return s});
+ wins.innerHTML=S.map(s=>`<div class="win" ${s.f=='pace-2'?'style="background:#13120d"':''}>${s.im.map(x=>`<img src="shots/${x}.jpg">`).join('')}</div>`).join('');tms.innerHTML=S.map(s=>s.tm?`<div class="tm">${s.tm}</div>`:'<div></div>').join('');
+ const at=(i,f,x=0)=>`style="--d:${(T[i]+.2+D[i]*f+x).toFixed(2)}s"`,big=(w,o,k)=>w.split('').map((c,i)=>`<s><b class="f ${k}" ${at(5,.6,o+i*.05)}>${c}</b></s>`).join('');
+ const sc=[[0,'Merry\n<i>Christmas</i>',`${gift(760,T[0]+.2+D[0]*.45)}<div class="card p" ${at(0,.6)} ><b style="font:600 74px Fr">Here is your gift</b></div>`,1],
+  [1,'One course.\n<i>All of 2027.</i>',`<div class="card p" ${at(1,0)}><div style="font:600 280px/1 Fr;color:var(--red)">1</div><b style="font:600 74px Fr">course</b></div><div class="card p" ${at(1,.3)}><b style="font:600 100px/1.1 Fr;color:var(--green)">2027</b><br>1 January to 1 December</div><div class="a" ${at(1,.72)}><b style="font-size:64px">You choose it.</b></div>`,1],
+  [4,'Which one\n<i>is yours?</i>',`<div class="chips">${N.map((n,i)=>`<span class="p" ${at(4,1,.36+i*.06)}>${n}</span>`).join('')}</div>`],
+  [5,'How will you\n<i>truly learn it?</i>',`<div class="bl">${big('BUILD',0,'')}</div><div class="bl">${big('FIRST',.25,'k')}</div>`],
+  [7,'Then build\n<i>it yourself.</i>',[0,1,2,3,4].map(i=>`<div class="st l" ${at(7,.1+i*.15)}><img src="shots/c${i}.jpg"></div>`).join('')+`<div class="st p" ${at(7,1,.15)}><img src="shots/c5.jpg"></div>`],
+  [8,'You truly\n<i>learn it.</i>',[6,7,8].map((i,j)=>`<div class="kc l" ${at(8,.02+j*.15)}><img src="shots/c${i}.jpg"></div>`).join('')+`<div class="tk p" ${at(8,.55)}><img src="shots/tick-0.jpg"><img class="p" ${at(8,.82)} src="shots/tick-1.jpg"></div>`],
+  [10,'Give ₦1,000\n<i>or more.</i>',`<div class="card p" ${at(10,.02)}>A gift of<div style="font:600 190px/1.1 Fr;color:var(--green)">₦1,000</div><b style="font:600 66px Fr">or more</b></div><div class="card p" style="padding:0;overflow:hidden;width:460px;--d:${T[10]+.2+D[10]*.6}s"><b style="display:block;background:var(--red);color:#fff;font:600 48px Fr;padding:18px">January</b><div style="font:600 170px/1.2 Fr">1</div><div style="padding-bottom:24px">Your course opens</div></div>`,1],
+  [11,'Merry\n<i>Christmas</i>',`${gift(560,T[11]+.4)}<div class="btn p" ${at(11,.3)}>Unwrap your course</div><div class="a" ${at(11,.45)}>For yourself, or for someone you love.<br>Closes <b>3 January</b>.</div><div class="url a" ${at(11,.55)}>thementorineschool.com/YourGiftforChristmas</div>`,1]];
+ scs.innerHTML=sc.map(x=>{const a=x[0]==4?T[4]+.2+D[4]+.3:T[x[0]],z=x[0]==L?1e9:T[x[0]+1];x.a=a;x.z=z;return`<div class="sc" data-a="${a}" data-z="${z}">${x[2]}</div>`}).join('');
+ [...scs.children].forEach((e,i)=>{if([7,8].includes(sc[i][0]))e.style.gap='20px'});
+ S.filter(s=>s.l==4).at(-1).t1=T[4]+.2+D[4]+.3;
+ hds.innerHTML=[...S.map((s,i)=>[S[i-1]&&S[i-1].h==s.h?-1:s.t0,S[i+1]&&S[i+1].h==s.h?-1:s.t1,s.h]).reduce((r,x)=>{if(x[0]==-1)r.at(-1)[1]=x[1];else r.push(x);return r},[]),...sc.map(x=>[x.a,x.z,x[1],x[3]])].map(x=>`<div class="hd ${x[3]?'r2':''}" data-a="${x[0]}" data-z="${x[1]}"><div>${x[2]}</div></div>`).join('');
+ document.getAnimations().forEach(a=>a.pause());
+};
+window.seek=t=>{
+ document.getAnimations().forEach(a=>a.currentTime=t*1000);
+ [...snow.children].forEach((s,i)=>{s.style.left=(i*137%1080)+Math.sin(t*.6+i)*30+'px';s.style.top=((i*229+t*(46+i%5*24))%1960)-20+'px'});
+ const wipe=t<T[5]?ez((t-T[2]+.1)/.5):1-ez((t-T[10]+.1)/.5);red.style.clipPath=`circle(${(1-wipe)*1180}px at 50% 50%)`;nite.style.opacity=t<T[10]+.6?ez((t-(T[9]+.2+D[9]*.66))/.4):0;
+ [...hds.children].forEach(h=>{const a=+h.dataset.a,z=+h.dataset.z,on=t>=a&&t<z,k=1-Math.pow(1-cl((t-a)/.28),3);h.style.display=on?'':'none';h.style.transform=`translateY(${(1-k)*26}px)`;h.style.opacity=a?.25+.75*k:1});
+ tap.style.opacity=rip.style.opacity=0;
+ S.forEach((s,i)=>{const w=wins.children[i],on=t>=s.t0-.01&&t<s.t1+.3;w.style.display=on?'':'none';tms.children[i].style.display=on?'':'none';if(!on)return;
+  const e=1-Math.pow(1-cl((t-s.t0)/.34),3),o=ez((t-s.t1)/.3);w.style.transform=`translateX(${(1-e)*1080-o*1080}px) rotate(${(1-e)*3-o*3}deg)`;if(s.tm)tms.children[i].style.transform=`translateX(calc(-50% + ${(1-e)*1080-o*1080}px))`;
+  const chat=/book|shop/.test(s.f),y=j=>{const h=s.st[j].h*W;return h<=H?(H-h)/2:chat?H-h:0};let Y=y(0);s.tp.forEach((q,j)=>{Y+=(y(j+1)-y(j))*ez((t-q-.1)/.4)});
+  if(!chat&&s.st[0].h*W>H)Y-=Math.min(s.st[0].h*W-H,s.l==6?520:200)*ez((t-(s.tp.at(-1)||s.t0+.3)-.35)/(s.l==6?1.6:Math.max(.6,s.t1-s.t0-.4)));
+  [...w.children].forEach((g,j)=>{g.style.opacity=j?cl((t-s.tp[j-1]-.1)/.06):1;g.style.transform=`translateY(${Y}px)`;g.style.visibility=j<w.children.length-1&&t>s.tp[j]+.16?'hidden':''});
+  s.tp.forEach((q,j)=>{const pre=Math.min(.45,q-s.t0-.3),r=(t-q)/.4;if(t>q-pre&&r<1){const Xx=100+s.st[j].x*W,V=440+y(j)+s.st[j].y*s.st[j].h*W,m=1-ez((t-q+pre)/(pre*.85));tap.style.cssText=`left:${Xx+m*160}px;top:${V+m*240}px;opacity:${cl((t-q+pre)/.12)*cl((1-r)*2)};transform:scale(${1-.25*Math.max(0,1-Math.abs(t-q)/.12)})`;if(r>0)rip.style.cssText=`left:${Xx}px;top:${V}px;opacity:${1-r};transform:scale(${1+r*1.8})`}});
+ });
+ [...scs.children].forEach(s=>{const a=+s.dataset.a,z=+s.dataset.z;s.style.opacity=t<a?0:z>1e8?1:cl((z-t)/.15);s.style.visibility=t<a||t>=z?'hidden':''});
+};
+</script>
