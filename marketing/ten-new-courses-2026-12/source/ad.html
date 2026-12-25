@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>Ten new courses</title><style>
+@font-face{font-family:Fr;src:url(fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}:root{--green:#0D8C4F;--leaf:#A8E07F;--paper:#FAF8F4;--ink:#1A1814;--soft:#57524A;--navy:#305D85;--red:#C41E3A}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font:500 44px/1.35 DM;color:#fff;background:radial-gradient(900px 800px at 50% 30%,#12734a,transparent),radial-gradient(900px 900px at 90% 100%,#0a4d57,transparent),#06331f}
+.row{position:absolute;white-space:nowrap;font:600 150px Fr;color:#fff;opacity:.035}
+.lg{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:99px;padding:10px 32px 10px 22px;font:600 31px Fr;white-space:nowrap;z-index:9}.lg img{height:58px}
+.hd{position:absolute;top:208px;left:40px;right:40px;height:200px;display:grid;place-content:center;text-align:center;font:600 84px/1.08 Fr;letter-spacing:-1px;white-space:pre-line;z-index:8}.hd i{color:var(--leaf)}
+.win{position:absolute;left:100px;top:440px;width:880px;height:1150px;overflow:hidden;border-radius:38px;z-index:3}.win img{position:absolute;left:0;top:0;width:880px;border-radius:36px;display:block}
+#tap{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;background:rgba(26,24,20,.26);border:6px solid #fff;box-shadow:0 4px 20px rgba(0,0,0,.4);z-index:6}#rip{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;border:8px solid var(--green);z-index:6}
+#dots{position:absolute;top:1628px;left:0;right:0;display:flex;justify-content:center;gap:18px;z-index:4}#dots i{width:54px;height:14px;border-radius:9px;background:#ffffff3a;overflow:hidden}#dots i::after{content:"";display:block;height:100%;width:calc(var(--f,0)*100%);background:var(--leaf)}
+.sc{position:absolute;left:60px;right:60px;top:430px;height:1180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center;z-index:5}
+.card{background:var(--paper);color:var(--ink);border-radius:34px;padding:44px 52px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.p{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}@keyframes pop{from{opacity:0;transform:scale(.7)}}.a{animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}@keyframes up{from{opacity:0;transform:translateY(46px)}}
+.x{animation:x .25s ease-out both;animation-delay:var(--d)}@keyframes x{from{opacity:0;transform:scale(1.8)}}
+.btn{background:var(--green);color:#fff;font-weight:700;font-size:54px;padding:32px 60px;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}.url{font-weight:700;font-size:50px}
+.wk{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;width:900px}.wk div{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;padding:20px 0 24px;font:600 76px/1 Fr}.wk small{display:block;font:700 28px DM;color:var(--soft);margin-bottom:8px}.wk .z{background:var(--red);color:#fff}.wk .z small{color:#fff}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}.chips span{background:var(--paper);color:var(--ink);border-radius:99px;padding:16px 34px;font-weight:700;font-size:40px}
+#cover{position:absolute;inset:0;z-index:20;display:none}.cv .lg,.cv #cover{display:flex}.cv>:not(#cover):not(.lg){display:none}
+#cover{flex-direction:column;align-items:center;justify-content:center;gap:56px;padding:150px 70px 250px;text-align:center}#cover h1{font:600 170px/.98 Fr;letter-spacing:-4px}#cover h1 i{color:var(--leaf)}
+.bub{align-self:flex-start;text-align:left;background:var(--paper);color:var(--ink);border-radius:40px 40px 40px 8px;padding:34px 46px;font-size:58px;line-height:1.25;box-shadow:0 24px 60px rgba(0,0,0,.3)}.bub b{display:block;font-size:36px;color:var(--soft)}.me{align-self:flex-end;background:#DDF3E5;border-radius:40px 40px 8px 40px}
+</style><body><div class="lg"><img src="/assets/logo.svg">The Mentorine School</div><div id="bg"></div><div id="hds"></div><div id="wins"></div><div id="tap"></div><div id="rip"></div><div id="dots"></div><div id="scs"></div>
+<div id="cover"><h1>10 new<br><i>courses</i></h1><div class="bub"><b>Peter, a customer</b>Hello? I want to cancel.</div><div class="bub me"><b>You</b>What would you say?</div><div class="btn" style="margin-top:10px">Try one free for 7 days</div><div class="url">thementorineschool.com</div></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>(x=cl(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2);
+const N=['Sales Development','Shopify Assistant','Bookkeeper','Recruiter','Medical Virtual Assistant','Legal Assistant','Customer Success','Paid Ads Specialist','AI Video & Image Creator','AI Data Trainer'];
+// [line, from, to (part of that line), pictures, heading, course number, tap times inside the shot]
+const SH=[[0,0,1,'customersuccess','He wants\n<i>to cancel.</i>',-1,[]],[1,0,1,'customersuccess','Choose an answer.\n<i>See what happens.</i>',-1,[.16,.62]],
+ [2,0,.22,'salesdevelopment','',0],[2,.22,.46,'shopify','',1],[2,.46,.66,'bookkeeping','',2],[2,.66,1,'recruiter','',3],
+ [3,0,.36,'medicalva','',4],[3,.36,.62,'legalassistant','',5],[3,.62,1,'customersuccess','',6],
+ [4,0,.27,'paidads','',7],[4,.27,.54,'aicreator','',8],[4,.54,1,'aitrainer','',9],
+ [5,0,.33,'lesson.jpg','Short\n<i>lessons.</i>',-1,[]],[5,.33,.56,'try.jpg','Things\n<i>to tap.</i>',-1,[]],[5,.56,1,'project.jpg','One finished\n<i>project.</i>',-1,[]]];
+let T,D,END,S;const W=880,H=1150;
+window.init=(dur,shots)=>{D=dur;T=[];let t=0;D.forEach((d,i)=>{T.push(t);t+=d?.2+d+.38:0});END=t+1.3;T.push(END);
+ bg.innerHTML=[0,1,2,3,4,5,6].map(i=>`<div class="row" style="top:${60+i*265}px">${[...N.slice(i),...N.slice(0,i)].join(' · ')}</div>`).join('');
+ dots.innerHTML=N.map(()=>'<i></i>').join('');
+ S=SH.map(([l,a,b,f,h,n,tp])=>{const at=x=>T[l]+(x?.2:0)+D[l]*x+(x==1?.38:0),s={t0:at(a),t1:at(b),n,l,f,h:h||N[n].replace(/^(.*?) (.*)$/,(m,x,y)=>`${x}\n<i>${y}</i>`),tall:/jpg/.test(f)};if(n==2)s.h='Book<i>keeper</i>';if(n==3)s.h='<i>Recruiter</i>';
+  s.st=s.tall?[{}]:shots[f];s.tp=(tp||[.42]).map(x=>s.t0+(s.t1-s.t0)*x);return s});
+ wins.innerHTML=S.map(s=>`<div class="win">${s.tall?`<img src="shots/${s.f}">`:s.st.slice(0,s.tp.length+1).map((x,i)=>`<img src="shots/${s.f}-${i}.jpg">`).join('')}</div>`).join('');
+ const at=(i,f)=>`style="--d:${(T[i]+.2+D[i]*f).toFixed(2)}s"`,days=[25,26,27,28,29,30,31,1,2,3];
+ const sc=[
+  [6,'Free for\n<i>seven days.</i>',`<div class="card p" ${at(6,.02)}><div style="font:600 300px/1 Fr;color:var(--green)">7</div><b style="font:600 66px Fr">days, any one course</b></div><div class="card a" ${at(6,.5)}><b>No card needed</b></div><div class="btn p" ${at(6,.66)}>Start my free 7 days</div>`],
+  [7,'Or one course\n<i>for 2027.</i>',`<div class="card p" ${at(7,.35)}>A gift of<div style="font:600 190px/1.1 Fr;color:var(--green)">₦1,000</div><b style="font:600 66px Fr">or more</b></div><div class="card a" ${at(7,.08)}><b>Any one course</b><br>1 January to 1 December 2027</div>`],
+  [8,'It closes\n<i>3 January.</i>',`<div class="wk">${days.map((d,i)=>`<div class="${d==3?'z ':''}p" ${at(8,d==3?.45:i*.035)}><small>${i<7?'DEC':'JAN'}</small>${d}</div>`).join('')}</div><div class="card a" ${at(8,.62)}><b>100 seats for each course</b></div>`],
+  [9,'Which one will you\n<i>start with?</i>',`<div class="chips">${N.map((n,i)=>`<span class="p" ${at(9,i*.05)}>${n}</span>`).join('')}</div><div class="btn p" ${at(9,.6)}>Choose your course</div><div class="url a" ${at(9,.7)}>thementorineschool.com</div>`]].filter(x=>D[x[0]]);
+ scs.innerHTML=sc.map(x=>`<div class="sc" data-i="${x[0]}">${x[2]}</div>`).join('');
+ hds.innerHTML=[...S.map(s=>[s.t0,s.t1,s.h]),...sc.map(x=>[T[x[0]],x[0]==9?1e9:T[x[0]]+.58+D[x[0]],x[1]])].map(x=>`<div class="hd" data-a="${x[0]}" data-z="${x[1]}"><div>${x[2]}</div></div>`).join('');
+ document.getAnimations().forEach(a=>a.pause());
+};
+window.seek=t=>{
+ document.getAnimations().forEach(a=>a.currentTime=t*1000);
+ [...bg.children].forEach((r,i)=>r.style.transform=`translateX(${i%2?-900+t*26:-t*26-60}px)`);
+ [...hds.children].forEach(h=>{const a=+h.dataset.a,z=+h.dataset.z,on=t>=a&&t<z,k=1-Math.pow(1-cl((t-a)/.28),3);h.style.display=on?'':'none';h.style.transform=`translateY(${(1-k)*26}px)`;h.style.opacity=a?.25+.75*k:1});
+ let tp=null;tap.style.opacity=rip.style.opacity=0;
+ S.forEach((s,i)=>{const w=wins.children[i],on=t>=s.t0-.01&&t<s.t1+.3,cut=S[i+1]&&S[i+1].f==s.f;w.style.display=on&&!(cut&&t>=s.t1)?'':'none';if(!on)return;
+  const same=i&&S[i-1].f==s.f,e=same||(!i)?1:1-Math.pow(1-cl((t-s.t0)/.34),3),o=cut?0:ez((t-s.t1)/.3);w.style.transform=`translateX(${(1-e)*1080-o*1080}px) rotate(${(1-e)*3-o*3}deg)`;
+  if(s.tall){const g=w.firstChild,h=g.offsetHeight||H,k=cl((t-s.t0-.3)/(s.t1-s.t0-.3));g.style.transform=`translateY(${h<H?(H-h)/2:-Math.min(h-H,s.f=='project.jpg'?900:260)*ez(k)}px)`;return}
+  const y=j=>{const h=s.st[j].h*W;return h<=H?(H-h)/2:H-h};let Y=y(0);
+  s.tp.forEach((q,j)=>{Y+=(y(j+1)-y(j))*ez((t-q-.1)/.4)});
+  [...w.children].forEach((g,j)=>{g.style.opacity=j?cl((t-s.tp[j-1]-.1)/.06):1;g.style.transform=`translateY(${Y}px)`;g.style.visibility=j<w.children.length-1&&t>s.tp[j]+.16?'hidden':''});
+  s.tp.forEach((q,j)=>{const r=(t-q)/.4;const pre=Math.min(.45,q-s.t0-(same?0:.3));if(t>q-pre&&r<1){const Y0=y(j),X=100+s.st[j].x*W,V=440+Y0+s.st[j].y*s.st[j].h*W,m=1-ez((t-q+pre)/(pre*.85));tap.style.cssText=`left:${X+m*160}px;top:${V+m*240}px;opacity:${cl((t-q+pre)/.12)*cl((1-r)*2)};transform:scale(${1-.25*Math.max(0,1-Math.abs(t-q)/.12)})`;if(r>0)rip.style.cssText=`left:${X}px;top:${V}px;opacity:${1-r};transform:scale(${1+r*1.8})`}});
+ });
+ const m=t>=T[2]-.01&&t<T[5]+.2;dots.style.opacity=m?1:0;S.filter(s=>s.n>=0).forEach(s=>dots.children[s.n].style.setProperty('--f',cl((t-s.t0)/(s.t1-s.t0))));
+ [...scs.children].forEach(s=>{const i=+s.dataset.i,a=T[i];s.style.opacity=t<a?0:i==9?1:cl((a+.58+D[i]-t)/.15)});
+};
+</script>
