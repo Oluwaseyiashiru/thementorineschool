@@ -15,8 +15,11 @@
  *   • gift      — Christmas Gift 2027. Called by /YourGiftforChristmas/thanks.html after
  *                 Paystack redirects back: confirms the payment, lets them choose one course,
  *                 emails the gift pass, counts seats. Everything is in the "Gifts" tab.
- *                 Paid by direct bank transfer? Check your bank, then add a row in "Gifts"
- *                 with Name, Email and Amount only. The next hourly check emails their link.
+ *   • transfer  — Paid by direct bank transfer on /YourGiftforChristmas/transfer.html: the details go
+ *                 to the "Transfers" tab and the receipt is emailed to admin@. Check your bank, then press
+ *                 the button in that email, or tick "Money seen" in the tab (sent at the next hourly check).
+ *                 Nobody gets a pass before that. A receipt alone proves nothing.
+ *                 By hand still works too: a row in "Gifts" with Name, Email and Amount only.
  *   • syncPayments (hourly trigger) — catches renewals and anyone who closed the tab
  *                 before the redirect. Same checks, same email. Never emails twice for
  *                 the same Paystack reference. Payments that are not Mentorine's (ERJ, AI Sprint)
@@ -72,6 +75,7 @@ var TABS = {
   Birthday: ['Timestamp', 'Name', 'Email', 'Course', 'Source', 'Device time'],
   ERJ:      ['First activated', 'Name', 'Email', 'Course', 'ERJ code', 'ERJ cohort', 'Last activated', 'Activations'],
   Gifts:    ['Timestamp', 'Name', 'Email', 'Phone', 'Amount (₦)', 'Reference', 'Status', 'Course', 'Gift pass', 'Pass emailed', 'Link emailed', 'Via'],
+  Transfers: ['Timestamp', 'Name', 'Email', 'Phone', 'Amount (₦)', 'Course', 'Name on the bank account', 'Money seen', 'Reference', 'Sent to Gifts'],
   'Follow-ups': ['Email', 'First email', 'Second email', 'Stopped'],
   'Other payments': ['Timestamp', 'Email', 'Amount (₦)', 'Reference', 'What Paystack says it was for']
 };
@@ -165,8 +169,9 @@ function setup() {
 /* ============================ web entry ============================ */
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.paid) return paidPage_(String(p.paid), p.yes === '1');
   if (p.stop) return stopPage_(lower_(p.stop), String(p.k || ''), p.yes === '1');
-  return json_({ ok: true, service: 'Mentorine students & partners', version: 4, courses: Object.keys(COURSES).length });
+  return json_({ ok: true, service: 'Mentorine students & partners', version: 5, courses: Object.keys(COURSES).length });
 }
 
 function doPost(e) {
@@ -178,6 +183,7 @@ function doPost(e) {
     if (action === 'confirm')  return json_(confirm_(String(b.reference || '')));
     if (action === 'erj')      return json_(erj_(b));
     if (action === 'gift')     return json_(gift_(String(b.reference || ''), String(b.course || '')));
+    if (action === 'transfer') return json_(transfer_(b));
     if (action === 'birthday') { append_('Birthday', [new Date(), clip_(b.name), lower_(b.email), clip_(b.course), clip_(b.source), clip_(b.at)]); return json_({ ok: true }); }
     return json_({ ok: false, error: 'unknown_action' });
   } catch (err) {
@@ -251,6 +257,7 @@ function syncPayments() {
     else if (!findPartner_(tx.reference) && !giftRow_(tx.reference)) logOther_(tx);
   });
   if (own) syncAccount_('LAST_GIFT_SYNC', own, function (tx) { if (origin_(tx) === 'gift') addGift_(tx, 'hourly check'); });
+  rows_('Transfers').forEach(function (v) { if (v[7] === true && !v[9]) approveTransfer_(v[8]); });
   giftFollowUps_();
   if (PropertiesService.getScriptProperties().getProperty('FOLLOW_UPS') === 'on') sendFollowUps_(new Date());
 }
@@ -367,6 +374,66 @@ function giftFollowUps_() {
 }
 
 function slugOf_(name) { return Object.keys(COURSES).filter(function (k) { return COURSES[k] === name; })[0] || ''; }
+/* Bank transfers. The reference is secret: only the email to admin@ and the sheet show it before you approve. */
+function transfer_(b) {
+  var plain = function (v) { return clip_(v).trim().replace(/^[=+\-@]+/, ''); };   // a sheet would run a text that starts with =
+  var name = plain(b.name), email = lower_(b.email), payer = plain(b.payer), naira = Math.floor(Number(b.amount)), slug = String(b.course || ''), file = String(b.file || '');
+  if (new Date() > new Date(GIFT_CLOSE)) return { ok: false, error: 'closed' };
+  if (!name || !payer || !/^[^\s@=+\-][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
+  if (!(naira >= GIFT_MIN && naira < 1e8)) return { ok: false, error: 'amount' };
+  if (!COURSES.hasOwnProperty(slug)) return { ok: false, error: 'bad_course' };
+  if (fullCourses_().indexOf(slug) !== -1) return { ok: false, error: 'full', full: fullCourses_() };
+  var kind = b.type === 'application/pdf' ? 'pdf' : b.type === 'image/jpeg' ? 'jpg' : '';
+  if (!kind || file.length < 100 || file.length > 5e6 || /[^A-Za-z0-9+\/=]/.test(file)) return { ok: false, error: 'bad_file' };
+  var ref = 'TRANSFER-' + Utilities.getUuid(), day = Date.now() - 86400000;
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var rows = rows_('Transfers');
+    if (rows.some(function (v) { return !v[9] && lower_(v[2]) === email; })) return { ok: true, already: true };
+    // shortcut: at most 40 in a day, so a prankster cannot use up Brevo's daily emails; raise it if a real day gets that busy
+    if (rows.filter(function (v) { return new Date(v[0]).getTime() > day; }).length >= 40) return { ok: false, error: 'busy' };
+    append_('Transfers', [new Date(), name, email, plain(b.phone), naira, COURSES[slug], payer, false, ref, '']);
+    var sh = tab_('Transfers'); sh.getRange(sh.getLastRow(), 8).insertCheckboxes();
+  } finally { lock.releaseLock(); }
+  var line = function (a, v) { return '<strong>' + a + ':</strong> ' + esc_(v) + '<br>'; };
+  mail_('Mentorine', ADMIN_COPY, 'Check your bank: ₦' + naira.toLocaleString() + ' from ' + payer,
+    '<p>Someone says they paid for a Christmas gift course by bank transfer. The receipt is attached.</p><p>' + line('Money should come from', payer) + line('Amount', '₦' + naira.toLocaleString()) +
+    line('Student', name) + line('Email', email) + line('Phone', clip_(b.phone)) + line('Course', COURSES[slug]) + '</p>' +
+    '<p><strong>Open your bank app first.</strong> A receipt can be faked. When you have seen the money, press this:</p>' + bigLink_(EXEC_URL + '?paid=' + ref, 'I have seen the money') +
+    '<p>If the money is not there, do nothing. No pass is sent.</p>', true, { name: 'receipt.' + kind, content: file });
+  return { ok: true };
+}
+function approveTransfer_(ref) {
+  var t = null, lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var rows = rows_('Transfers'), i = rows.map(function (v) { return String(v[8]); }).indexOf(ref);
+    if (i === -1) return null;
+    t = rows[i];
+    if (!giftRow_(ref)) append_('Gifts', [new Date(), t[1], lower_(t[2]), t[3], t[4], ref, 'Choose course', '', '', '', '', 'bank transfer']);
+    tab_('Transfers').getRange(i + 2, 8).setValue(true); tab_('Transfers').getRange(i + 2, 10).setValue('yes');
+  } finally { lock.releaseLock(); }
+  if (givePass_(ref, slugOf_(t[5]))) giftFollowUps_();   // the course filled up meanwhile: email the link to choose another
+  return giftRow_(ref).v;
+}
+/* A button first, because some mail apps open every link by themselves. */
+function paidPage_(ref, yes) {
+  var t = rows_('Transfers').filter(function (v) { return String(v[8]) === ref; })[0];
+  if (!t) return page_('We could not find this transfer. Open the Transfers tab in your sheet.');
+  var who = esc_(t[1]) + ' (' + esc_(t[2]) + ')';
+  if (t[9] || yes) {
+    var g = t[9] ? giftRow_(ref).v : approveTransfer_(ref);
+    return page_(g[G.PASS_SENT - 1] === 'yes' ? 'Done. The gift pass for ' + esc_(g[G.COURSE - 1]) + ' has been emailed to ' + who + '.' :
+      g[G.PASS - 1] ? 'Approved, but the email did not go. It will be tried again within the hour for ' + who + '.' :
+      'Approved. The course is full, so ' + who + ' will get a link to choose another one.');
+  }
+  return page_('Have you seen ₦' + Number(t[4]).toLocaleString() + ' from <strong>' + esc_(t[6]) + '</strong> in your bank account?</p><p>This sends the pass for ' + esc_(t[5]) + ' to ' + who + '.</p><p>' +
+    bigLink_(EXEC_URL + '?paid=' + encodeURIComponent(ref) + '&yes=1', 'Yes, send the pass'));
+}
+function bigLink_(url, label) { return '<a target="_top" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px" href="' + esc_(url) + '">' + label + '</a>'; }
+function page_(msg) {
+  return HtmlService.createHtmlOutput('<div style="font:18px/1.6 Segoe UI,Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px"><p style="font-weight:700;color:#0D8C4F">The Mentorine School</p><p>' + msg + '</p></div>')
+    .setTitle('The Mentorine School').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
 function fullCourses_() {
   var n = {}; rows_('Gifts').forEach(function (v) { if (v[G.PASS - 1]) n[v[G.COURSE - 1]] = (n[v[G.COURSE - 1]] || 0) + 1; });
   return Object.keys(COURSES).filter(function (k) { return (n[COURSES[k]] || 0) >= GIFT_SEATS; });
@@ -458,10 +525,8 @@ function stopPage_(email, key, yes) {
   var good = key === stopKey_(email); if (good && yes) followLog_(email, 4, new Date());
   var msg = !good ? 'This link is not complete. Please write to ' + ADMIN_COPY + ' and we will stop the emails.' :
     yes ? 'Done. You will not get these emails again. Emails about something you buy still reach you.' :
-    'Stop the reminder emails to ' + esc_(email) + '?</p><p><a target="_top" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px" href="' +
-      esc_(EXEC_URL + '?stop=' + encodeURIComponent(email) + '&k=' + key + '&yes=1') + '">Yes, stop them</a>';
-  return HtmlService.createHtmlOutput('<div style="font:18px/1.6 Segoe UI,Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px"><p style="font-weight:700;color:#0D8C4F">The Mentorine School</p><p>' + msg + '</p></div>')
-    .setTitle('The Mentorine School').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    'Stop the reminder emails to ' + esc_(email) + '?</p><p>' + bigLink_(EXEC_URL + '?stop=' + encodeURIComponent(email) + '&k=' + key + '&yes=1', 'Yes, stop them');
+  return page_(msg);
 }
 
 /* ============================ access codes ============================
@@ -523,13 +588,14 @@ function sendThanks_(name, email, tier, code, naira) {
   }
   return mail_(name, email, subject, body);
 }
-function mail_(name, email, subject, body, noCopy) {
+function mail_(name, email, subject, body, noCopy, file) {
   var key = PropertiesService.getScriptProperties().getProperty('BREVO_KEY');
   if (!key || !email) return false;
   var html = '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6;color:#0A0A0A;max-width:560px;margin:auto">' +
              '<div style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0D8C4F;margin-bottom:18px">THE MENTORINE SCHOOL</div>' + body + '</div>';
   var payload = { sender: SENDER, to: [{ email: email, name: name || email }], replyTo: SENDER, subject: subject, htmlContent: html };
   if (ADMIN_COPY && ADMIN_COPY !== email && !noCopy) payload.bcc = [{ email: ADMIN_COPY }];
+  if (file) payload.attachment = [file];
   var r = UrlFetchApp.fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'post', contentType: 'application/json', headers: { 'api-key': key, accept: 'application/json' },
     payload: JSON.stringify(payload), muteHttpExceptions: true

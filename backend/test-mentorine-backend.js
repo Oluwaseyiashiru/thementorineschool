@@ -3,7 +3,7 @@ const fs = require('fs'), assert = require('assert'), path = require('path');
 function world(txs, props) {
   const tabs = {}, mails = [], keys = [];
   const sheet = rows => ({ rows, getLastRow: () => rows.length, appendRow: r => { rows.push([...r]); }, setFrozenRows() {},
-    getRange: (r, c, h = 1, w = 1) => ({ setFontWeight() {}, getValue: () => (rows[r - 1] || [])[c - 1] ?? '',
+    getRange: (r, c, h = 1, w = 1) => ({ setFontWeight() {}, insertCheckboxes() {}, getValue: () => (rows[r - 1] || [])[c - 1] ?? '',
       setValue: v => { rows[r - 1][c - 1] = v; }, setValues: vs => vs.forEach((x, i) => { rows[r - 1 + i] = rows[r - 1 + i] || []; x.forEach((v, j) => { rows[r - 1 + i][c - 1 + j] = v; }); }),
       getValues: () => Array.from({ length: h }, (_, i) => Array.from({ length: w }, (_, j) => (rows[r - 1 + i] || [])[c - 1 + j] ?? '')) }) });
   const env = {
@@ -76,4 +76,18 @@ assert.strictEqual(G('gift-two', 'react').emailed, false); delete p.MAIL_DOWN; w
   join('older@x.com', -40); assert.deepStrictEqual(go(18.1), []);
   for (let i = 0; i < 15; i++) join('m' + i + '@x.com', 13); P.MAIL_DOWN = 1; assert.strictEqual(go(18.1).length, 1); delete P.MAIL_DOWN; assert.strictEqual(go(18.1).length, 10); assert.strictEqual(go(18.1).length, 4);
   w.previewFollowUps(); assert.strictEqual(w.mails.length, 6); w.startFollowUps(); assert.strictEqual(P.FOLLOW_UPS, 'on'); }
+// bank transfer with a receipt: nothing is sent to the student until the money is seen
+{ const P = { PAYSTACK_SECRET: 'm', BREVO_KEY: 'k' }; w = world([], P); const open_ = Date.now() < Date.parse('2027-01-03T22:59:59Z'); if (!open_) console.log('gift closed: transfer checks skipped'); else {
+  const T = m => w.post({ action: 'transfer', name: 'Gil <b>', email: 'Gil@X.com', phone: '+2348000000000', amount: '1000', course: 'react', payer: 'GIL PAUL', type: 'image/jpeg', file: 'A'.repeat(400), ...m });
+  for (const [m, e] of [[{ amount: 999 }, 'amount'], [{ amount: 'x' }, 'amount'], [{ course: 'toString' }, 'bad_course'], [{ email: 'x' }, 'missing'], [{ email: '=a@x.com' }, 'missing'], [{ payer: '' }, 'missing'], [{ type: 'text/html' }, 'bad_file'], [{ file: '' }, 'bad_file'], [{ file: '<'.repeat(400) }, 'bad_file']]) assert.strictEqual(T(m).error, e);
+  assert.deepStrictEqual(T({ name: '=IMPORTXML(1)' }), { ok: true }); assert.strictEqual(w.tabs.Transfers.rows[1][1], 'IMPORTXML(1)'); assert.strictEqual(T().already, true); assert.strictEqual(w.tabs.Transfers.rows.length, 2);
+  assert.deepStrictEqual(w.mails.map(m => [m.to[0].email, m.attachment.length, !!m.bcc]), [['admin@thementorineschool.com', 1, false]]);
+  const ref = w.tabs.Transfers.rows[1][8], gifts = () => (w.tabs.Gifts.rows.length - 1); w.syncPayments(); assert.strictEqual(gifts(), 0); assert.strictEqual(w.post({ action: 'gift', reference: ref, course: 'react' }).error, 'not_paid');
+  assert.match(w.doGet({ parameter: { paid: ref } }), /Yes, send the pass/); assert.strictEqual(gifts(), 0); assert.match(w.doGet({ parameter: { paid: 'TRANSFER-guess', yes: '1' } }), /could not find/);
+  assert.match(w.doGet({ parameter: { paid: ref, yes: '1' } }), /Done/); w.doGet({ parameter: { paid: ref, yes: '1' } }); w.syncPayments();
+  assert.strictEqual(gifts(), 1); assert.strictEqual(w.mails.length, 2); assert.strictEqual(w.mails[1].to[0].email, 'gil@x.com'); assert.match(w.tabs.Gifts.rows[1][8], /^MS-/);
+  T({ email: 'tick@x.com', name: 'Tick' }); w.tabs.Transfers.rows[2][7] = true; w.syncPayments(); w.syncPayments(); assert.strictEqual(gifts(), 2); assert.strictEqual(w.mails.filter(m => m.to[0].email === 'tick@x.com').length, 1);
+  T({ email: 'full@x.com' }); assert.ok(!w.mails.at(-1).htmlContent.includes('<b>')); for (let i = 0; i < 100; i++) w.tabs.Gifts.appendRow(['', '', 'z' + i, '', 1000, 'z' + i, 'Pass given', 'React', 'MS-X', 'yes', 'yes', '']);
+  assert.strictEqual(T({ email: 'late@x.com' }).error, 'full'); assert.match(w.doGet({ parameter: { paid: w.tabs.Transfers.rows[3][8], yes: '1' } }), /choose another/); assert.match(w.mails.at(-1).subject, /Choose your course/);
+  for (let i = 0; i < 45; i++) T({ email: 'n' + i + '@x.com', course: 'data-analyst' }); assert.strictEqual(w.tabs.Transfers.rows.length, 41); } }
 console.log('all backend checks passed');
