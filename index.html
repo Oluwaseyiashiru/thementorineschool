@@ -224,20 +224,23 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 /* static course grid (tumble on hover, but no auto-scroll) */
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
 @media (prefers-reduced-motion: reduce){.cm-row{animation:none}}
-/* partners marquee */
-.partners{padding:3.2rem 0 3.6rem;background:var(--paper-2);border-top:1px solid var(--line)}
-.partners .section-head{margin-bottom:1.8rem}
-.pt-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.pt-row{display:flex;gap:1.1rem;width:max-content;animation:pt-roll 42s linear infinite}
-.partners:hover .pt-row{animation-play-state:paused}
-@keyframes pt-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.pt-logo{flex:0 0 auto;width:200px;height:96px;border-radius:14px;border:1px solid var(--line);
-  background:var(--card);display:flex;align-items:center;justify-content:center;overflow:hidden;
-  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-.pt-logo:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.10);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-.pt-logo img{max-width:78%;max-height:66%;object-fit:contain;display:block}
-@media (prefers-reduced-motion: reduce){.pt-row{animation:none;flex-wrap:nowrap;overflow-x:auto;width:auto}}
-@media (max-width:600px){.pt-logo{width:160px;height:82px}}
+/* partners: all six in view, straight on the page; a soft light visits each one in turn */
+.partners{padding:3.2rem 0 3.6rem;border-top:1px solid var(--line)}
+.partners .section-head{margin-bottom:1.4rem}
+.pt-grid{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+.pt-grid li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2rem 1rem 1.6rem;text-align:center}
+.pt-grid li::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);opacity:0;animation:pt-glow 12s ease-in-out var(--d) infinite}
+.pt-mark{position:relative;height:104px;display:flex;align-items:center;justify-content:center;animation:pt-lift 12s ease-in-out var(--d) infinite}
+.pt-mark img{display:block;max-width:min(100%,210px);max-height:104px;object-fit:contain}
+.pt-word{font-size:clamp(1.7rem,6.4vw,2.3rem);font-weight:500;letter-spacing:-.03em;line-height:1}
+.pt-name{position:relative;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
+html[data-theme="day"] .pt-white{filter:brightness(0) opacity(.88)}
+html[data-theme="night"] .pt-copper{filter:brightness(1.45)}
+html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
+@keyframes pt-glow{0%,22%,100%{opacity:0}10%{opacity:1}}
+@keyframes pt-lift{0%,22%,100%{transform:none}10%{transform:translateY(-5px) scale(1.08)}}
+@media (max-width:700px){.pt-grid{grid-template-columns:repeat(2,1fr)}.pt-grid li{padding:1.4rem .5rem 1.1rem}.pt-mark{height:88px}.pt-mark img{max-width:min(100%,150px);max-height:88px}}
+@media (prefers-reduced-motion:reduce){.pt-grid li::before,.pt-mark{animation:none}}
 
 /* nav dropdown: Career & Skill Tracks */
 .nav-dd{position:relative}
@@ -575,9 +578,14 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
       <h2>Our <em class="ac">partners</em> &amp; collaborators.</h2>
       <p>Brands and organisations we build, train and grow alongside.</p>
     </div>
-    <div class="pt-marquee" data-live="off">
-      <div class="pt-row" id="ptRow"></div>
-    </div>
+    <ul class="pt-grid" data-live="off">
+      <li style="--d:0s"><span class="pt-mark"><img class="pt-copper" src="assets/partners/ona-services.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Ona Services</span></li>
+      <li style="--d:2s"><span class="pt-mark"><img class="pt-day" src="assets/partners/numerical-holdings.png?v=2" alt="" loading="lazy"><img class="pt-night" src="assets/partners/numerical-holdings-night.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Numerical Holdings</span></li>
+      <li style="--d:4s"><span class="pt-mark"><img class="pt-white" src="assets/partners/cities-of-refuge.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Cities of Refuge Campaign</span></li>
+      <li style="--d:6s"><span class="pt-mark"><img class="pt-white" src="assets/partners/country-ministries.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Country Ministries International</span></li>
+      <li style="--d:8s"><span class="pt-mark"><img class="pt-white" src="assets/partners/atinglez-cakes.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Atinglez Cakes</span></li>
+      <li style="--d:10s"><span class="pt-mark"><span class="pt-word">Bootcamp</span></span></li>
+    </ul>
   </div>
 </section>
 
@@ -671,24 +679,6 @@ function fieldCardHTML(c){
     '</a>';
   }
   var html = picks.map(tcard).join('');
-  row.innerHTML = html + html;   // duplicated for a seamless loop
-})();
-
-/* ---- partners marquee (logos in motion, like featured) ---- */
-(function(){
-  var row = document.getElementById('ptRow'); if(!row) return;
-  var partners = [
-    { name:'Ona Services',                 img:'assets/partners/ona-services.png' },
-    { name:'Numerical Holdings',           img:'assets/partners/numerical-holdings.png' },
-    { name:'Country Ministries International', img:'assets/partners/country-ministries.png' },
-    { name:'Cities of Refuge Campaign',    img:'assets/partners/cities-of-refuge.png' },
-    { name:'Bootcamp',                     img:'assets/partners/bootcamp.png' },
-    { name:'Atinglez Cakes',               img:'assets/partners/atinglez-cakes.png' }
-  ];
-  function pcard(p){
-    return '<div class="pt-logo" title="'+p.name+'"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"></div>';
-  }
-  var html = partners.map(pcard).join('');
   row.innerHTML = html + html;   // duplicated for a seamless loop
 })();
 
