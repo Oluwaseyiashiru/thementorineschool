@@ -54,6 +54,7 @@ var ALPHABET    = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 var SENDER      = { name: 'The Mentorine School', email: 'admin@thementorineschool.com' };
 var ADMIN_COPY  = 'admin@thementorineschool.com'; // gets a BCC of every thank-you email
 var SITE        = 'https://thementorineschool.com';
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxsVsv4n0SZXwTj1JWZqITT1vYXly7WnBWDbYX6TM7txugxIansNDNZQ7RNmpzad9A8/exec';   // fixed, because Google can return the private /dev address when the hourly check asks
 var TRIAL_DAYS  = 7;
 
 // Amounts are in kobo (₦1 = 100 kobo)
@@ -441,7 +442,7 @@ function followLog_(email, col, value) {
 function followUp_(n, name, email, course, now) {
   var title = COURSES.hasOwnProperty(course) ? COURSES[course] : '', gift = now < new Date(GIFT_CLOSE);
   var button = function (url, text) { return '<p style="margin:14px 0 26px"><a href="' + url + '" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px">' + text + '</a></p>'; };
-  var stop = ScriptApp.getService().getUrl() + '?stop=' + encodeURIComponent(email) + '&k=' + stopKey_(email);
+  var stop = EXEC_URL + '?stop=' + encodeURIComponent(email) + '&k=' + stopKey_(email);
   var body = '<p>Hello ' + first_(name) + ',</p>' + (n === 1
       ? '<p>Your free 7 days' + (title ? ' on <strong>' + esc_(title) + '</strong>' : '') + ' are nearly over.</p><p>How far have you gone?</p><p>If you have started, do not stop now. Here is how to continue.</p>'
       : '<p>Your free 7 days' + (title ? ' on <strong>' + esc_(title) + '</strong>' : '') + ' are over.</p><p>Did you finish what you started?</p><p>You can still continue. This is my last email about it.</p>') +
@@ -458,7 +459,7 @@ function stopPage_(email, key, yes) {
   var msg = !good ? 'This link is not complete. Please write to ' + ADMIN_COPY + ' and we will stop the emails.' :
     yes ? 'Done. You will not get these emails again. Emails about something you buy still reach you.' :
     'Stop the reminder emails to ' + esc_(email) + '?</p><p><a target="_top" style="display:inline-block;background:#0D8C4F;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px" href="' +
-      esc_(ScriptApp.getService().getUrl() + '?stop=' + encodeURIComponent(email) + '&k=' + key + '&yes=1') + '">Yes, stop them</a>';
+      esc_(EXEC_URL + '?stop=' + encodeURIComponent(email) + '&k=' + key + '&yes=1') + '">Yes, stop them</a>';
   return HtmlService.createHtmlOutput('<div style="font:18px/1.6 Segoe UI,Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 20px"><p style="font-weight:700;color:#0D8C4F">The Mentorine School</p><p>' + msg + '</p></div>')
     .setTitle('The Mentorine School').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }

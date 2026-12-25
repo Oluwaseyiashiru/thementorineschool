@@ -11,7 +11,7 @@ function world(txs, props) {
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => tabs[n] || null, insertSheet: n => (tabs[n] = sheet([])), getSheets: () => Object.values(tabs) }) },
     HtmlService: { createHtmlOutput: h => ({ setTitle: () => ({ addMetaTag: () => h }) }) },
-    ScriptApp: { getService: () => ({ getUrl: () => 'https://x/exec' }), getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyHours: () => ({ create() {} }) }) }) },
+    ScriptApp: { getProjectTriggers: () => [], newTrigger: () => ({ timeBased: () => ({ everyHours: () => ({ create() {} }) }) }) },
     Logger: { log() {} }, Utilities: { getUuid: () => 'uuid-' + Math.random().toString(16).slice(2) },
     ContentService: { MimeType: {}, createTextOutput: t => ({ setMimeType: () => t }) },
     UrlFetchApp: { fetch: (u, o) => {
@@ -66,6 +66,7 @@ assert.strictEqual(G('gift-two', 'react').emailed, false); delete p.MAIL_DOWN; w
   w.syncPayments(); assert.strictEqual(w.mails.length, 0);                                 // off until switched on
   assert.deepStrictEqual(go(4), ['old@x.com2']); assert.deepStrictEqual(go(5), ['a@x.com1', 'stop@x.com1']); assert.deepStrictEqual(go(5.1), []);
   assert.ok(!w.mails.some(m => m.bcc));
+  assert.ok(w.mails.every(m => /macros\/s\/[\w-]+\/exec\?stop=/.test(m.htmlContent)));
   const q = { stop: 'stop@x.com', k: w.stopKey_('stop@x.com') };
   assert.match(w.doGet({ parameter: { ...q, k: 'no', yes: '1' } }), /not complete/); assert.match(w.doGet({ parameter: q }), /Yes, stop/); assert.strictEqual(w.dueFollowUps_(at(9)).length, 2);
   assert.match(w.doGet({ parameter: { ...q, yes: '1' } }), /Done/);
