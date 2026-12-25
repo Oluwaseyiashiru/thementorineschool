@@ -204,3 +204,23 @@ html[data-theme="night"] .chip-float{color:#14120F}
 .field input:focus,.field select:focus{border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 14%,transparent)}
 .badge.open{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--navy),var(--accent),var(--leaf)) 1}
+
+/* ---------- Build First on the syllabus pages ---------- */
+.bfs{margin:2.4rem 0 2.8rem}
+.bfs h2{font-size:clamp(1.6rem,4.4vw,2.2rem);line-height:1.15;margin:.5rem 0 1.4rem}
+.bfs-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:1.8rem;align-items:start}
+.bfs figure{margin:0}
+.bfs img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.bfs figcaption,.bfs-n{font-size:.85rem;color:var(--ink-soft);line-height:1.5;margin-top:.7rem}
+.bfs h3{font:500 .85rem 'DM Sans',sans-serif;color:var(--accent);margin-bottom:.9rem}
+.bfs ul{list-style:none;display:grid;gap:1rem}
+.bfs li{position:relative;padding-left:2.1rem}
+.bfs li::before{content:"✓";position:absolute;left:0;top:.1rem;width:1.4rem;height:1.4rem;border-radius:50%;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);display:grid;place-items:center;font-size:.8rem}
+.bfs li b{display:block;font-weight:500}
+.bfs li span{color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+.bfs dl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.6rem;border:1px solid var(--line);border-radius:14px}
+.bfs dl div{padding:1rem 1.1rem}
+.bfs dl div+div{border-left:1px solid var(--line-soft)}
+.bfs dt{font-family:Fraunces,serif;font-weight:500;font-size:1.1rem}
+.bfs dd{margin:0;font-size:.85rem;color:var(--ink-soft);line-height:1.45}
+@media(max-width:640px){.bfs-g{grid-template-columns:1fr}.bfs dl div{padding:.8rem .7rem}}
