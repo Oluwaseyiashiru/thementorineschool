@@ -12,7 +12,7 @@ A complete, installable (PWA) static website for The Mentorine School by Ona Ser
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Landing page — hero, four learning pillars, the full course catalogue (six categories, 40+ tracks, Software Development featured), registration block, pricing tiers, FAQ |
+| `index.html` | Landing page — hero, four learning pillars, the full course catalogue (seven areas, 60+ courses, Software Development featured), registration block, pricing tiers, FAQ |
 | `syllabus.html` | Syllabus viewer (`?course=slug`) — open to everyone, even for locked courses. Software Development carries the full extracted 16-week JavaScript + HTML curriculum (Parts 0–9 + appendices) |
 | `syllabus/<slug>/` | **Static, search-friendly syllabus page for each of the 63 tracks** (e.g. `/syllabus/frontend-developer/`). Each has its own title, description, canonical URL, Open Graph/Twitter preview, Course + Breadcrumb structured data, and the modules pre-rendered in the HTML. Preview image: `assets/og/syllabus/<slug>.jpg` (1200×630, hook headline + syllabus panel). Old `syllabus.html?course=` links redirect here. Listed in `sitemap.xml`. |
 | `login.html` | Student login — routes each student straight to their registered course |

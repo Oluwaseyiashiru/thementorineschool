@@ -11,7 +11,7 @@
 var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
 document.documentElement.setAttribute("data-theme",r);})();</script>
 <meta property="og:title" content="The Mentorine School by Ona — Career & Skill Development Program">
-<meta property="og:description" content="Your gateway to a future-ready remote career. 40+ career tracks, four learning pillars, verified certificates.">
+<meta property="og:description" content="Your gateway to a future-ready remote career. 60+ courses, four learning pillars, verified certificates.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og/page-home.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -95,7 +95,8 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .trend{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .trend-row{display:flex;gap:1rem;width:max-content;animation:trend-roll 48s linear infinite}
-.trend:hover .trend-row{animation-play-state:paused}
+/* pause only for a real mouse: on phones a tap leaves :hover stuck on */
+@media (hover:hover) and (pointer:fine){.trend:hover .trend-row{animation-play-state:paused}}
 @keyframes trend-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.trend-row{animation:none;flex-wrap:nowrap;overflow-x:auto;width:auto}}
 .trend-card{flex:0 0 auto;width:280px;border:1px solid var(--line);border-radius:var(--r);
@@ -219,7 +220,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 /* rolling CATEGORY cylinder (left -> right) */
 .cat-marquee{overflow:hidden;margin-bottom:1.8rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .cm-row{display:flex;gap:.6rem;width:max-content;animation:cm-roll 34s linear infinite}
-.cm-row:hover{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.cm-row:hover{animation-play-state:paused}}
 .cm-row .cat-tab{flex:0 0 auto;white-space:nowrap}
 @keyframes cm-roll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 /* static course grid (tumble on hover, but no auto-scroll) */
@@ -231,7 +232,7 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .pt-roll{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .pt-roll::before{content:"";position:absolute;inset:0;margin:auto;width:min(300px,70%);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent)}
 .pt-row{position:relative;display:flex;width:max-content;animation:cm-roll 34s linear infinite}
-.pt-roll:hover .pt-row{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.pt-roll:hover .pt-row{animation-play-state:paused}}
 .pt-grid{display:flex;list-style:none}
 .pt-grid li{width:215px;display:flex;justify-content:center;padding:1.8rem .8rem}
 .pt-mark{position:relative;height:72px;display:flex;align-items:center;justify-content:center}
@@ -342,7 +343,7 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
       <a class="link-quiet" href="#courses">Browse the fields</a>
     </div>
     <div class="stats" data-live="stagger">
-      <div class="stat"><b>40+</b><span>Career Tracks</span></div>
+      <div class="stat"><b>60+</b><span>Courses</span></div>
       <div class="stat"><b>7</b><span>Fields &amp; Skills</span></div>
       <div class="stat"><b>100%</b><span>Remote-Friendly</span></div>
       <div class="stat"><b>1</b><span>Certificate Per Track</span></div>
@@ -388,7 +389,7 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">Career &amp; Skill Tracks</div>
-      <h2>Six fields. <em class="ac">Forty-plus</em> tracks.</h2>
+      <h2>Seven areas. <em class="ac">Sixty-plus</em> courses.</h2>
       <p>Pick a field to see its tracks — every syllabus is open. Look before you leap.</p>
     </div>
     <div class="fields" id="fieldGrid" data-live="off"></div>
@@ -413,7 +414,7 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
           <h3 class="sa-title">Any one course, free for 7 days.</h3>
           <p class="sa-sub">No card and no payment. Register with your email and start learning straight away.</p>
           <ul class="sa-points">
-            <li>Choose any one of 40+ courses</li>
+            <li>Choose any one of 60+ courses</li>
             <li>Full lessons and practicals</li>
             <li>Opens the moment you register</li>
             <li>One free start per email</li>
