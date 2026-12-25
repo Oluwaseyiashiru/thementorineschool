@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Paid by Bank Transfer — The Mentorine School</title>
+<meta name="robots" content="noindex">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="../manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I paid by bank transfer: Christmas Gift 2027">
+<meta property="og:description" content="Upload your receipt and choose your course. Your gift pass comes by email once we confirm the payment.">
+<meta property="og:image" content="../assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="../assets/og/page-home.png">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.gate-shell{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:clamp(2rem,6vw,4rem) 1.2rem}
+.gate-card{width:100%;max-width:440px;padding:clamp(1.8rem,5vw,2.6rem)}
+.gate-card h1{font-size:clamp(1.7rem,5vw,2.2rem);margin-bottom:.5rem}
+.gate-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem}
+.code-input{font-family:'Cinzel',serif;letter-spacing:3px;text-transform:uppercase;text-align:center;font-size:1.05rem !important}
+.err{display:none;font-size:.85rem;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1.1rem;color:var(--ink-soft)}
+.code-box{font-family:Consolas,Menlo,monospace;font-size:1.25rem;letter-spacing:3px;font-weight:700;color:var(--accent);
+  border:2px solid var(--accent);border-radius:var(--r);padding:.9rem;text-align:center;margin:.6rem 0 .4rem;word-break:break-all}
+.state{display:none}.state.on{display:block}
+.field{margin-bottom:1rem}.field label{display:block;font-size:.82rem;color:var(--ink-soft);margin-bottom:.35rem}
+.field input,.field select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit;font-size:.92rem}
+.gate-card:hover,.gate-card:active{transform:none}   /* a form should stay still */
+.acct{border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:1.6rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.acct b{display:block;font-size:1.25rem;font-weight:500;letter-spacing:1px}.acct span{font-size:.85rem;color:var(--ink-soft)}
+.acct button{flex:none;min-height:44px;padding:0 1.1rem;border:1px solid var(--accent);border-radius:99px;background:none;color:var(--accent);font:500 .85rem 'DM Sans',sans-serif;cursor:pointer}
+.field small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:.35rem;line-height:1.45}
+.pick{position:relative;border:1.5px dashed var(--line);border-radius:var(--r);padding:1.1rem;text-align:center;font-size:.92rem;cursor:pointer}.pick:focus-within{border-color:var(--accent)}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;padding:0}.pick.on{border-style:solid;border-color:var(--accent)}.pick img{display:block;max-height:150px;margin:0 auto .6rem;border-radius:8px}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <img class="mark" src="../assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="../dashboard.html">My Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<main class="gate-shell">
+  <div class="card gate-card" style="max-width:500px">
+    <div class="state on" id="stForm">
+      <div class="kicker">Christmas Gift 2027</div>
+      <h1>Paid by <em class="ac">bank transfer</em>?</h1>
+      <p class="sub">Send your receipt here. We check our bank, then your gift pass comes to your email.</p>
+      <div class="acct"><div><b id="acNo">0238591026</b><span>Oluwaseyi Ashiru · WEMA Bank<br>₦1,000 or more</span></div><button type="button" id="acCopy" aria-live="polite">Copy</button></div>
+      <form id="trForm" novalidate>
+        <div class="field"><label for="trName">Student’s full name</label><input id="trName" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="trEmail">Student’s email</label><input id="trEmail" type="email" autocomplete="email" inputmode="email" maxlength="150"><small>The pass works only with this email. Check the spelling.</small></div>
+        <div class="field"><label for="trPhone">WhatsApp number</label><input id="trPhone" type="tel" autocomplete="tel" maxlength="30"></div>
+        <div class="field"><label for="trCourse">Your gift course</label><select id="trCourse"></select><small>Choose the one you will finish. It cannot be changed later. <a class="link-quiet" id="trSyl" href="#" target="_blank" rel="noopener" hidden>Read this syllabus first</a></small></div>
+        <div class="field"><label for="trAmount">Amount you sent (₦)</label><input id="trAmount" inputmode="numeric" maxlength="12"></div>
+        <div class="field"><label for="trPayer">Name on the account you paid from</label><input id="trPayer" maxlength="120"><small>This is how we find your payment.</small></div>
+        <div class="field"><label for="trFile">Your receipt</label><div class="pick" id="trPick"><input type="file" id="trFile" accept="image/*,application/pdf"><span id="trPicked">Tap to add a screenshot or PDF</span></div></div>
+        <div class="err" id="trErr" role="alert"></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Send my receipt <span class="arr">→</span></button>
+      </form>
+      <p style="font-size:.8rem;color:var(--ink-soft);margin-top:1rem">You can leave this page to open your bank app. What you type stays here on this device.</p>
+    </div>
+    <div class="state" id="stSent" tabindex="-1">
+      <div class="kicker">Receipt received</div>
+      <h1>Thank you. We are <em class="ac">checking</em>.</h1>
+      <p class="sub">When we see your money, your gift pass comes to <strong id="snEmail"></strong>. Please do not pay again or send this twice.</p>
+      <p class="sub">The email comes from admin@thementorineschool.com. Look in your spam folder too.</p>
+      <a class="link-quiet" href="https://wa.me/message/OF4HWNSJM6ZTK1" target="_blank" rel="noopener">Wrong email? Chat with us</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="../assets/app.js"></script>
+<script>
+MS.initTheme();
+var $ = function (id) { return document.getElementById(id); }, KEY = 'ms_transfer', F = ['trName', 'trEmail', 'trPhone', 'trCourse', 'trAmount', 'trPayer'], receipt = null, reading = null;
+function courses(full) {
+  var was = $('trCourse').value;
+  $('trCourse').innerHTML = '<option value="">Choose one course</option>' + MS.CATALOGUE.map(function (c) {
+    return '<optgroup label="' + c.label + '">' + c.tracks.map(function (t) {
+      var f = full.indexOf(t.slug) !== -1;
+      return '<option value="' + t.slug + '"' + (f ? ' disabled' : '') + '>' + t.name + (f ? ' (full)' : '') + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
+  if (full.indexOf(was) === -1) $('trCourse').value = was;
+}
+function syl() { var v = $('trCourse').value; $('trSyl').hidden = !v; $('trSyl').href = '../syllabus/' + v + '/'; }
+// Phones often reload this page after a visit to the bank app, so keep what was typed.
+function keep() { var o = {}; F.forEach(function (id) { o[id] = $(id).value; }); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+courses([]);
+try { $('trCourse').value = localStorage.getItem('ms_giftpick') || ''; var o = JSON.parse(localStorage.getItem(KEY)) || {}; F.forEach(function (id) { if (o[id]) $(id).value = o[id]; }); } catch (e) {}
+syl();
+$('trForm').addEventListener('input', keep); $('trCourse').addEventListener('change', function () { syl(); keep(); });
+$('acCopy').addEventListener('click', function () {
+  var b = this, done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+  if (!navigator.clipboard) return done('Hold to copy');
+  navigator.clipboard.writeText($('acNo').textContent).then(function () { done('Copied'); }, function () { done('Hold to copy'); });
+});
+function data(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob); }); }
+function read(file) {   // pictures are made smaller here, so they upload fast on a slow line
+  if (file.type === 'application/pdf') return file.size > 3e6 ? Promise.reject('big') : data(file).then(function (u) { return { type: file.type, url: u }; });
+  return data(file).then(function (u) { return new Promise(function (ok, no) {
+    var i = new Image(); i.onerror = function () { no('type'); };
+    i.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(i.width, i.height)), c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height);
+      ok({ type: 'image/jpeg', url: c.toDataURL('image/jpeg', .8) });
+    }; i.src = u; }); });
+}
+function fail(t, id) { $('trErr').textContent = t; $('trErr').style.display = 'block'; if (id) $(id).focus(); }
+$('trFile').addEventListener('change', function () {
+  var f = this.files[0]; receipt = null; reading = null; $('trPick').classList.remove('on'); $('trErr').style.display = 'none'; $('trPicked').textContent = 'Tap to add a screenshot or PDF';
+  if (!f) return;
+  $('trPicked').textContent = 'Opening your receipt';
+  var mine = reading = read(f).then(function (r) {
+    if (mine !== reading) return;
+    receipt = r; $('trPick').classList.add('on'); $('trPicked').textContent = f.name + '. Tap to change.';
+    if (r.type === 'image/jpeg') { var i = new Image(); i.src = r.url; i.alt = 'Your receipt'; $('trPicked').prepend(i); }
+  }, function (e) { if (mine !== reading) return; $('trPicked').textContent = 'Tap to add a screenshot or PDF'; fail(e === 'big' ? 'That PDF is too big. Please send a screenshot of it.' : 'We could not open that file. Please send a screenshot instead.'); });
+});
+$('trForm').addEventListener('submit', function (e) {
+  e.preventDefault(); $('trErr').style.display = 'none';
+  var v = {}; F.forEach(function (id) { v[id] = $(id).value.trim(); });
+  var naira = Math.floor(Number(v.trAmount.replace(/[₦,\s]/g, '')));
+  if (!v.trName) return fail('Please type the student’s name.', 'trName');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trEmail)) return fail('Please check the email address.', 'trEmail');
+  if (!v.trCourse) return fail('Please choose a course.', 'trCourse');
+  if (!naira) return fail('Please type the amount you sent.', 'trAmount');
+  if (naira < 1000) return fail('A gift pass starts from ₦1,000.', 'trAmount');
+  if (!v.trPayer) return fail('Please type the name on the account you paid from.', 'trPayer');
+  if (!receipt) return fail('Please add your receipt.', 'trFile');
+  var btn = this.querySelector('[type=submit]'), label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Sending your receipt';
+  function stop(t) { fail(t); btn.disabled = false; btn.innerHTML = label; }
+  MS.giftTransfer({ name: v.trName, email: v.trEmail, phone: v.trPhone, course: v.trCourse, amount: naira, payer: v.trPayer, type: receipt.type, file: receipt.url.split(',')[1] }).then(function (r) {
+    if (r && r.ok) {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      $('snEmail').textContent = v.trEmail; $('stForm').classList.remove('on'); $('stSent').classList.add('on'); $('stSent').focus(); return scrollTo(0, 0);
+    }
+    var why = r && r.error;
+    if (why === 'full') { courses(r.full || []); syl(); return stop('That course has just reached 100 seats. Please choose another one.'); }
+    stop(why === 'closed' ? 'This gift closed on 3 January. If you paid before then, chat with us on WhatsApp.' : 'We could not save that. Your payment is safe. Please try again, or send your receipt on WhatsApp.');
+  }, function () { stop('We could not reach our server. Check your connection and try again.'); });
+});
+</script>
+</body>
+</html>
