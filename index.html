@@ -225,23 +225,23 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 /* static course grid (tumble on hover, but no auto-scroll) */
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
 @media (prefers-reduced-motion: reduce){.cm-row{animation:none}}
-/* partners: all in view, straight on the page; a soft light visits each one in turn */
+/* partners: one line of logos gliding left to right through a soft light; pauses on hover */
 .partners{padding:3.2rem 0 3.6rem;border-top:1px solid var(--line)}
 .partners .section-head{margin-bottom:1.4rem}
-.pt-grid{display:flex;flex-wrap:wrap;justify-content:center;list-style:none}
-.pt-grid li{flex:0 0 25%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:2rem 1rem 1.6rem;text-align:center}
-.pt-grid li::before{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);opacity:0;animation:pt-glow 16s ease-in-out var(--d) infinite}
-.pt-mark{position:relative;height:72px;display:flex;align-items:center;justify-content:center;animation:pt-lift 16s ease-in-out var(--d) infinite}
+.pt-roll{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.pt-roll::before{content:"";position:absolute;inset:0;margin:auto;width:min(300px,70%);background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent)}
+.pt-row{position:relative;display:flex;width:max-content;animation:cm-roll 34s linear infinite}
+.pt-roll:hover .pt-row{animation-play-state:paused}
+.pt-grid{display:flex;list-style:none}
+.pt-grid li{width:215px;display:flex;justify-content:center;padding:1.8rem .8rem}
+.pt-mark{position:relative;height:72px;display:flex;align-items:center;justify-content:center}
 .pt-mark img{display:block;max-width:min(100%,165px);max-height:60px;object-fit:contain}
-.pt-name{position:relative;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
 html[data-theme="day"] .pt-white{filter:brightness(0) opacity(.88)}
 .pt-mark img[src*="country"]{max-height:72px}
 html[data-theme="night"] .pt-copper{filter:brightness(1.45)}
 html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
-@keyframes pt-glow{0%,22%,100%{opacity:0}10%{opacity:1}}
-@keyframes pt-lift{0%,22%,100%{transform:none}10%{transform:translateY(-5px) scale(1.08)}}
-@media (max-width:700px){.pt-grid li{flex-basis:50%;padding:1.4rem .5rem 1.1rem}.pt-mark{height:60px}.pt-mark img{max-width:min(100%,136px);max-height:50px}}
-@media (prefers-reduced-motion:reduce){.pt-grid li::before,.pt-mark{animation:none}}
+@media (max-width:700px){.pt-grid li{width:172px}.pt-mark{height:60px}.pt-mark img{max-width:min(100%,136px);max-height:50px}}
+@media (prefers-reduced-motion:reduce){.pt-row{animation:none}.pt-roll{overflow-x:auto}}
 
 /* nav dropdown: Career & Skill Tracks */
 .nav-dd{position:relative}
@@ -579,16 +579,16 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
       <h2>Our <em class="ac">partners</em> &amp; collaborators.</h2>
       <p>Brands and organisations we build, train and grow alongside.</p>
     </div>
-    <ul class="pt-grid" data-live="off">
-      <li style="--d:0s"><span class="pt-mark"><img class="pt-copper" src="assets/partners/ona-services.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Ona Services</span></li>
-      <li style="--d:2s"><span class="pt-mark"><img src="assets/partners/business-play.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Business Play Ltd</span></li>
-      <li style="--d:4s"><span class="pt-mark"><img class="pt-day" src="assets/partners/everything-remote-job.png?v=2" alt="" loading="lazy"><img class="pt-night" src="assets/partners/everything-remote-job-night.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Everything Remote Job</span></li>
-      <li style="--d:6s"><span class="pt-mark"><img class="pt-day" src="assets/partners/oluwaseyi-ashiru.png?v=2" alt="" loading="lazy"><img class="pt-night" src="assets/partners/oluwaseyi-ashiru-night.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Oluwaseyi Ashiru</span></li>
-      <li style="--d:8s"><span class="pt-mark"><img class="pt-day" src="assets/partners/numerical-holdings.png?v=2" alt="" loading="lazy"><img class="pt-night" src="assets/partners/numerical-holdings-night.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Numerical Holdings</span></li>
-      <li style="--d:10s"><span class="pt-mark"><img class="pt-white" src="assets/partners/cities-of-refuge.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Cities of Refuge Campaign</span></li>
-      <li style="--d:12s"><span class="pt-mark"><img class="pt-white" src="assets/partners/country-ministries.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Country Ministries International</span></li>
-      <li style="--d:14s"><span class="pt-mark"><img class="pt-white" src="assets/partners/atinglez-cakes.png?v=2" alt="" loading="lazy"></span><span class="pt-name">Atinglez Cakes</span></li>
-    </ul>
+    <div class="pt-roll" data-live="off"><div class="pt-row" id="ptRow"><ul class="pt-grid">
+      <li><span class="pt-mark"><img class="pt-copper" src="assets/partners/ona-services.png?v=2" alt="Ona Services" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img src="assets/partners/business-play.png?v=2" alt="Business Play Ltd" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-day" src="assets/partners/everything-remote-job.png?v=2" alt="Everything Remote Job" loading="lazy"><img class="pt-night" src="assets/partners/everything-remote-job-night.png?v=2" alt="Everything Remote Job" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-day" src="assets/partners/oluwaseyi-ashiru.png?v=2" alt="Oluwaseyi Ashiru" loading="lazy"><img class="pt-night" src="assets/partners/oluwaseyi-ashiru-night.png?v=2" alt="Oluwaseyi Ashiru" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-day" src="assets/partners/numerical-holdings.png?v=2" alt="Numerical Holdings" loading="lazy"><img class="pt-night" src="assets/partners/numerical-holdings-night.png?v=2" alt="Numerical Holdings" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-white" src="assets/partners/cities-of-refuge.png?v=2" alt="Cities of Refuge Campaign" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-white" src="assets/partners/country-ministries.png?v=2" alt="Country Ministries International" loading="lazy"></span></li>
+      <li><span class="pt-mark"><img class="pt-white" src="assets/partners/atinglez-cakes.png?v=2" alt="Atinglez Cakes" loading="lazy"></span></li>
+    </ul></div></div>
   </div>
 </section>
 
@@ -684,6 +684,9 @@ function fieldCardHTML(c){
   var html = picks.map(tcard).join('');
   row.innerHTML = html + html;   // duplicated for a seamless loop
 })();
+
+/* partners: a second copy of the row makes the slide seamless */
+(function(){var r=document.getElementById('ptRow'),c=r.firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');r.appendChild(c);})();
 
 /* Career & Skill Tracks dropdown (links to field pages; just toggles on mobile) */
 (function(){
