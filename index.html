@@ -227,6 +227,19 @@ document.documentElement.setAttribute("data-theme",r);})();</script>
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.1rem}
 @media (prefers-reduced-motion: reduce){.cm-row{animation:none}}
 /* partners: one line of logos gliding left to right through a soft light; pauses on hover */
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 2.4rem;margin-top:clamp(2.2rem,5vw,3.4rem);padding-top:clamp(1.8rem,4vw,2.6rem);border-top:1px solid var(--line)}
+.ask>div:first-child{flex:1 1 300px}
+.ask h3{font:400 clamp(1.4rem,3.6vw,1.85rem)/1.25 'Fraunces',serif}
+.ask p{color:var(--ink-soft);margin-top:.5rem}
+.ask-seats{display:flex;align-items:center;gap:.55rem}
+.ask-seats i,.ask-seats b{display:grid;place-items:center;height:42px;border:1.5px dashed var(--ink-faint);border-radius:99px;font:500 .9rem 'DM Sans',sans-serif;color:var(--ink-soft);animation:askFill 6s infinite both}
+.ask-seats i{width:42px}.ask-seats b{padding:0 1.1rem;margin-left:.4rem}
+.ask-seats i:nth-child(2){animation-name:askFill2}.ask-seats i:nth-child(3){animation-name:askFill3}.ask-seats b{animation-name:askFill4}
+@keyframes askFill{0%,8%{background:transparent}14%,92%{background:var(--accent);border:1.5px solid var(--accent);color:var(--paper)}100%{background:transparent}}
+@keyframes askFill2{0%,22%{background:transparent}28%,92%{background:var(--accent);border:1.5px solid var(--accent);color:var(--paper)}100%{background:transparent}}
+@keyframes askFill3{0%,36%{background:transparent}42%,92%{background:var(--accent);border:1.5px solid var(--accent);color:var(--paper)}100%{background:transparent}}
+@keyframes askFill4{0%,48%{background:transparent;transform:none}54%{transform:scale(1.12)}60%,92%{background:var(--navy);border:1.5px solid var(--navy);color:var(--paper);transform:none}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.ask-seats i,.ask-seats b{animation:none}}
 .partners{padding:3.2rem 0 3.6rem;border-top:1px solid var(--line)}
 .partners .section-head{margin-bottom:1.4rem}
 .pt-roll{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
@@ -393,6 +406,14 @@ html[data-theme="day"] .pt-night,html[data-theme="night"] .pt-day{display:none}
       <p>Pick a field to see its tracks — every syllabus is open. Look before you leap.</p>
     </div>
     <div class="fields" id="fieldGrid" data-live="off"></div>
+    <div class="ask" id="request" data-live="rise">
+      <div>
+        <h3>Is there a course you would like us to <em class="ac">add</em>?</h3>
+        <p>Partner with us for it. When 3 people do, it goes live.</p>
+      </div>
+      <div class="ask-seats" role="img" aria-label="3 partners bring a course live"><i>1</i><i>2</i><i>3</i><b>Live</b></div>
+      <a class="btn" href="request-course.html">Request a course <span class="arr">&rarr;</span></a>
+    </div>
   </div>
 </section>
 

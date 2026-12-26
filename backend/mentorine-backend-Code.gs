@@ -20,6 +20,11 @@
  *                 the button in that email, or tick "Money seen" in the tab (sent at the next hourly check).
  *                 Nobody gets a pass before that. A receipt alone proves nothing.
  *                 By hand still works too: a row in "Gifts" with Name, Email and Amount only.
+ *   • request   — Course wait list, from /request-course.html: saved in the "Course requests" tab, then the
+ *                 person pays ₦5,000 as a 3-month partner. The hourly check marks who has paid. When 3
+ *                 different people have paid for the same course, you get one email saying build it.
+ *                 Two spellings of one course? Make them the same in the tab and they count together.
+ *                 Paid by transfer or with another email? Type  Paid  under Status yourself.
  *   • syncPayments (hourly trigger) — catches renewals and anyone who closed the tab
  *                 before the redirect. Same checks, same email. Never emails twice for
  *                 the same Paystack reference. Payments that are not Mentorine's (ERJ, AI Sprint)
@@ -76,6 +81,7 @@ var TABS = {
   ERJ:      ['First activated', 'Name', 'Email', 'Course', 'ERJ code', 'ERJ cohort', 'Last activated', 'Activations'],
   Gifts:    ['Timestamp', 'Name', 'Email', 'Phone', 'Amount (₦)', 'Reference', 'Status', 'Course', 'Gift pass', 'Pass emailed', 'Link emailed', 'Via'],
   Transfers: ['Timestamp', 'Name', 'Email', 'Phone', 'Amount (₦)', 'Course', 'Name on the bank account', 'Money seen', 'Reference', 'Sent to Gifts'],
+  'Course requests': ['Timestamp', 'Course wanted', 'Name', 'Email', 'Phone', 'Status', 'Paid for this course', 'You were told'],
   'Follow-ups': ['Email', 'First email', 'Second email', 'Stopped'],
   'Other payments': ['Timestamp', 'Email', 'Amount (₦)', 'Reference', 'What Paystack says it was for']
 };
@@ -171,7 +177,7 @@ function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.paid) return paidPage_(String(p.paid), p.yes === '1');
   if (p.stop) return stopPage_(lower_(p.stop), String(p.k || ''), p.yes === '1');
-  return json_({ ok: true, service: 'Mentorine students & partners', version: 5, courses: Object.keys(COURSES).length });
+  return json_({ ok: true, service: 'Mentorine students & partners', version: 6, courses: Object.keys(COURSES).length });
 }
 
 function doPost(e) {
@@ -184,6 +190,7 @@ function doPost(e) {
     if (action === 'erj')      return json_(erj_(b));
     if (action === 'gift')     return json_(gift_(String(b.reference || ''), String(b.course || '')));
     if (action === 'transfer') return json_(transfer_(b));
+    if (action === 'request')  return json_(request_(b));
     if (action === 'birthday') { append_('Birthday', [new Date(), clip_(b.name), lower_(b.email), clip_(b.course), clip_(b.source), clip_(b.at)]); return json_({ ok: true }); }
     return json_({ ok: false, error: 'unknown_action' });
   } catch (err) {
@@ -258,6 +265,7 @@ function syncPayments() {
   });
   if (own) syncAccount_('LAST_GIFT_SYNC', own, function (tx) { if (origin_(tx) === 'gift') addGift_(tx, 'hourly check'); });
   rows_('Transfers').forEach(function (v) { if (v[7] === true && !v[9]) approveTransfer_(v[8]); });
+  courseRequests_();
   giftFollowUps_();
   if (PropertiesService.getScriptProperties().getProperty('FOLLOW_UPS') === 'on') sendFollowUps_(new Date());
 }
@@ -301,6 +309,49 @@ function process_(tx, via) {
 function publicResult_(rec) {
   // Shown on the thanks page; the code also goes by email.
   return { ok: true, name: rec[1], email: rec[2], tier: rec[3], amount: rec[4], code: rec[6], days: rec[7], emailed: rec[8] === 'yes' };
+}
+
+/* ============================ course wait list ============================ */
+var ASK_NEED = 3, ASK_MIN = 5000;
+var A = { AT: 0, COURSE: 1, EMAIL: 3, STATUS: 5, COUNT: 6, TOLD: 7 };
+function request_(b) {
+  var course = plain_(b.course).slice(0, 80), name = plain_(b.name), email = lower_(b.email);
+  if (!course || !name || !/^[^\s@=+\-][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
+  var row = [new Date(), course, name, email, plain_(b.phone), 'Waiting for payment', '', ''];
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var rows = rows_('Course requests');
+    for (var i = 0; i < rows.length; i++) if (lower_(rows[i][A.EMAIL]) === email && rows[i][A.STATUS] === 'Waiting for payment') {
+      tab_('Course requests').getRange(i + 2, 1, 1, row.length).setValues([row]);   // not paid yet: the newest choice replaces it
+      return { ok: true };
+    }
+    append_('Course requests', row);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function courseRequests_() {
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var rows = rows_('Course requests'), partners = rows_('Partners'), sh = tab_('Course requests'), by = {};
+    var paid = function (r) { return /^paid$/i.test(String(r[A.STATUS]).trim()); };
+    rows.forEach(function (r, i) {
+      if (r[A.STATUS] === 'Waiting for payment' && partners.some(function (p) { return lower_(p[2]) === lower_(r[A.EMAIL]) && Number(p[4]) >= ASK_MIN && new Date(p[0]) >= new Date(r[A.AT]); }))
+        sh.getRange(i + 2, A.STATUS + 1).setValue(r[A.STATUS] = 'Paid');
+      var key = String(r[A.COURSE]).toLowerCase().replace(/[^a-z0-9]/g, '');
+      (by[key] = by[key] || []).push(i);
+    });
+    Object.keys(by).forEach(function (k) {
+      var who = {}, mine = by[k]; mine.forEach(function (i) { if (paid(rows[i])) who[lower_(rows[i][A.EMAIL])] = rows[i]; });
+      var n = Object.keys(who).length, told = mine.some(function (i) { return rows[i][A.TOLD] === 'yes'; });
+      if (n >= ASK_NEED && !told) told = mail_('Mentorine', ADMIN_COPY, 'Time to build: ' + rows[mine[0]][A.COURSE],
+        '<p><strong>' + n + ' people have paid for this course:</strong> ' + esc_(rows[mine[0]][A.COURSE]) + '</p><p>' +
+        Object.keys(who).map(function (e) { return esc_(who[e][2]) + ', ' + esc_(e) + ', ' + esc_(who[e][4]); }).join('<br>') + '</p><p>Build it, put it live, then tell them.</p>', true);
+      mine.forEach(function (i) {
+        if (rows[i][A.COUNT] !== n) sh.getRange(i + 2, A.COUNT + 1).setValue(n);
+        if (told && rows[i][A.TOLD] !== 'yes') sh.getRange(i + 2, A.TOLD + 1).setValue('yes');
+      });
+    });
+  } finally { lock.releaseLock(); }
 }
 
 /* ============================ Christmas gifts ============================ */
@@ -376,8 +427,7 @@ function giftFollowUps_() {
 function slugOf_(name) { return Object.keys(COURSES).filter(function (k) { return COURSES[k] === name; })[0] || ''; }
 /* Bank transfers. The reference is secret: only the email to admin@ and the sheet show it before you approve. */
 function transfer_(b) {
-  var plain = function (v) { return clip_(v).trim().replace(/^[=+\-@]+/, ''); };   // a sheet would run a text that starts with =
-  var name = plain(b.name), email = lower_(b.email), payer = plain(b.payer), naira = Math.floor(Number(b.amount)), slug = String(b.course || ''), file = String(b.file || '');
+  var name = plain_(b.name), email = lower_(b.email), payer = plain_(b.payer), naira = Math.floor(Number(b.amount)), slug = String(b.course || ''), file = String(b.file || '');
   if (new Date() > new Date(GIFT_CLOSE)) return { ok: false, error: 'closed' };
   if (!name || !payer || !/^[^\s@=+\-][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'missing' };
   if (!(naira >= GIFT_MIN && naira < 1e8)) return { ok: false, error: 'amount' };
@@ -392,7 +442,7 @@ function transfer_(b) {
     if (rows.some(function (v) { return !v[9] && lower_(v[2]) === email; })) return { ok: true, already: true };
     // shortcut: at most 40 in a day, so a prankster cannot use up Brevo's daily emails; raise it if a real day gets that busy
     if (rows.filter(function (v) { return new Date(v[0]).getTime() > day; }).length >= 40) return { ok: false, error: 'busy' };
-    append_('Transfers', [new Date(), name, email, plain(b.phone), naira, COURSES[slug], payer, false, ref, '']);
+    append_('Transfers', [new Date(), name, email, plain_(b.phone), naira, COURSES[slug], payer, false, ref, '']);
     var sh = tab_('Transfers'); sh.getRange(sh.getLastRow(), 8).insertCheckboxes();
   } finally { lock.releaseLock(); }
   var line = function (a, v) { return '<strong>' + a + ':</strong> ' + esc_(v) + '<br>'; };
@@ -624,6 +674,7 @@ function tab_(name) {
 function append_(name, row) { tab_(name).appendRow(row); }
 function rows_(name) { var sh = tab_(name); return sh.getLastRow() < 2 ? [] : sh.getRange(2, 1, sh.getLastRow() - 1, TABS[name].length).getValues(); }
 function findPartner_(ref) { var r = rows_('Partners').filter(function (x) { return String(x[5]) === String(ref); }); return r.length ? r[0] : null; }
+function plain_(v) { return clip_(v).trim().replace(/^[=+\-@]+/, ''); }   // a sheet would run a text that starts with =
 function clip_(v) { return String(v == null ? '' : v).slice(0, 200); }
 function lower_(v) { return clip_(v).trim().toLowerCase(); }
 function esc_(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
