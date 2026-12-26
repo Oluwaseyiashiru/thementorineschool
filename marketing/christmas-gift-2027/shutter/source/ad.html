@@ -1,0 +1,81 @@
+<!doctype html><meta charset="utf-8"><title>Christmas gift: the shutter is coming down</title><style>
+@font-face{font-family:Fr;src:url(/marketing/ten-new-courses-2026-12/source/fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(/marketing/ten-new-courses-2026-12/source/fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(/marketing/ten-new-courses-2026-12/source/fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(/marketing/ten-new-courses-2026-12/source/fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font:500 44px/1.35 DM;color:#fff;background:#0b1522}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#top{position:absolute;inset:0 0 auto;height:600px;background:linear-gradient(#0a1420 55%,#0a142000);z-index:2}
+.lg{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#FAF8F4;color:#1A1814;border-radius:99px;padding:10px 32px 10px 22px;font:600 31px Fr;white-space:nowrap;z-index:9}.lg img{height:58px}
+.hd{position:absolute;top:200px;left:40px;right:40px;height:200px;display:grid;place-content:center;text-align:center;font:600 92px/1.04 Fr;letter-spacing:-1.5px;white-space:pre-line;z-index:8;text-shadow:0 4px 24px #0a1420}.hd i{color:#FFC45E}
+#end{position:absolute;left:60px;right:60px;top:1130px;background:#FAF8F4;color:#1A1814;border-radius:44px;padding:50px 40px;text-align:center;z-index:6;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.btn{background:#0D8C4F;color:#fff;font-weight:700;font-size:64px;padding:38px 10px;border-radius:26px;white-space:nowrap}.url{font-weight:700;font-size:54px;line-height:1.25;margin-top:32px}.url span{color:#0D8C4F}.dt{font-size:42px;color:#57524A;margin-top:18px}
+#cover{position:absolute;inset:0;z-index:20;display:none}.cv #cover{display:block}.cv #hds{display:none}.cv #top{height:900px;background:linear-gradient(#0a1420 72%,#0a142000)}
+#cover h1{position:absolute;top:212px;left:30px;right:30px;text-align:center;font:600 178px/.96 Fr;letter-spacing:-5px}#cover h1 i{color:#FFC45E}#cover p{position:absolute;left:0;right:0;margin:auto;top:1480px;width:920px;background:#0D8C4F;text-align:center;font:700 60px/1.2 DM;padding:36px 0;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+</style><script type="importmap">{"imports":{"three":"/marketing/course-wait-list-three-keys-2026-12/source/three.module.min.js"}}</script>
+<body><canvas id="gl"></canvas><div id="top"></div><div class="lg"><img src="/assets/logo.svg">The Mentorine School</div><div id="hds"></div>
+<div id="end"><div class="btn">Choose your course now</div><div class="url">thementorineschool.com<br><span>/YourGiftforChristmas</span></div><div class="dt">Closes 3 January</div></div>
+<div id="cover"><h1>Closing<br><i>3 January</i></h1><p>Any course for 2027<br>₦1,000 or more</p></div>
+<script type="module">
+import * as THREE from 'three';import {RoomEnvironment} from '/marketing/course-wait-list-three-keys-2026-12/source/RoomEnvironment.js';
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3),ez=x=>(x=cl(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2),show=(e,on)=>e.style.display=on?'':'none',mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+// ---------- the shop: 1 unit = 100 px on screen from the front ----------
+const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.localClippingEnabled=true;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1080/1920,.5,150);sc.background=new THREE.Color('#0b1522');sc.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;sc.environmentIntensity=.16;
+const moon=new THREE.DirectionalLight('#9db8e0',1.15);moon.position.set(-10,16,20);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-12,right:12,top:14,bottom:-14,near:1,far:60});moon.shadow.bias=-.0006;moon.shadow.normalBias=.03;sc.add(moon);
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const cv=(w,h,f,rep,col)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=8;if(col)t.colorSpace=THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}return t};
+const brick=c=>cv(512,512,(g,w,h)=>{sd=5;g.fillStyle=c?'#2a3442':'#222';g.fillRect(0,0,w,h);for(let r=0;r<16;r++)for(let k=-1;k<9;k++){const x=k*64+(r%2)*32,y=r*32,v=rnd();g.fillStyle=c?`hsl(${212+v*14},${26+v*10}%,${19+v*8}%)`:`hsl(0,0%,${55+v*25}%)`;g.fillRect(x+2,y+2,60,28)}for(let i=0;i<4000;i++){g.fillStyle=`rgba(${rnd()>.5?'255,255,255':'0,0,0'},.05)`;g.fillRect(rnd()*w,rnd()*h,2+rnd()*4,2)}},[5,5],c);
+const grime=cv(512,512,(g,w,h)=>{g.fillStyle='#8a8a8a';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=rnd()*255|0;g.fillStyle=`rgba(${v},${v},${v},.08)`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*5,20+rnd()*160)}},[2,1]),speck=cv(512,512,(g,w,h)=>{g.fillStyle='#777';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=rnd()*255|0;g.fillStyle=`rgba(${v},${v},${v},.22)`;g.beginPath();g.arc(rnd()*w,rnd()*h,.6+rnd()*2.4,0,7);g.fill()}g.strokeStyle='#222';g.lineWidth=3;for(const q of [0,256]){g.strokeRect(q,0,256,512)}},[3,3]);
+const M=o=>new THREE.MeshStandardMaterial(o),wall=M({map:brick(1),bumpMap:brick(0),bumpScale:3,roughness:.9}),frame=M({color:'#0a4f30',roughness:.38,bumpMap:grime,bumpScale:.6}),steel=M({color:'#b9c0c6',metalness:.9,roughness:.42,roughnessMap:grime,bumpMap:grime,bumpScale:.4}),brass=M({color:'#e0b45a',metalness:1,roughness:.28}),oak=M({color:'#8a5a30',roughness:.55,bumpMap:grime,bumpScale:.8}),back=M({color:'#e8cfa4',roughness:.9}),stone=M({color:'#59606a',roughness:.42,bumpMap:speck,bumpScale:1.6}),black=M({color:'#14161a',roughness:.35});
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o},B=(p,w,h,d,m,x,y,z)=>add(p,new THREE.BoxGeometry(w,h,d),m,x,y,z);
+const W2=4.45,TOP=5,SILL=-6.6,GR=-8.6;
+{const s=new THREE.Shape();s.moveTo(-24,GR);s.lineTo(24,GR);s.lineTo(24,24);s.lineTo(-24,24);s.closePath();const h=new THREE.Path();h.moveTo(-W2,SILL);h.lineTo(-W2,TOP);h.lineTo(W2,TOP);h.lineTo(W2,SILL);h.closePath();s.holes.push(h);const g=new THREE.ExtrudeGeometry(s,{depth:.8,bevelEnabled:false});g.translate(0,0,-.8);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)/20,u.getY(i)/20);add(sc,g,wall)}
+B(sc,.5,TOP-SILL+1.2,.7,frame,-W2-.2,(TOP+SILL)/2,.15);B(sc,.5,TOP-SILL+1.2,.7,frame,W2+.2,(TOP+SILL)/2,.15);B(sc,W2*2+1.5,1.25,1.25,frame,0,TOP+.6,.35);B(sc,W2*2+1.5,.14,1.4,brass,0,TOP+.02,.35);B(sc,W2*2+1.3,.5,1.1,frame,0,SILL-.25,.3);B(sc,W2*2+.9,1.5,.5,frame,0,SILL-1.25,.1);
+for(const x of [-W2+.08,W2-.08])B(sc,.22,TOP-SILL,.34,steel,x,(TOP+SILL)/2,.12);
+{const f=add(sc,new THREE.PlaneGeometry(60,60),stone,0,GR,20);f.rotation.x=-Math.PI/2}
+// inside the window
+add(sc,new THREE.PlaneGeometry(14,16),back,0,-1,-3.4);B(sc,.1,12,3.4,back,-W2-.05,-.8,-1.8);B(sc,.1,12,3.4,back,W2+.05,-.8,-1.8);for(const y of [1.15,-2.35,-6.25])B(sc,W2*2,.16,1.9,oak,0,y,-2.2);
+const lamps=[];for(const [x,y] of [[-2.4,4.4],[2.4,4.4],[0,.8],[0,-2.75]]){const l=new THREE.PointLight('#ffcf87',y>4?26:15,14,1.7);l.position.set(x,y,-.9);sc.add(l);lamps.push(l)}
+const spill=new THREE.SpotLight('#ffc877',0,26,1.05,.9,1.1);spill.position.set(0,-2,-2.5);spill.target.position.set(0,GR,6);sc.add(spill,spill.target);
+const load=u=>new THREE.TextureLoader().loadAsync(u).then(t=>(t.colorSpace=THREE.SRGBColorSpace,t.anisotropy=8,t));
+const pic=(t,x,y,w,h,z=-1.9,rot=0,fm=black)=>{const g=new THREE.Group();g.position.set(x,y+h/2+.08,z);g.rotation.set(-.07,rot,0);sc.add(g);B(g,w+.2,h+.2,.14,fm,0,0,-.08);const m=add(g,new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,color:'#f3ead8'}),0,0,.01);m.castShadow=false;return g};
+const canvasTex=(w,h,f)=>cv(w,h,f,null,1);
+// tags hang on a string and turn over
+const tag=(x,y,f,b,k=1)=>{const g=new THREE.Group();g.scale.setScalar(k);g.position.set(x,y+1.7,-.75);sc.add(g);const st=add(g,new THREE.CylinderGeometry(.018,.018,2.2,8),M({color:'#d8c7a0',roughness:.9}),0,.75,0);const t=new THREE.Group();g.add(t);const s=new THREE.Shape();s.moveTo(-1.5,-3);s.lineTo(1.5,-3);s.lineTo(1.5,-.75);s.lineTo(.75,0);s.lineTo(-.75,0);s.lineTo(-1.5,-.75);s.closePath();const e=new THREE.ExtrudeGeometry(s,{depth:.06,bevelSize:.02,bevelThickness:.02,bevelSegments:2});add(t,e,M({color:'#f7efdc',emissive:'#ffdca0',emissiveIntensity:.5,roughness:.8}),0,0,-.03);const p=(tx,z,r)=>{const m=add(t,new THREE.PlaneGeometry(2.9,2.2),M({map:tx,roughness:.8,transparent:true}),0,-1.85,z);m.rotation.y=r;m.castShadow=false};p(f,.056,0);p(b,-.056,Math.PI);add(t,new THREE.TorusGeometry(.13,.04,12,32),brass,0,-.3,.06);return g};
+const card=ls=>canvasTex(870,660,(g,w,h)=>{g.clearRect(0,0,w,h);g.textAlign='center';for(const [s,f,y,c] of ls){g.font=f;g.fillStyle=c;g.fillText(s,w/2,y)}});
+// the shutter: curved steel slats, a bottom rail and an enamel plate
+const SL=.36,SHH=12.2,sh=new THREE.Group();sc.add(sh);{const n=Math.round(SHH/SL),seg=n*8,g=new THREE.PlaneGeometry(W2*2-.1,SHH,1,seg),p=g.attributes.position;for(let i=0;i<p.count;i++){const q=((p.getY(i)+SHH/2)/SL)%1;p.setZ(i,q<.86?.13*Math.sin(Math.PI*q/.86):-.03)}g.translate(0,SHH/2,0);g.computeVertexNormals();const m=steel.clone();m.side=THREE.DoubleSide;m.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),TOP+.1)];m.clipShadows=true;add(sh,g,m,0,0,.14);B(sh,W2*2-.1,.34,.26,M({color:'#8d949b',metalness:.9,roughness:.35}),0,-.05,.16);B(sh,1.3,.12,.2,black,0,.02,.36)}
+let plate;
+const POS={};// shutter bottom edge
+const draw=(y,c,a,b,light=1)=>{sh.position.y=y;const o=cl((y-SILL)/(TOP-SILL));spill.intensity=70+260*o;tags[0].children[1].rotation.y=a;tags[1].children[1].rotation.y=b;const [px,py,pz,w,p,d]=c;cam.position.set(px+d*Math.sin(w)*Math.cos(p),py+d*Math.sin(p),pz+d*Math.cos(w)*Math.cos(p));cam.lookAt(px,py,pz);R.toneMappingExposure=1.12;R.render(sc,cam)};
+const tags=[];
+// ---------- the film ----------
+let T,D,END;const HD=['Do you\n<i>hear that?</i>','Any one course,\n<i>all of 2027.</i>','A gift of\n<i>₦1,000 or more.</i>','Your own pace,\n<i>from 1 January.</i>','A project and\n<i>a certificate.</i>','Sponsor someone\n<i>who needs it.</i>','On 3 January,\n<i>this closes.</i>','It is still\n<i>open today.</i>','Choose your\n<i>course now.</i>'];
+window.init=async dur=>{D=dur;T=[];let t=0;D.forEach(d=>{T.push(t);t+=.2+d+.3});END=t+1.6;T.push(END);window.T=T;window.END=END;
+ await Promise.all(['600 90px Fr','italic 600 90px Fr','700 60px DM','500 40px DM'].map(f=>document.fonts.load(f)));
+ hds.innerHTML=HD.map((h,i)=>`<div class="hd" data-a="${T[i]}" data-z="${i==8?1e9:T[i+1]}"><div>${h}</div></div>`).join('');
+ const A=n=>load(`/assets/buildfirst/${n}.jpg`),[a,b,c,d,e,f,lg]=await Promise.all([...['graphic','threed','brand','dataanalyst','mobile','frontend'].map(A),(async()=>{const i=new Image();i.src='/assets/logo.svg';await i.decode();return i})()]);
+ pic(a,-2.9,1.15,2.35,2.53,-2,.12);pic(b,0,1.15,2.35,2.53,-2.2);pic(c,2.9,1.15,2.35,2.53,-2,-.12);pic(d,-2.95,-2.35,2.35,2.53,-2,.12);pic(e,2.95,-2.35,2.35,2.53,-2,-.12);
+ pic(f,-2.85,-6.25,2.5,2.69,-1.9,.12);
+ pic(canvasTex(1080,810,(g,w,h)=>{g.fillStyle='#fffdf7';g.fillRect(0,0,w,h);g.strokeStyle='#0D8C4F';g.lineWidth=14;g.strokeRect(36,36,w-72,h-72);g.strokeStyle='#c9a24a';g.lineWidth=4;g.strokeRect(58,58,w-116,h-116);const lh=130,lw=lh*lg.width/lg.height;g.drawImage(lg,w/2-lw/2,95,lw,lh);g.textAlign='center';g.fillStyle='#1A1814';g.font='600 96px Fr';g.fillText('Certificate',w/2,350);g.font='500 38px DM';g.fillStyle='#57524A';g.fillText('This is to certify that',w/2,430);g.font='italic 600 84px Fr';g.fillStyle='#0D8C4F';g.fillText('Your name',w/2,535);g.fillRect(w/2-260,565,520,3);g.font='500 38px DM';g.fillStyle='#57524A';g.fillText('has finished the course',w/2,635);g.font='700 34px DM';g.fillStyle='#305D85';g.fillText('THE MENTORINE SCHOOL',w/2,715)}),.75,-6.25,3.3,2.48,-1.9,0,brass);
+ const G='#0D8C4F',K='#1A1814',S='#57524A';
+ tags.push(tag(0,-.55,card([['A gift of','500 74px DM',150,S],['₦1,000','700 200px DM',360,G],['or more','600 104px Fr',510,K]]),card([['Any one','600 150px Fr',210,K],['course','600 150px Fr',360,K],['all of 2027','700 88px DM',520,G]])));
+ tags.push(tag(3.3,-4.75,card([['For','600 130px Fr',170,K],['someone','600 150px Fr',330,G],['else','600 130px Fr',480,K]]),card([['For','600 170px Fr',260,K],['you','italic 600 190px Fr',450,G]]),.72));
+ for(const [q,x] of [['Your final project',-2.85],['Your certificate',.75]]){const t=canvasTex(720,130,(g,w,h)=>{g.fillStyle='#e9c06a';g.fillRect(0,0,w,h);g.fillStyle='#1A1814';g.textAlign='center';g.font='700 72px DM';g.fillText(q,w/2,90)});const m=add(sc,new THREE.PlaneGeometry(2.6,.47),new THREE.MeshBasicMaterial({map:t,color:'#f0dcb0'}),x,-6.3,-1.2);m.castShadow=false}
+ {const t=canvasTex(1400,520,(g,w,h)=>{g.fillStyle='#b3202c';g.fillRect(0,0,w,h);g.strokeStyle='#fff';g.lineWidth=12;g.strokeRect(24,24,w-48,h-48);g.textAlign='center';g.fillStyle='#fff';g.font='700 92px DM';g.fillText('CLOSES',w/2,165);g.font='600 230px Fr';g.fillText('3 January',w/2,400)});B(sh,5.75,2.2,.08,steel,0,3.1,.33);const m=add(sh,new THREE.PlaneGeometry(5.6,2.08),M({map:t,roughness:.35}),0,3.1,.38);m.castShadow=false;for(const x of [-2.7,2.7])for(const y of [2.2,4])add(sh,new THREE.SphereGeometry(.06,12,12),brass,x,y,.39);
+  const mm=[];sh.traverse(o=>{if(o.material&&!o.material.clippingPlanes){const q=o.material.clone();q.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,-1,0),TOP+.1)];o.material=q}})}
+};
+const FRONT=[0,-1.5,0,0,0,37],at=(i,f)=>T[i]+.2+D[i]*f;
+// the shutter drops in short runs, one per line, then lifts at the end
+const RUN=()=>[[-1,0,5.9,4.75],[0,at(0,.95),4.75,3.95],[T[1]+.1,at(1,.8),3.95,3.7],[T[3]+.05,at(3,.6),3.7,-1.9],[T[5]+.05,at(5,.4),-1.9,-2.5],[T[6]+.05,at(6,.8),-2.5,-5.8],[T[8]+.05,T[8]+1.5,-5.8,4]];
+const Y=t=>{let y=5.9;for(const [a,b,p,q] of RUN())if(t>=a)y=p+(q-p)*(b-a<1.6&&q>p?ez((t-a)/(b-a)):cl((t-a)/(b-a)));return y};window.SH=Y;
+window.cover=()=>{document.body.className='cv';show(end,0);draw(1,[0,-.9,0,-.16,.02,33.5],0,0)};
+window.seek=t=>{[...hds.children].forEach(h=>{const a=+h.dataset.a,on=t>=a&&t<+h.dataset.z,k=a?out((t-a)/.28):1;show(h,on);h.style.transform=`translateY(${(1-k)*26}px)`;h.style.opacity=a?.25+.75*k:1});
+ const L=[// [time, camera] each move takes .8 s
+  [0,[0,-1.2,0,-.5,.05,40]],[T[1],[0,.3,-1.5,.3,.02,24]],[T[2],[0,-1.4,-.7,.16,0,17]],[T[3],FRONT],[T[4],[-1,-4.1,-1.5,-.08,.02,21.5]],[T[5],[2.3,-4.6,-.8,-.25,.03,14.5]],[T[6],[0,-4.2,0,.32,-.02,27]],[T[7],[0,-4.6,0,-.22,.03,25]],[T[8],[0,-1.5,0,0,0,36]]];
+ let c=L[0][1];L.forEach(([a,k],i)=>{if(!i){c=mix(k,[0,-1.5,0,-.12,.02,37],ez(t/T[1]));return}if(t>=a){const drift=k.slice();drift[3]+=(i%2?-.05:.05)*(t-a);c=mix(c,drift,ez((t-a)/.8))}});
+ const turn=(q)=>Math.PI*(1-ez((t-q)/.7)),sw=q=>.05*Math.sin((t-q)*3);
+ draw(Y(t),c,turn(T[2]+.15)+sw(0),turn(at(5,.25))+sw(1));
+ const e=t>=T[8]?out((t-T[8]-.75)/.4):0;show(end,e>0);end.style.transform=`translateY(${(1-e)*900}px)`;if(t>at(8,1))end.children[0].style.transform=`scale(${1+.02*Math.sin((t-at(8,1))*7)})`;
+};window.ready=1;
+</script>
