@@ -31,7 +31,7 @@ for i in np.flatnonzero(np.diff(np.floor(d / .07))):
     g = rng.uniform(.35, 1); w0 = rng.uniform(.9, 1.1); hit(i / 200, .07, lambda u: g * (np.exp(-u * 160) * rng.standard_normal(len(u)) * .8 + np.exp(-u * 70) * sum(a * np.sin(2 * np.pi * f * w0 * u) for f, a in ((430, .5), (1170, .4), (2380, .25), (3950, .12)))))
 for i in np.flatnonzero((mv[:-1] > 0) & (mv[1:] == 0)): hit(i / 200, .5, lambda u: 2.2 * np.exp(-u * 14) * np.sin(2 * np.pi * (52 + 50 * np.exp(-u * 30)) * u) + 1.2 * np.exp(-u * 45) * rng.standard_normal(len(u)))
 z += np.convolve(rng.standard_normal(len(t)), np.ones(160) / 160, 'same') * np.interp(t, np.arange(len(mv)) / 200, np.minimum(1, mv * 90)) * 2.2
-z = z / abs(z).max() * .8
+z = np.tanh(z / np.percentile(abs(z[abs(z) > 1e-3]), 90)) * .8  # keep the thuds from drowning the rattle
 with wave.open(f'{W}/z.wav', 'wb') as w: w.setparams((1, 2, sr, 0, 'NONE', '')); w.writeframes((z * 32767).astype('<i2').tobytes())
 st = 'aformat=sample_rates=48000:channel_layouts=stereo'; n = len(KEEP)
 fc = ''.join(f'[{j+1}:a]{st},adelay={int((T[i]+.2)*1000)}:all=1[v{j}];' for j, i in enumerate(KEEP)) + ''.join(f'[v{j}]' for j in range(n))
