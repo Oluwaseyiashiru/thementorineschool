@@ -10,9 +10,9 @@
 ```
 This course is locked. It takes 3 keys to open it, and the first one is yours.
 
-🔑 You: choose a course or career we do not have yet, and partner with us for 3 months (₦5,000).
-🔑 A friend: share it with someone who wants to learn the same thing.
-🔑 One more person.
+Key 1, you: choose a course or career we do not have yet, and partner with us for 3 months (₦5,000).
+Key 2, a friend: share it with someone who wants to learn the same thing.
+Key 3, one more person.
 
 When 3 people partner for the same course, it goes live. Until then, 60+ courses are already open to you.
 
