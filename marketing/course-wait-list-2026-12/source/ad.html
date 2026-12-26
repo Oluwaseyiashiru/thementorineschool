@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>Course wait list</title><style>
+@font-face{font-family:Fr;src:url(/marketing/ten-new-courses-2026-12/source/fonts/FrB.ttf)}@font-face{font-family:Fr;font-style:italic;src:url(/marketing/ten-new-courses-2026-12/source/fonts/FrI.ttf)}
+@font-face{font-family:DM;font-weight:500;src:url(/marketing/ten-new-courses-2026-12/source/fonts/DM.ttf)}@font-face{font-family:DM;font-weight:700;src:url(/marketing/ten-new-courses-2026-12/source/fonts/DMB.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}:root{--green:#0D8C4F;--leaf:#A8E07F;--paper:#FAF8F4;--ink:#1A1814;--soft:#57524A;--navy:#305D85}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font:500 44px/1.35 DM;color:#fff;background:radial-gradient(1000px 900px at 20% 18%,#2f6796,transparent),radial-gradient(900px 900px at 95% 90%,#0c6b46,transparent),#102a42}
+.lg{position:absolute;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--paper);color:var(--ink);border-radius:99px;padding:10px 32px 10px 22px;font:600 31px Fr;white-space:nowrap;z-index:9}.lg img{height:58px}
+.hd{position:absolute;top:214px;left:40px;right:40px;height:200px;display:grid;place-content:center;text-align:center;font:600 88px/1.06 Fr;letter-spacing:-1px;white-space:pre-line;z-index:8}.hd i{color:var(--leaf)}
+.sc{position:absolute;left:70px;right:70px;top:440px;height:1170px;z-index:3}
+.box{display:flex;align-items:center;gap:26px;height:170px;width:100%;background:var(--paper);color:var(--ink);border-radius:34px;padding:0 46px;font-size:66px;box-shadow:0 24px 60px rgba(0,0,0,.35);white-space:nowrap}.box svg{flex:none;width:66px;height:66px}.box u{display:inline-block;width:6px;height:78px;background:var(--green);margin-left:-18px}.ph{color:#8A8378}
+.abs{position:absolute}.res{left:0;right:0;top:470px;text-align:center}.res b{display:inline-block;font:600 150px/1 Fr;color:#fff}.res div{font-size:50px;color:#ffffffc8;margin-top:26px}
+.line{left:0;right:0;height:112px;border-radius:26px;background:#ffffff14}
+.btn{background:var(--green);color:#fff;font-weight:700;font-size:64px;padding:44px 70px;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.4);text-align:center;white-space:nowrap}
+#tap,#rip{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;z-index:12}#tap{background:rgba(26,24,20,.28);border:7px solid #fff;box-shadow:0 4px 20px rgba(0,0,0,.4)}#rip{border:9px solid #fff}
+#win{position:absolute;left:100px;top:440px;width:880px;height:1170px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);z-index:4;background:#fff}#win iframe{border:0;width:390px;height:1100px;transform-origin:0 0;position:absolute}
+.seat{position:absolute;left:0;display:flex;align-items:center;gap:46px;font:600 92px Fr}.seat span{display:grid;place-items:center;width:230px;height:230px;border-radius:50%;font:700 110px DM;border:8px dashed #ffffff70;flex:none}
+#live{position:absolute;left:0;right:0;margin:auto;width:620px;top:880px;text-align:center;background:var(--leaf);color:var(--ink);font:700 120px/1 DM;padding:62px 0;border-radius:200px}
+.col{position:absolute;width:450px}.col img{display:block;width:450px;height:470px;object-fit:cover;object-position:top;border-radius:30px;margin-bottom:30px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.card{background:var(--paper);color:var(--ink);border-radius:38px;padding:56px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.url{font-weight:700;font-size:56px;text-align:center}
+#cover{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:76px;padding:130px 70px 240px;text-align:center}.cv #cover{display:flex}.cv>:not(#cover):not(.lg){display:none}#cover h1{font:600 158px/1 Fr;letter-spacing:-4px}#cover h1 i{color:var(--leaf)}
+.row{display:flex;gap:26px;align-items:center}.row b{display:grid;place-items:center;width:150px;height:150px;border-radius:99px;background:var(--green);font-size:68px}.row b:last-child{width:auto;padding:0 54px;background:var(--leaf);color:var(--ink)}
+</style><body><div class="lg"><img src="/assets/logo.svg">The Mentorine School</div><div id="hds"></div>
+<div class="sc" id="s0"><div class="box" id="b0" style="position:relative;z-index:2"></div><div class="abs line" style="top:230px"></div><div class="abs line" style="top:370px"></div><div class="abs line" style="top:510px"></div><div class="abs line" style="top:650px"></div><div class="abs res" id="res"><b>Not here yet</b><div>No course found</div></div><div class="abs btn" id="ask" style="left:120px;right:120px;top:480px">Request a course →</div></div>
+<div id="win"><iframe id="fr" src="/request-course.html" scrolling="no"></iframe></div>
+<div class="sc" id="s4"></div>
+<div class="sc" id="s6" style="left:75px;right:75px;overflow:hidden;border-radius:30px"></div>
+<div class="sc" id="s7"><div class="card abs" id="cd" style="left:0;right:0;top:90px"><div style="color:var(--soft);font-weight:700">Enter your access code</div><div class="box" id="b7" style="box-shadow:none;border:5px solid var(--green);margin-top:26px;font:700 58px DM;letter-spacing:3px"></div></div><div class="card abs" id="dy" style="left:0;right:0;top:520px;text-align:center"><div style="font:600 200px/1 Fr;color:var(--green)">Day 1</div><div style="font-size:54px;margin-top:20px">of your 3 months</div><div style="height:30px;border-radius:20px;background:#e6e1d8;margin-top:44px;overflow:hidden"><div id="pg" style="height:100%;width:0;background:var(--green);border-radius:20px"></div></div></div></div>
+<div class="sc" id="s8"><div class="box" id="b8" style="margin-top:120px"></div><div class="btn" id="go" style="margin-top:90px">Request yours today</div><div class="url" id="ur" style="margin-top:80px">thementorineschool.com</div><div class="row" id="rw" style="justify-content:center;margin-top:110px"><b>1</b><b>2</b><b>3</b><b>Live</b></div></div>
+<div id="tap"></div><div id="rip"></div>
+<div id="cover"><h1>Which course should we <i>add?</i></h1><div class="box"><u style="margin:0"></u><span class="ph">Type the course you want</span></div><div class="row"><b>1</b><b>2</b><b>3</b><b>Live</b></div><div class="url">thementorineschool.com</div></div>
+<script>
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3),ez=x=>(x=cl(x),x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2),bk=x=>{x=cl(x)-1;return 1+2.4*x*x*x+1.4*x*x};
+const $=i=>document.getElementById(i),MAG='<svg viewBox="0 0 24 24" fill="none" stroke="#305D85" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>';
+const pics=[['graphic','dataanalyst','mobile','bookkeeping','threed'],['brand','frontend','shopify','productdesign','va']];
+let T,D,END,F;const FS=880/390;
+const HD=[[0,'You searched\n<i>for a course.</i>'],[1,'So, <i>ask for it!</i>'],[2,'Tell us the\n<i>course you want.</i>'],[3,'Partner with us\n<i>for 3 months.</i>'],[4,'3 partners bring\n<i>a course live.</i>'],[6,'60+ courses open\n<i>while you wait.</i>'],[7,'Your time starts\n<i>with your code.</i>'],[8,'Which course\n<i>should we add?</i>']];
+window.init=async dur=>{D=dur;T=[];let t=0;D.forEach(d=>{T.push(t);t+=.2+d+.3});END=t+1.4;T.push(END);
+ hds.innerHTML=HD.map((h,i)=>`<div class="hd" data-a="${T[h[0]]}" data-z="${HD[i+1]?T[HD[i+1][0]]:1e9}"><div>${h[1]}</div></div>`).join('');
+ s4.innerHTML=['You','A friend','One more'].map((n,i)=>`<div class="seat"><span>${i+1}</span><b>${n}</b></div>`).join('')+'<div id="live">Live</div>';
+ s6.innerHTML=pics.map((c,i)=>`<div class="col" style="left:${i*480}px">${c.map(n=>`<img src="/assets/buildfirst/${n}.jpg">`).join('')}</div>`).join('');
+ F=$('fr').contentDocument;F.querySelector('nav').style.display='none';F.querySelector('.gate-shell').style.cssText='padding:0;display:block;min-height:0';F.querySelector('.gate-card').style.cssText='border:0;border-radius:0;max-width:none;padding:26px 24px;box-shadow:none;transition:none';F.documentElement.style.overflow='hidden';await F.fonts.ready};
+const type=(s,k)=>s.slice(0,Math.round(s.length*cl(k)));
+const box=(e,icon,s,ph)=>e.innerHTML=(icon?MAG:'')+(s?`<span>${s.replace(/ /g,'&nbsp;')}</span><u></u>`:`<u style="margin:0"></u><span class="ph">${ph}</span>`);
+const show=(e,on)=>e.style.display=on?'':'none';
+let last='';function tapAt(t,q,x,y){const r=(t-q)/.4;if(t<q-.5||r>=1)return;const m=1-ez((t-q+.5)/.42);tap.style.cssText=`left:${x+m*180}px;top:${y+m*260}px;opacity:${cl((t-q+.5)/.12)*cl((1-r)*2)};transform:scale(${1-.25*Math.max(0,1-Math.abs(t-q)/.12)})`;if(r>0)rip.style.cssText=`left:${x}px;top:${y}px;opacity:${1-r};transform:scale(${1+r*1.8})`}
+window.seek=t=>{const at=(i,f)=>T[i]+.2+D[i]*f,W=(i,j)=>t>=T[i]&&t<T[j];
+ tap.style.opacity=rip.style.opacity=0;
+ [...hds.children].forEach(h=>{const a=+h.dataset.a,on=t>=a&&t<+h.dataset.z,k=a?out((t-a)/.28):1;show(h,on);h.style.transform=`translateY(${(1-k)*26}px)`;h.style.opacity=a?.25+.75*k:1});
+ show(s0,t<T[2]);if(t<T[2]){box(b0,1,type('Fashion design',(t-.25)/(at(0,.42)-.25)),'Search courses');const n=bk((t-at(0,.55))/.35),g=out((t-T[1])/.25);
+  s0.querySelectorAll('.line').forEach((l,i)=>l.style.opacity=t<at(0,.5)?.5+.5*Math.sin(t*9-i):cl(1-(t-at(0,.5))/.2)*.6);
+  res.style.opacity=cl((t-at(0,.55))/.1)*(1-g);res.style.transform=`scale(${.6+.4*n})`;const p=bk((t-T[1]-.1)/.35);ask.style.opacity=cl((t-T[1]-.1)/.1);ask.style.transform=`scale(${(.5+.5*p)*(1-.06*Math.max(0,1-Math.abs(t-at(1,.95))/.12))})`;tapAt(t,at(1,.95),660,1010)}
+ show($('win'),W(2,4));if(W(2,4)){const e=out((t-T[2])/.35),o=t>T[4]-.25?ez((t-T[4]+.25)/.25):0;$('win').style.transform=`translate(${-o*1100}px,${(1-e)*1300}px)`;
+  const v={rqCourse:type('Fashion design',(t-at(2,.12))/(D[2]*.4)),rqName:type('Ada Obi',(t-at(2,.6))/(D[2]*.12)),rqEmail:type('ada@example.com',(t-at(2,.74))/(D[2]*.14)),rqPhone:type('0800 000 0000',(t-at(2,.9))/(D[2]*.12))};for(const k in v)F.getElementById(k).value=v[k];
+  const cur=['rqPhone','rqEmail','rqName','rqCourse'].find(k=>v[k]);['rqPhone','rqEmail','rqName','rqCourse'].forEach(k=>F.getElementById(k).style.borderColor=k==cur&&t<T[3]?'#0D8C4F':'');
+  const pl=F.querySelector('.plan'),bt=F.querySelector('[type=submit]'),mid=e=>e.offsetTop+e.offsetHeight/2,z=1+.06*ez((t-T[3])/.6),h=F.querySelector('main').offsetHeight,max=Math.max(0,h*FS*z-1170);
+  const y=Math.min(max,ez((t-at(2,.55))/.7)*150*FS+ez((t-T[3]+.05)/.6)*(mid(pl)*FS*z-150*FS-560));fr.style.transform=`translate(${-(z-1)*440}px,${-y}px) scale(${FS*z})`;
+  const hi=cl((t-at(3,.35))/.2);pl.style.background=`rgba(13,140,79,${.13*hi})`;pl.style.transform=`scale(${1+.05*Math.sin(Math.PI*cl((t-at(3,.55))/.45))})`;
+  tapAt(t,at(3,.93),540,440-y+mid(bt)*FS*z)}
+ show(s4,W(4,6));if(W(4,6)){const up=ez((t-T[5])/.45);[...s4.querySelectorAll('.seat')].forEach((s,i)=>{const q=at(4,[.12,.3,.46][i]),on=t>=q,p=bk((t-q)/.35),c=s.firstChild;const x0=70+i*285,x=x0+(70-x0)*up,y=250+(i*290-210)*up;s.style.transform=`translate(${x}px,${y}px)`;c.style.background=on?'#0D8C4F':'transparent';c.style.border=on?'8px solid #0D8C4F':'';c.style.transform=`scale(${on?.7+.3*p:1})`;const l=s.lastChild,q2=at(5,[.12,.36,.62][i]);l.style.opacity=cl((t-q2)/.15);l.style.transform=`translateX(${(1-out((t-q2)/.3))*60}px)`});
+  const L=$('live'),q=at(4,.8);L.style.opacity=cl((t-q)/.08);L.style.top=700+up*260+'px';L.style.transform=`scale(${.4+.6*bk((t-q)/.4)})`}
+ show(s6,W(6,7));if(W(6,7)){const k=t-T[6];[...s6.children].forEach((c,i)=>c.style.transform=`translateY(${(i?-900+k*190:-60-k*190)+(1-out(k/.4))*(i?-600:600)}px)`)}
+ show(s7,W(7,8));if(W(7,8)){box(b7,0,type('YOUR CODE',(t-at(7,.38))/(D[7]*.32)),'');cd.style.transform=`translateY(${(1-out((t-T[7])/.35))*900}px)`;const q=at(7,.76),p=bk((t-q)/.35);dy.style.opacity=cl((t-q)/.1);dy.style.transform=`scale(${.6+.4*p})`;pg.style.width=8*out((t-q-.2)/.6)+'%'}
+ show(s8,t>=T[8]);if(t>=T[8]){const w=['Catering','Real estate','Interior design'],k=t-T[8]-.15,n=Math.min(2,Math.floor(k/.95)),u=k-n*.95;box(b8,0,type(w[Math.max(0,n)],n<2?Math.min(u/.45,(.95-u)/.18):u/.5),'Type the course you want');b8.style.transform=`translateY(${(1-out((t-T[8])/.3))*500}px)`;
+  [[go,.42],[ur,.5],[rw,.2]].forEach(([e,f])=>{const q=at(8,f);e.style.opacity=cl((t-q)/.12);e.style.transform=`scale(${.7+.3*bk((t-q)/.35)})`});if(t>at(8,1))go.style.transform=`scale(${1+.03*Math.sin((t-at(8,1))*7)})`}
+};
+</script>
