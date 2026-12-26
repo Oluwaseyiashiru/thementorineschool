@@ -2669,6 +2669,7 @@ window.MS = (function () {
   }
   function giftPayment(reference, course) { return api("gift", { reference: reference, course: course || "" }, 30000); }
   function giftTransfer(details) { return api("transfer", details, 60000); }   // paid by bank transfer: details and receipt
+  function requestCourse(details) { return api("request", details, 30000); }   // course wait list: saved first, then they pay as a partner
   function confirmPayment(reference) { return api("confirm", { reference: reference }, 30000); }
   function switchCourse(slug) {
     var s = getStudent(); if (!s || !s.allCourses || !findTrack(slug)) return false;
@@ -3081,7 +3082,7 @@ window.MS = (function () {
     revoke: revoke, unrevoke: unrevoke, revokedList: revokedList, adminAuth: adminAuth,
     lastVerifyReason: function () { return lastVerifyReason; },
     // free starter + partners
-    PARTNER: PARTNER, TRIAL_DAYS: TRIAL_DAYS, confirmPayment: confirmPayment, giftPayment: giftPayment, giftTransfer: giftTransfer, activateErj: activateErj, switchCourse: switchCourse,
+    PARTNER: PARTNER, TRIAL_DAYS: TRIAL_DAYS, confirmPayment: confirmPayment, giftPayment: giftPayment, giftTransfer: giftTransfer, requestCourse: requestCourse, activateErj: activateErj, switchCourse: switchCourse,
     // Christmas Gift pass 2027
     mintGiftCode: mintGiftCode, checkGift: checkGift, activateGift: activateGift, isGiftCode: isGiftCode,
     GIFT: { start: GIFT_START, end: GIFT_END, tier: GIFT_TIER }

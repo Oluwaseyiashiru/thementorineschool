@@ -90,4 +90,15 @@ assert.strictEqual(G('gift-two', 'react').emailed, false); delete p.MAIL_DOWN; w
   T({ email: 'full@x.com' }); assert.ok(!w.mails.at(-1).htmlContent.includes('<b>')); for (let i = 0; i < 100; i++) w.tabs.Gifts.appendRow(['', '', 'z' + i, '', 1000, 'z' + i, 'Pass given', 'React', 'MS-X', 'yes', 'yes', '']);
   assert.strictEqual(T({ email: 'late@x.com' }).error, 'full'); assert.match(w.doGet({ parameter: { paid: w.tabs.Transfers.rows[3][8], yes: '1' } }), /choose another/); assert.match(w.mails.at(-1).subject, /Choose your course/);
   for (let i = 0; i < 45; i++) T({ email: 'n' + i + '@x.com', course: 'data-analyst' }); assert.strictEqual(w.tabs.Transfers.rows.length, 41); } }
+// course wait list: only payments made after the request count, three different people, one email to admin
+{ const P = { PAYSTACK_SECRET: 'm', BREVO_KEY: 'k' }, paid = []; w = world(paid, P); const R = (email, course, m) => w.post({ action: 'request', name: 'Ada', email, course, phone: '+234', ...m });
+  const pay = (id, n = 5000) => { paid.push(tx(id, n, page('tms-monthly'))); w.syncPayments(); }, st = () => col('Course requests', 5), told = () => w.mails.filter(m => /Time to build/.test(m.subject)).length;
+  assert.strictEqual(R('x', 'Plumbing').error, 'missing'); assert.strictEqual(R('a@x.com', ' ').error, 'missing');
+  pay('a'); w.tabs.Partners.rows[1][0] = new Date(Date.now() - 864e5);                       // paid yesterday, asks today
+  R('A@x.com', 'Baking'); R('a@x.com', '=Plumbing'); assert.strictEqual(w.tabs['Course requests'].rows.length, 2); assert.strictEqual(w.tabs['Course requests'].rows[1][1], 'Plumbing');
+  w.syncPayments(); assert.deepStrictEqual(st(), ['Waiting for payment']);
+  pay('a', 4000); paid.push({ ...tx('a2', 5000, page('tms-monthly')), customer: { email: 'a@x.com' } }); w.syncPayments(); assert.deepStrictEqual(st(), ['Paid']);
+  R('a@x.com', 'plumbing'); w.tabs['Course requests'].rows[2][5] = 'paid'; R('b@x.com', 'PLUMBING '); pay('b'); assert.strictEqual(told(), 0); assert.deepStrictEqual(col('Course requests', 6), [2, 2, 2]);   // the same person twice is one
+  R('c@x.com', 'Tailoring'); R('d@x.com', 'Plumbing'); P.MAIL_DOWN = 1; pay('d'); assert.notStrictEqual(w.tabs['Course requests'].rows[1][7], 'yes'); delete P.MAIL_DOWN; w.mails.length = 0;
+  w.syncPayments(); w.syncPayments(); assert.strictEqual(told(), 1); assert.deepStrictEqual(col('Course requests', 7), ['yes', 'yes', 'yes', '', 'yes']); assert.strictEqual(st()[3], 'Waiting for payment'); }
 console.log('all backend checks passed');

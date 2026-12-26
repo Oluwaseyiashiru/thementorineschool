@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Course — The Mentorine School</title>
+<link rel="canonical" href="https://thementorineschool.com/request-course.html">
+<meta name="description" content="Is there a course you would like us to add? Partner with us for 3 months. When 3 people partner for the same course, it goes live.">
+<script>/* theme bootstrap: system default, no flash */
+(function(){var m=localStorage.getItem("ms_theme")||"system";
+var r=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"night":"day"):m;
+document.documentElement.setAttribute("data-theme",r);})();</script>
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is there a course you would like us to add?">
+<meta property="og:description" content="Partner with us for 3 months. When 3 people partner for the same course, it goes live.">
+<meta property="og:image" content="assets/og/page-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/og/page-home.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0D8C4F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gate-shell{min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;padding:clamp(2rem,6vw,4rem) 1.2rem}
+.gate-card{width:100%;max-width:440px;padding:clamp(1.8rem,5vw,2.6rem)}
+.gate-card h1{font-size:clamp(1.7rem,5vw,2.2rem);margin-bottom:.5rem}
+.gate-card .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem}
+.err{display:none;font-size:.85rem;border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--r);padding:.7rem 1rem;margin-bottom:1.1rem;color:var(--ink-soft)}
+.state{display:none}.state.on{display:block}
+.field{margin-bottom:1rem}.field label{display:block;font-size:.82rem;color:var(--ink-soft);margin-bottom:.35rem}
+.field input,.field select{width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);font-family:inherit;font-size:.92rem}
+.gate-card:hover,.gate-card:active{transform:none}   /* a form should stay still */
+.field small{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:.35rem;line-height:1.45}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:1rem;border:1.5px solid var(--accent);border-radius:var(--r);padding:1rem 1.1rem;margin:1.4rem 0}
+.plan b{display:block;font-weight:500}.plan span{font-size:.85rem;color:var(--ink-soft)}.plan strong{font:500 1.35rem 'DM Sans',sans-serif;white-space:nowrap}
+.have{border-left:2px solid var(--accent);padding:.5rem .9rem;font-size:.88rem;margin-top:.6rem}.have a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav class="nav" data-live="off">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img class="mark" src="assets/logo.svg" alt="The Mentorine School mark">
+      <span class="wm">
+        <span class="wm-the">THE</span>
+        <span class="wm-name">MENTORINE</span>
+        <span class="wm-school">SCHOOL</span>
+        <span class="wm-sub">BY ONA SERVICES</span>
+      </span>
+    </a>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="theme-btn" aria-label="Toggle theme">◐</button>
+      <a class="nav-cta" href="dashboard.html">My Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<main class="gate-shell">
+  <div class="card gate-card" style="max-width:500px">
+    <div class="state on" id="stForm">
+      <div class="kicker">Course wait list</div>
+      <h1>Which course should we <em class="ac">add</em>?</h1>
+      <p class="sub">Partner with us for it. When 3 people partner for the same course, it goes live.</p>
+      <form id="rqForm" novalidate>
+        <div class="field"><label for="rqCourse">Course or career you want</label><input id="rqCourse" maxlength="80" autocomplete="off"><div class="have" id="rqHave" role="status" hidden></div></div>
+        <div class="field"><label for="rqName">Full name</label><input id="rqName" autocomplete="name" maxlength="120"></div>
+        <div class="field"><label for="rqEmail">Email</label><input id="rqEmail" type="email" autocomplete="email" inputmode="email" maxlength="150"></div>
+        <div class="field"><label for="rqPhone">WhatsApp number</label><input id="rqPhone" type="tel" autocomplete="tel" maxlength="30"></div>
+        <div class="plan"><div><b>Partner for 3 months</b><span>All 60+ courses open to you while you wait</span></div><strong>₦5,000</strong></div>
+        <div class="err" id="rqErr" role="alert"></div>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Continue to payment <span class="arr">→</span></button>
+      </form>
+      <p style="font-size:.82rem;color:var(--ink-soft);margin-top:1rem">Your payment confirms your interest. Your 3 months start only when you enter your access code.</p>
+    </div>
+    <div class="state" id="stPay" tabindex="-1">
+      <div class="kicker">One step left</div>
+      <h1>Confirm <em class="ac" id="pyCourse"></em>.</h1>
+      <p class="sub">Pay ₦5,000 on Paystack to be counted. Use <strong id="pyEmail"></strong> there, so we can match your payment to your request.</p>
+      <a class="btn" id="pyGo" href="#" style="width:100%;justify-content:center">Pay ₦5,000 on Paystack <span class="arr">→</span></a>
+      <p style="font-size:.88rem;color:var(--ink-soft);margin-top:1.2rem">Your access code comes by email. Start with any course now, and we will tell you when yours is live.</p>
+      <button type="button" class="link-quiet" id="pyBack" style="background:none;border:0;padding:.6rem 0;font-family:inherit;cursor:pointer">Change my details</button>
+    </div>
+    <p style="font-size:.85rem;margin-top:.8rem"><a class="link-quiet" href="https://wa.me/message/OF4HWNSJM6ZTK1" target="_blank" rel="noopener">Already a partner? Chat with us</a></p>
+  </div>
+</main>
+
+<footer class="footer" data-live="off" style="margin-top:0;padding:1.6rem 0 2rem;text-align:center"><div class="wrap" style="justify-content:center"><span>© 2026 Mentorine School by Ona Services Ltd. All rights reserved.</span></div></footer>
+<script src="assets/app.js"></script>
+<script>
+MS.initTheme();
+var $ = function (id) { return document.getElementById(id); };
+function flat(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+// Do not let someone pay for a course that is already here.
+$('rqCourse').addEventListener('input', function () {
+  var q = flat(this.value), hit = null;
+  MS.CATALOGUE.forEach(function (c) { c.tracks.forEach(function (t) {
+    var n = flat(t.name), k = 0; while (k < q.length && q[k] === n[k]) k++;   // Bookkeeping and Bookkeeper start the same way
+    if (!hit && k >= 5 && k >= .7 * Math.min(q.length, n.length)) hit = t;
+  }); });
+  $('rqHave').hidden = !hit; $('rqHave').textContent = '';
+  if (!hit) return;
+  var a = document.createElement('a'); a.href = 'register.html?plan=free&course=' + hit.slug; a.textContent = 'Start it free for 7 days';
+  $('rqHave').append('We already have ' + hit.name + '. ', a);
+});
+function fail(t, id) { $('rqErr').textContent = t; $('rqErr').style.display = 'block'; if (id) $(id).focus(); }
+function step(id) { ['stForm', 'stPay'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); scrollTo(0, 0); }
+$('pyBack').addEventListener('click', function () { step('stForm'); });
+$('rqForm').addEventListener('submit', function (e) {
+  e.preventDefault(); $('rqErr').style.display = 'none';
+  var v = { course: $('rqCourse').value.trim(), name: $('rqName').value.trim(), email: $('rqEmail').value.trim(), phone: $('rqPhone').value.trim() };
+  if (!v.course) return fail('Please type the course you want.', 'rqCourse');
+  if (!v.name) return fail('Please type your name.', 'rqName');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return fail('Please check the email address.', 'rqEmail');
+  if (v.phone.replace(/\D/g, '').length < 7) return fail('Please type your WhatsApp number.', 'rqPhone');
+  var btn = this.querySelector('[type=submit]'), label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Saving your request';
+  function done() { btn.disabled = false; btn.innerHTML = label; }
+  MS.requestCourse(v).then(function (r) {
+    done();
+    if (!r || !r.ok) return fail('We could not save that. Please try again, or chat with us on WhatsApp.');
+    $('pyCourse').textContent = v.course; $('pyEmail').textContent = v.email; $('pyGo').href = MS.PARTNER.quarter.url;
+    step('stPay'); $('stPay').focus();
+  }, function () { done(); fail('We could not reach our server. Check your connection and try again.'); });
+});
+</script>
+</body>
+</html>
