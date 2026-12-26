@@ -1,5 +1,5 @@
 /* Mentorine School service worker — bump CACHE on EVERY HTML change and deploy sw.js alongside it. */
-const CACHE = "mentorine-v68";
+const CACHE = "mentorine-v69";
 const ASSETS = [
   "index.html", "field.html",
   "register.html", "request-course.html", "syllabus.html", "login.html", "dashboard.html", "access.html", "admin.html",
